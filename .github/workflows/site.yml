@@ -75,7 +75,8 @@ jobs:
 
       - name: No deploy yet
         if: github.event_name == 'push' && env.HAS_CLOUDFLARE != 'true'
-        run: echo "::notice::Not deployed: the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets aren't set yet (see README, Deploy)."
+        run: |
+          echo "::notice::Not deployed: the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets aren't set yet (see README, Deploy)."
 
       - name: Keep the reports of a failed run
         if: failure()
