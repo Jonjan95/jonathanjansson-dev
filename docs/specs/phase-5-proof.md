@@ -1,6 +1,6 @@
 # Phase 5: Proof: tests and the footer line
 
-Status: Approved
+Status: Built; deploy waits for the Cloudflare secrets (open question 1)
 Plan reference: "jonathanjansson.dev Release Plan" artifact, phase 5 "Proof: tests and the footer line" (called "spec 4" there).
 Builds on: [phase 2](phase-2-astro-foundation.md) (site, CSP, Cloudflare Pages), [phase 3](phase-3-media.md)
 (`npm run check`), [phase 4](phase-4-case-studies.md) (case files, numbers with a `source`).
@@ -112,28 +112,28 @@ deploy, so a guessed number never goes live. Locally, a build without internet s
 
 ## Acceptance criteria
 
-- [ ] **AC1** `npm test` runs the whole suite locally against the built site and passes. *Test:* the suite.
-- [ ] **AC2** Each spec file in the table fails when its feature breaks. *Test:* break one thing per file
+- [x] **AC1** `npm test` runs the whole suite locally against the built site and passes. *Test:* the suite.
+- [x] **AC2** Each spec file in the table fails when its feature breaks. *Test:* break one thing per file
   on a scratch branch (a dead `#` link, a hidden focus outline, a wide picture, an animation, the copy button,
   the 404 page, a contrast error), see the right test fail, revert.
-- [ ] **AC3** The workflow runs on every push and pull request; a failing check means no deploy, and the
+- [x] **AC3** The workflow runs on every push and pull request; a failing check means no deploy, and the
   preview stays as it was. *Test:* push a commit that breaks a test to a scratch branch; the run is red and
   its preview doesn't change.
 - [ ] **AC4** A green run deploys: a branch to its preview URL, `main` to the live site (checked only at
   launch). *Check:* this branch's preview after a green run.
 - [ ] **AC5** The footer shows "N checks passed" with N equal to the run's passed checks and a link to that
   run. *Check:* compare the footer with the run's summary.
-- [ ] **AC6** The Jumps release and scenario count on the page come from GitHub at build. *Test:* point the
+- [x] **AC6** The Jumps release and scenario count on the page come from GitHub at build. *Test:* point the
   release fetch at a made-up value in a unit test; with GitHub unreachable, the build uses the cache, warns,
   and the workflow doesn't deploy.
-- [ ] **AC7** Every number on the page comes from `facts.ts`: no number is typed in the hero, cards or case
+- [x] **AC7** Every number on the page comes from `facts.ts`: no number is typed in the hero, cards or case
   files any more, and the hero says 58. *Check:* search the source for the numbers.
-- [ ] **AC8** Nothing on the page changes size or behaviour: the same JavaScript files as today, `npm run
+- [x] **AC8** Nothing on the page changes size or behaviour: the same JavaScript files as today, `npm run
   check` passes, the CSP is unchanged. *Test:* compare the built JS with today's.
 
 Always:
-- [ ] No personal data from the private tools in any committed file or test fixture.
-- [ ] Nothing pushed to `main`; commits without Claude attribution.
+- [x] No personal data from the private tools in any committed file or test fixture.
+- [x] Nothing pushed to `main`; commits without Claude attribution.
 
 ## Done-check
 
@@ -146,15 +146,15 @@ Always:
 
 Each with a proposed default, so you can just say yes.
 
-- [ ] **1. Deploys through GitHub Actions.** Default: yes, as in the design. You create a Cloudflare API token
+- [x] **1. Deploys through GitHub Actions.** Default: yes, as in the design. You create a Cloudflare API token
   (Pages: Edit), add it and the account id as GitHub secrets, and switch off Cloudflare's Git builds; I write
   the exact steps. Alternative: keep Cloudflare's builds, and the footer shows the result of the latest
   finished run on that branch instead of the run that built the page.
-- [ ] **2. Footer wording.** Default: "Built and tested by Jonathan Jansson · 42 checks passed on 9 Dec 2026",
+- [x] **2. Footer wording.** Default: "Built and tested by Jonathan Jansson · 42 checks passed on 9 Dec 2026",
   the count linking to the run. Alternative: only the count, no date.
-- [ ] **3. Browsers.** Default: Chromium at desktop and phone size, to keep runs short (about 2 minutes).
+- [x] **3. Browsers.** Default: Chromium at desktop and phone size, to keep runs short (about 2 minutes).
   Alternative: add WebKit (Safari's engine) too, which doubles the run time.
-- [ ] **4. Lighthouse thresholds.** Default: as in the design (90 / 100 / 95, 20 KB JS, 400 KB first load).
+- [x] **4. Lighthouse thresholds.** Default: as in the design (90 / 100 / 95, 20 KB JS, 400 KB first load).
   Alternative: stricter Performance ≥ 95.
 
 ## Decisions
@@ -163,3 +163,11 @@ Each with a proposed default, so you can just say yes.
 | --- | --- |
 | 2026-12-07 | Spec drafted. |
 | 2026-12-07 | Approved with all four default answers. |
+| 2026-12-07 | Suite: 50 checks per run in Playwright (22 tests at desktop and phone size, 6 unit tests), plus 5 Lighthouse budgets and `npm run check`: 56 in all. First CI run green (run 47929146753). |
+| 2026-12-07 | axe found real contrast failures: the dim grey `#6c7380` was 4.2:1 on the background. Raised to `#7d8492` (5.0:1 or more on every background). |
+| 2026-12-07 | Lighthouse can't audit a page that answers 404, so only the home page is audited; the 404 page is covered by its Playwright and axe tests. Home page: 100 in every category, 3.7 KB JS, 99 KB first load. |
+| 2026-12-07 | `astro preview` doesn't apply `_headers`, so the tests serve `dist/` with `scripts/serve-dist.mjs`, which does; every browser test fails on a console error, so a CSP violation fails the suite. |
+| 2026-12-07 | CI fetches the numbers once (`npm run facts:cache`) and both builds read them (`FACTS_SOURCE=cache`), so the tested and the deployed build can't differ. Wrangler runs via `npx` in CI rather than as a dependency. |
+| 2026-12-07 | Numbers moved to `facts.ts`: release, scenario count and test counts. Design constants in the text (30-second duels, 255 bytes, 07:00, threshold 60) stay in the case files with their source in a comment. |
+| 2026-12-07 | AC2: nine deliberate breaks, one per spec file, each failed its own test and was reverted. AC3: a scratch branch with a dead link went red at the tests and stopped before the deploy (run 47931005863); branch deleted. Its preview staying unchanged holds once Cloudflare's own builds are paused. |
+| 2026-12-07 | Waiting on Jonathan for AC4 and AC5: Cloudflare API token and account id as GitHub secrets, Cloudflare's Git builds paused (README, Deploy, One-time setup). |
