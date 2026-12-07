@@ -82,7 +82,7 @@ itself.
 - [x] **AC4** `sitemap.xml` lists only `https://jonathanjansson.dev/`. `robots.txt` names the sitemap. The
   404 page has `noindex`. *Test:* `meta.spec`. *Check:* the branch preview answers with
   `X-Robots-Tag: noindex`.
-- [ ] **AC5** The email on the page is the alias, and Copy puts it on the clipboard. The placeholder
+- [x] **AC5** The email on the page is the alias, and Copy puts it on the clipboard. The placeholder
   appears nowhere in the build. *Test:* `email.spec`, `check-dist`. *Check:* Jonathan sends a mail to
   the alias, and it arrives in his inbox.
 - [ ] **AC6** The CV link (header and contact) serves a PDF. *Test:* `email.spec` (contact section).
@@ -138,4 +138,4 @@ Each one has a proposed default, so you can just say yes.
 | 2026-12-07 | Built: head tags, `npm run icons` (preview image and icons rendered in the site's fonts), sitemap endpoint, robots.txt, `noindex` 404, case tab titles, `BASE_URL` live runs. CI run 47936563896 green, 70 checks; preview sends `X-Robots-Tag: noindex`. |
 | 2026-12-07 | `check-dist`'s image rule never ran: a backspace character stood where `\b` should be in `/<img\b/`, and `\s` in a template string lost its backslash. Fixed; a deliberately broken `<img>`, a missing `og.png` and the placeholder email each fail the check now. |
 | 2026-12-07 | Web Analytics turned on for the Pages project; Pages injects the beacon on previews too. The CSP allows it. Cloudflare's report endpoint refuses preview hosts with a CORS error, so the test fixture ignores failed reports to `cloudflareinsights.com/cdn-cgi/rum` only; a CSP block still fails. Against the preview: 58 passed, 2 skipped (CV). |
-| 2026-12-07 | Email Routing: Cloudflare's MX, DKIM and SPF records added to the domain. Destination address and the `hello@` rule wait on Jonathan. |
+| 2026-12-07 | Email Routing: Cloudflare's MX, DKIM and SPF records added; `hello@` forwards to Jonathan's own inbox (verified by him; the address is only in Cloudflare, not in the repo); everything else is dropped. A test mail arrived. |
