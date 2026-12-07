@@ -23,6 +23,9 @@
 .term{border:1px solid var(--line);background:#0a0c10;border-radius:12px;padding:14px 16px;font:13px/1.8 "Geist Mono",ui-monospace,monospace;color:var(--soft);margin:8px 0 14px;overflow-x:auto}
 .term b{color:var(--ok);font-weight:400}
 .term i{color:var(--ink);font-style:normal}
+.inbox{border:1px solid var(--line);background:#0a0c10;border-radius:12px;padding:14px 16px;margin:8px 0 18px;font:13px/1.7 "Geist Mono",ui-monospace,monospace;color:var(--soft)}
+.inbox i{display:block;color:var(--ink);font-style:normal;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #14171d}
+.inbox pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
 .flow div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--soft);background:#0a0c10}
 .flow b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}

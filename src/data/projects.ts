@@ -47,7 +47,7 @@ export const projects: Project[] = [
     id: "jobagent",
     kicker: "Side project · Java 21",
     title: "JobAgent",
-    blurb: "Finds job ads, scores them against my profile and drafts a CV and letter for each good match. Nothing is sent until I approve it.",
+    blurb: "Fetches new job ads every morning, scores them against my profile with AI and emails me the best matches.",
     stack: ["Java 21", "Spring AI", "htmx"],
     proof: "523 tests, 12 of them Playwright E2E",
     figure: "523",

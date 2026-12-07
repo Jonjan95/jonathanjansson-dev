@@ -1,5 +1,5 @@
 ---
-lede: It finds job ads, scores them against my profile and drafts a CV and cover letter for each good match. Nothing goes out until I approve it.
+lede: It fetches new job ads every morning, scores them against my profile and emails me the ones worth a look.
 facts:
   - label: Role
     value: "Solo: idea, code, tests"
@@ -10,44 +10,67 @@ facts:
     value: 523 tests, 12 of them Playwright E2E · commit blocked unless all pass
     source: "JobAgent: ./mvnw test, 523 run, 0 failed on 2026-12-07 (221cf6a), run without the JOBAGENT_* settings; 12 in the 10 *E2ETest classes; guard-commit in CLAUDE.md"
   - label: Code
-    value: Private repo, it holds my own CV data
+    value: Private repo, a tool for my own use
 links: []
 ---
 import CaseShot from "../../components/CaseShot.astro";
 import Term from "../../components/case/Term.astro";
+import Mail from "../../components/case/Mail.astro";
 import Flow from "../../components/case/Flow.astro";
 
 {/* Sources, all in the JobAgent repo at 221cf6a. Never use private/ or data/ for this page.
     07:00 fetch: jobagent.fetch.cron in src/main/resources/application.yml.
-    Send gate: SendService.send() throws unless APPROVED with an approval time.
-    Guardrail: tailoring/GuardrailValidator.java. Commit gate: guard-commit in CLAUDE.md. */}
+    Threshold 60: jobagent.scoring.threshold. Email format: digest/DigestEmail.java.
+    Tests named below: FetchIntegrationTest.repeatedFetchCreatesNoDuplicates,
+    FetchServiceTest.aFailingSourceDoesNotStopTheOthers, ScoringServiceTest (skipsBadAnswersAndContinues),
+    DigestServiceTest (eachMatchOnlyOnce, smtpFailureRetriesNextRun). Commit gate: guard-commit in CLAUDE.md.
+    The ads and the email below are made up: a clean copy with the repo's example profile and a local stub. */}
 
 ## The problem
 
-Applying for an LIA placement or a job means reading a lot of ads, picking the few that fit, and rewriting a CV and a letter for each one. Most of that time goes into the same steps every time. I wanted a tool that does the searching and the first draft, and leaves every decision to me.
+Looking for an LIA placement or a job means checking several job boards every day and reading a lot of ads that don't fit. I wanted the searching and sorting done for me, so I only spend time on the ads worth reading.
 
 ## What I built
 
-<CaseShot name="jobagent-ads" caption="New ads, scored against the profile. Everything here is made up: the ads, the companies and the person applying."
-  alt="The JobAgent ads list in a dark theme: seven made-up ads sorted by score from 91 down to 41, each with title, employer, town, dates, matched skills and a button to draft a CV and letter." />
+- Every morning at 7 it fetches new ads from Platsbanken through the open JobTech API, plus more Swedish job boards and any link I paste. The same ad is never stored twice.
+- A small, cheap AI model scores each ad from 0 to 100 against my profile, lists the skills I have and the ones I'm missing, and marks LIA ads.
+- The list shows the best matches first. I can save an ad or mark it as seen, and filter by day and score.
 
-- Every morning it fetches new ads from Platsbanken through the open JobTech API, plus more Swedish job boards and any link I paste.
-- A cheap AI model scores each ad from 0 to 100 against my profile and hides the weak matches.
-- A stronger model drafts a CV and cover letter in the ad's language. A check in code flags any skill or project that isn't in my profile, so the AI can't invent facts about me.
-- One review screen: the ad, the CV with a diff against my base CV, and the letter, which I edit sentence by sentence. When I regenerate, my own sentences are kept.
-<CaseShot name="jobagent-review" caption="The review screen: the ad, the CV with changes against the base CV marked, and the letter. Made-up profile and ad."
-  alt="The JobAgent review screen for a made-up LIA ad: the ad with score 91 and matched and missing skills, the tailored CV with the summary's changes marked in red and green and a note that the guardrail found nothing, and the cover letter in Swedish, with Approve, Regenerate and Dismiss buttons." />
+<CaseShot name="jobagent-ads" caption="New ads, scored against the profile. Everything here is made up: the ads, the companies and the profile."
+  alt="The JobAgent ads list in a dark theme: made-up ads sorted by score from 91 down to 63, each with title, employer, town, publishing date, deadline and the skills from the profile that it matches." />
 
-- It tracks every application, from draft to sent, reply and interview.
-- The AI sits behind my own small interface on Spring AI, so each task can use a different model with one line of config.
+- After the run, one email reaches my inbox with the new matches that score 60 or more, best first. No email when nothing new came in, and each ad is only emailed once.
+
+<Mail label="The morning email, with the same made-up ads" subject="JobAgent: 3 nya matchningar" body={`Hej!
+
+3 nya annonser matchar din profil:
+
+91  LIA: testautomatisering med Playwright – Kvarnbacken Software AB, Lund
+    Sista ansökningsdag: 2027-01-10 · LIA
+    I appen: https://jobagent.example.test/?show=all&sort=score&dir=desc#job-1
+    Annonsen: https://annonser.example.test/91000001
+
+86  Javautvecklare, backend – Nordljus Data AB, Malmö
+    Sista ansökningsdag: 2027-01-12
+    I appen: https://jobagent.example.test/?show=all&sort=score&dir=desc#job-2
+    Annonsen: https://annonser.example.test/91000002
+
+74  Fullstackutvecklare Spring Boot och React – Hamnviken Tech AB, Helsingborg
+    Sista ansökningsdag: 2027-01-14
+    I appen: https://jobagent.example.test/?show=all&sort=score&dir=desc#job-3
+    Annonsen: https://annonser.example.test/91000003
+
+/JobAgent`} />
+
+- The AI sits behind my own small interface on Spring AI, so scoring can switch model with one line of config.
 
 ## How I proved it
 
-Two rules are enforced in code and covered by tests: nothing is sent unless I approved it, and the AI can't add facts that aren't in my profile. In tests, the job boards and the AI are replaced with fakes (WireMock for the HTTP calls), so the tests never depend on an outside service. Playwright tests drive the real pages in a browser: open an ad, edit the letter, approve.
+Fetching, scoring and the email each have their own tests. In tests, the job boards and the AI are replaced with fakes (WireMock for the HTTP calls), so the tests never depend on an outside service. They check, for example, that fetching the same ad again doesn't store it twice, that one failing job board doesn't stop the others, that a bad answer from the AI is skipped without stopping the run, and that a match is emailed once, or again on the next run if sending failed. Playwright tests drive the real pages in a browser.
 
 <Term label="What the test run prints" cmd="./mvnw test" lines={["Tests run: **523**, Failures: 0, Errors: 0, Skipped: 0", "**BUILD SUCCESS**"]} />
 
-All test data is made up. My real profile and letters stay in a folder that is never committed.
+All test data is made up, and my own profile stays in a folder that is never committed.
 
 ## How it ships
 
