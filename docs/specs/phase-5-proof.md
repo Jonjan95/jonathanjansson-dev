@@ -1,6 +1,6 @@
 # Phase 5: Proof: tests and the footer line
 
-Status: Built; deploy waits for the Cloudflare secrets (open question 1)
+Status: Done
 Plan reference: "jonathanjansson.dev Release Plan" artifact, phase 5 "Proof: tests and the footer line" (called "spec 4" there).
 Builds on: [phase 2](phase-2-astro-foundation.md) (site, CSP, Cloudflare Pages), [phase 3](phase-3-media.md)
 (`npm run check`), [phase 4](phase-4-case-studies.md) (case files, numbers with a `source`).
@@ -119,9 +119,9 @@ deploy, so a guessed number never goes live. Locally, a build without internet s
 - [x] **AC3** The workflow runs on every push and pull request; a failing check means no deploy, and the
   preview stays as it was. *Test:* push a commit that breaks a test to a scratch branch; the run is red and
   its preview doesn't change.
-- [ ] **AC4** A green run deploys: a branch to its preview URL, `main` to the live site (checked only at
+- [x] **AC4** A green run deploys: a branch to its preview URL, `main` to the live site (checked only at
   launch). *Check:* this branch's preview after a green run.
-- [ ] **AC5** The footer shows "N checks passed" with N equal to the run's passed checks and a link to that
+- [x] **AC5** The footer shows "N checks passed" with N equal to the run's passed checks and a link to that
   run. *Check:* compare the footer with the run's summary.
 - [x] **AC6** The Jumps release and scenario count on the page come from GitHub at build. *Test:* point the
   release fetch at a made-up value in a unit test; with GitHub unreachable, the build uses the cache, warns,
@@ -170,4 +170,4 @@ Each with a proposed default, so you can just say yes.
 | 2026-12-07 | CI fetches the numbers once (`npm run facts:cache`) and both builds read them (`FACTS_SOURCE=cache`), so the tested and the deployed build can't differ. Wrangler runs via `npx` in CI rather than as a dependency. |
 | 2026-12-07 | Numbers moved to `facts.ts`: release, scenario count and test counts. Design constants in the text (30-second duels, 255 bytes, 07:00, threshold 60) stay in the case files with their source in a comment. |
 | 2026-12-07 | AC2: nine deliberate breaks, one per spec file, each failed its own test and was reverted. AC3: a scratch branch with a dead link went red at the tests and stopped before the deploy (run 47931005863); branch deleted. Its preview staying unchanged holds once Cloudflare's own builds are paused. |
-| 2026-12-07 | Waiting on Jonathan for AC4 and AC5: Cloudflare API token and account id as GitHub secrets, Cloudflare's Git builds paused (README, Deploy, One-time setup). |
+| 2026-12-07 | Secrets set (a token limited to Cloudflare Pages: Edit on this account) and Cloudflare's own Git builds turned off for main and previews. AC4 and AC5: run 47933856472 green and deployed; the preview footer reads "56 checks passed on 7 Dec 2026", linked to that run. `main` deploys the same way at launch. |
