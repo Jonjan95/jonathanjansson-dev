@@ -43,3 +43,15 @@
 .case-jumps .chead h1{view-transition-name:jumps-title}
 .case-jumps .chead .k{view-transition-name:jumps-kicker}
 .case-jumps .media{view-transition-name:jumps-art}
+
+/* The case content settles in under the morphing header, in reading order.
+   Also gives browsers without page morphs a soft entrance. */
+@media(prefers-reduced-motion:no-preference){
+ .crumb,.chead p,.cg>*,.pager{animation:case-in .6s var(--ease) both}
+ .crumb{animation-delay:.1s}
+ .chead p{animation-delay:.28s}
+ .cg>.body{animation-delay:.4s}
+ .cg>.rail{animation-delay:.5s}
+ .pager{animation-delay:.6s}
+ @keyframes case-in{from{opacity:0;transform:translateY(18px)}}
+}

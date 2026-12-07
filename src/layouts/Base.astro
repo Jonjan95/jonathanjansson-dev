@@ -7,9 +7,12 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
+  /** id of an element the page must have parsed before its first paint,
+      so a page morph never starts on a half-loaded page. */
+  expect?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, expect } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -20,6 +23,7 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {expect && <link rel="expect" href={`#${expect}`} blocking="render" />}
   </head>
   <body>
     <div class="glow" aria-hidden="true"></div>

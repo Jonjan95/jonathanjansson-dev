@@ -1,0 +1,5 @@
+{
+  "prerender": [
+    { "where": { "href_matches": "/work/*" }, "eagerness": "moderate" }
+  ]
+}

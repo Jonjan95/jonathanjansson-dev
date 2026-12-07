@@ -25,7 +25,7 @@ const contactLinks = [
   { label: "CV (PDF)", href: site.links.cv },
 ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 ---
-<Base title={site.name} description="Jonathan Jansson: projects and tools.">
+<Base title={site.name} description="Jonathan Jansson: projects and tools." expect="work">
   <main id="home">
     <section class="w hero">
       <span class="badge"><i></i>Open for LIA · {site.lia.short}</span>
