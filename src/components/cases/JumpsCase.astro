@@ -4,6 +4,7 @@
 import { site } from "../../data/site";
 import { clipFor } from "../../data/media";
 import Clip from "../Clip.astro";
+import CaseShot from "../CaseShot.astro";
 
 const duel = clipFor("jumps-duel");
 
@@ -23,6 +24,8 @@ const chips = ["duelrank", "crown_catchup", "upgrade", "bnet_offline", "msgsize"
       </section>
       <section>
         <h4>What I built</h4>
+        <CaseShot name="jumps-overview" caption="The Overview tab in game."
+          alt="The Jumps window in game: 72,066 total jumps, sixth of twelve on the leaderboard, jumps per day for the last week, records, and progress toward the next rank and challenges." />
         <ul>
           <li>A jump counter across all characters, with jump levels, prestige stars and combos.</li>
           <li>A leaderboard that fills itself from guild, friends and Battle.net friends. No setup, no accounts, and strangers from a dungeon never end up on it.</li>

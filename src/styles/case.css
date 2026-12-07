@@ -9,6 +9,9 @@
 .media.clip{padding:0;aspect-ratio:auto;display:block;background:#07080a;max-width:776px;margin-inline:auto}
 .media.clip::before,.media.clip::after{display:none}
 .media.clip video{display:block;width:100%;height:auto}
+.shot{margin:4px 0 18px}
+.shot img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#0a0c10}
+.shot figcaption{font-size:13px;color:var(--dim);margin-top:8px}
 .cg{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:40px 64px;padding:40px 0 10px}
 .body section{padding-bottom:30px;margin-bottom:30px;border-bottom:1px solid #14171d}
 .body section:last-child{border:0;margin-bottom:0}
@@ -30,7 +33,7 @@
 .rail dt{font:11.5px "Geist Mono",ui-monospace,monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
 .rail dd{margin:2px 0 0;color:#c9ced6}
 .case .close{display:flex;justify-content:center;padding-top:10px}
-@media(max-width:860px){.cg{grid-template-columns:1fr}.rail{position:static}.flow{grid-template-columns:1fr 1fr}.media{aspect-ratio:4/3}.case{padding-inline:18px}}
+@media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}.rail{position:static}.flow{grid-template-columns:1fr 1fr}.media{aspect-ratio:4/3}.case{padding-inline:18px}}
 
 /* as the card drops open, its content settles in, in reading order */
 @media(prefers-reduced-motion:no-preference){

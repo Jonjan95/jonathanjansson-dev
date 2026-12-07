@@ -49,11 +49,12 @@ drops open on the page to show it, and `/#<id>` links straight to it open.
 
 ## Add a screenshot or clip
 
-Screenshots: save a PNG (16:10, at least 1600 px wide) as
-`src/assets/work/<project id>.png` and add `alt` (what the picture shows) to
-that project in `src/data/projects.ts`. The build makes AVIF and WebP sizes;
-it fails if the alt text is missing. A project without a screenshot keeps its
-colour gradient.
+Screenshots only appear inside an opened case study, never on the closed
+cards. Save a PNG as `src/assets/work/<name>.png`, cropped to what matters but
+at its full resolution, and place it in the case component:
+`<CaseShot name="<name>" alt="what it shows" caption="..." />`. It is never
+shown larger than the file, so it stays sharp. The build fails if the file or
+the alt text is missing.
 
 Clips: 5 to 8 seconds, no sound, under 1.5 MB. Encode the recording with
 ffmpeg, then save its first frame as `src/assets/work/<name>-poster.png`:

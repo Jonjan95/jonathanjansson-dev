@@ -15,9 +15,6 @@ export interface Project {
   role?: string;
   /** The green status line on a featured card. */
   proof?: string;
-  /** What the screenshot shows, for screen readers. The image itself is
-   *  src/assets/work/<id>.png (see src/data/media.ts). */
-  alt?: string;
   /** The large faint figure in a featured card's corner. */
   figure?: string;
   featured: boolean;
@@ -34,7 +31,6 @@ export const projects: Project[] = [
     stack: ["Lua 5.1", "Python test harness", "GitHub Actions"],
     role: "Solo",
     proof: "50 / 50 scenarios pass before every release",
-    alt: "The top of the Jumps window in game: 72,066 total jumps, sixth of twelve on the leaderboard, and the bar toward the next rank.",
     figure: "50",
     featured: true,
     hasCase: true,

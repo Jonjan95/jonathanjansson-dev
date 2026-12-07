@@ -1,20 +1,13 @@
 ---
 import type { Project } from "../data/projects";
-import { Picture } from "astro:assets";
 import Chips from "./Chips.astro";
-import { shotFor } from "../data/media";
 
 interface Props {
   project: Project;
 }
 const { project: p } = Astro.props;
-const shot = shotFor(p);
 ---
-<article class:list={["prow", { "has-shot": shot }]} id={p.id}>
-  {shot && (
-    <Picture class="thumb" src={shot} alt={p.alt!} width={240} height={Math.round((240 * shot.height) / shot.width)} widths={[120, 240]} sizes="120px" quality={90}
-      formats={["avif", "webp"]} fallbackFormat="jpg" loading="lazy" decoding="async" />
-  )}
+<article class="prow" id={p.id}>
   <div class="pt"><span class="k">{p.kicker}</span><h3>{p.title}</h3></div>
   <div class="pd"><p>{p.blurb}</p><Chips items={p.stack} /></div>
 </article>

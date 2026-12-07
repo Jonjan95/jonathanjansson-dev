@@ -1,8 +1,8 @@
-// Screenshots and clips, found by file name so adding one is a file drop:
-//   src/assets/work/<project id>.png          the project's screenshot
+// Screenshots and clips for the case studies, found by file name:
+//   src/assets/work/<name>.png                a screenshot, shown with <CaseShot name="<name>">
 //   src/assets/work/<clip>-poster.png         first frame of a clip
-//   public/media/<clip>.mp4 and <clip>.webm   the encoded clip (README: "Add a clip")
-// A project without a screenshot keeps its colour gradient.
+//   public/media/<clip>.mp4 (and .webm)       the encoded clip (README: "Add a clip")
+// Pictures only appear inside an opened case study, never on the closed cards.
 import type { ImageMetadata } from "astro";
 import { existsSync } from "node:fs";
 
@@ -16,14 +16,12 @@ for (const [path, mod] of Object.entries(files)) {
   byName[name] = mod.default;
 }
 
-/** The screenshot for a project, or undefined. Fails the build when a
- *  screenshot has no alt text, so no image ships without one. */
-export function shotFor(p: { id: string; alt?: string }): ImageMetadata | undefined {
-  const shot = byName[p.id];
-  if (shot && !p.alt?.trim()) {
-    throw new Error(`src/assets/work/${p.id} has no alt text: add \`alt\` to "${p.id}" in src/data/projects.ts`);
-  }
-  return shot;
+/** A screenshot by file name (without extension). Fails the build when it
+ *  is missing, so a typo never ships an empty figure. */
+export function imageFor(name: string): ImageMetadata {
+  const img = byName[name];
+  if (!img) throw new Error(`No screenshot src/assets/work/${name}.png (or .jpg/.webp)`);
+  return img;
 }
 
 export interface ClipFiles {

@@ -89,14 +89,6 @@ summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 @media(prefers-reduced-motion:no-preference) and (hover:none){.card .go{transform:none}}
 @media(prefers-reduced-motion:reduce){.card::details-content{transition:none}.card .go i{transition:none}}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.face{min-height:0;padding-top:72px}}
-/* Screenshot on a featured card (phase 3): a 2:1 picture inset at the top
-   of the face, the card's gradient glowing around it. */
-.card.has-shot .face{padding-top:12px;min-height:0;justify-content:flex-start}
-.face picture{display:block;margin:0 -10px 18px}
-.face .shot{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:left top;border-radius:12px;border:1px solid #ffffff17;box-shadow:0 12px 30px #0008;background:#07080a}
-/* The big figure would sit on top of the screenshot; the proof line says it. */
-.card.has-shot .big{display:none}
-.card.has-shot .go{top:24px;left:24px;z-index:1}
 
 /* more projects: one line each */
 .more{margin-top:30px}
@@ -111,12 +103,6 @@ summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .prow p{color:var(--soft);font-size:15px}
 .prow .stack{margin-top:8px}
 @media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr)}}
-/* Row thumbnail: 96 px from 700 px up, 72 px down to 600 px, none below. */
-.prow picture{display:block}
-.prow .thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--card)}
-.prow.has-shot{grid-template-columns:96px minmax(0,17em) minmax(0,1fr)}
-@media(max-width:700px){.prow.has-shot{grid-template-columns:72px minmax(0,1fr)}.prow.has-shot picture{grid-row:span 2}}
-@media(max-width:600px){.prow.has-shot{grid-template-columns:minmax(0,1fr)}.prow.has-shot picture{display:none}}
 
 /* about: experience and education, how I work */
 .about{padding-block:20px 64px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 40px;align-items:start}
