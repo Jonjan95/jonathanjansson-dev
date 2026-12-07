@@ -113,20 +113,20 @@ Always:
 
 Each one has a proposed default, so you can just say yes.
 
-- [ ] **1. Email alias.** *Default:* `hello@jonathanjansson.dev`, forwarding to the inbox you choose.
+- [x] **1. Email alias.** *Default:* `hello@jonathanjansson.dev`, forwarding to the inbox you choose.
   - I set up Email Routing in the Cloudflare dashboard, which adds Cloudflare's MX records to the domain.
   - You confirm the destination address from the mail Cloudflare sends you.
   - I don't type your private address anywhere; you enter it in the dashboard.
-- [ ] **2. CV.** *Default:* one English PDF, without phone number or address, that you put in the media
+- [x] **2. CV.** *Default:* one English PDF, without phone number or address, that you put in the media
   drop folder. Launch waits for it. The other option is to launch without it and add it later; the link
   stays hidden until the file exists.
-- [ ] **3. Analytics.** *Default:* Cloudflare Web Analytics, as the plan suggested. It sets no cookies, so
+- [x] **3. Analytics.** *Default:* Cloudflare Web Analytics, as the plan suggested. It sets no cookies, so
   there's no banner, and the CSP widens only for Cloudflare's two beacon hosts. The other option is no
   analytics, with the CSP unchanged.
-- [ ] **4. Protecting `main`.** *Default:* launch goes through a pull request. `main` then requires a pull
+- [x] **4. Protecting `main`.** *Default:* launch goes through a pull request. `main` then requires a pull
   request with a green "Build, check, deploy", with no review required, since you work alone. I turn it
   on with `gh` after you OK it.
-- [ ] **5. LinkedIn and CurseForge.** *Default:* send me the two URLs and they go in. Any you skip stays
+- [x] **5. LinkedIn and CurseForge.** *Default:* send me the two URLs and they go in. Any you skip stays
   hidden at launch.
 
 ## Decisions
