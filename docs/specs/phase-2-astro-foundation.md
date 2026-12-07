@@ -1,6 +1,6 @@
 # Phase 2: Astro foundation
 
-Status: Draft
+Status: Approved
 Plan reference: "jonathanjansson.dev Release Plan" artifact, phase 2 "Foundation" (called "spec 1" there).
 Design reference: "Portfolio v0.3 Night Launch" prototype artifact.
 
@@ -227,20 +227,20 @@ Always (checked by the reviewer):
 
 Each has a proposed default, so a plain "yes" settles it.
 
-- [ ] **1. Pages settings and `main`.** Change the existing Pages project's build settings now, and leave
+- [x] **1. Pages settings and `main`.** Change the existing Pages project's build settings now, and leave
   `main` frozen until launch. *Default: yes.* The alternative is a second Pages project just for previews,
   with the domain moved over at launch: no risk to `main`, but more setup and a domain switch on launch day.
-- [ ] **2. Mock footer line.** Drop "24 Playwright checks passed" from the footer until phase 5 makes it
+- [x] **2. Mock footer line.** Drop "24 Playwright checks passed" from the footer until phase 5 makes it
   true, because the preview link is reachable by anyone who has it. *Default: drop it, keep "Built and
   tested by Jonathan Jansson".*
-- [ ] **3. Jumps case page.** Port the v0.3 Jumps text as is, as a stand-in that phase 4 replaces with
+- [x] **3. Jumps case page.** Port the v0.3 Jumps text as is, as a stand-in that phase 4 replaces with
   checked facts. *Default: yes.*
-- [ ] **4. Placeholder email.** The email alias comes in phase 6. Show the v0.3 placeholder
+- [x] **4. Placeholder email.** The email alias comes in phase 6. Show the v0.3 placeholder
   `email@jonathanjansson.dev` on the preview until then. *Default: yes.*
-- [ ] **5. CSP guard script.** Add `scripts/check-dist.mjs` and `npm run check` now. *Default: yes.*
-- [ ] **6. Torch under reduced motion.** Keep the torch on when reduced motion is set, since it only follows
+- [x] **5. CSP guard script.** Add `scripts/check-dist.mjs` and `npm run check` now. *Default: yes.*
+- [x] **6. Torch under reduced motion.** Keep the torch on when reduced motion is set, since it only follows
   the pointer. *Default: yes.*
-- [ ] **7. URL for case pages.** `/work/jumps/`. *Default: yes.*
+- [x] **7. URL for case pages.** `/work/jumps/`. *Default: yes.*
 
 ## Decisions
 
@@ -248,3 +248,4 @@ Each has a proposed default, so a plain "yes" settles it.
 | --- | --- |
 | 2026-12-07 | Astro, static output, English only, headline H1, closing "Let's build something" for now (release plan). |
 | 2026-12-07 | Cross-document view transitions instead of Astro's `<ClientRouter />`, so no inline scripts are needed and the CSP stays strict (proposal in this spec). |
+| 2026-12-07 | Spec approved with every open-question default: change the existing Pages project's build settings and freeze `main` until launch; drop the mock footer test line; port the v0.3 Jumps text as a stand-in; placeholder email until the alias exists; add `npm run check`; torch stays on under reduced motion; case pages at `/work/<id>/`. |

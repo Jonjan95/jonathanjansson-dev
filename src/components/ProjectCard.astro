@@ -1,0 +1,19 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project: p } = Astro.props;
+const Tag = p.href ? "a" : "article";
+---
+<Tag class:list={["card", p.size, `art-${p.id}`]} href={p.href ?? undefined}>
+  <div class="art"></div>
+  <span class="big" aria-hidden="true">{p.figure}</span>
+  {p.href && <span class="go" aria-hidden="true">Read case study →</span>}
+  <span class="k">{p.kicker}</span>
+  <h3>{p.title}</h3>
+  <p>{p.blurb}</p>
+  <span class="pr">{p.proof}</span>
+</Tag>

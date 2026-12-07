@@ -1,0 +1,8 @@
+/* One colour per project. Shared by the cards and the case page media box.
+   Classes, not style attributes: the CSP blocks inline styles. */
+.art-jumps{--art:radial-gradient(90% 120% at 85% 0%,#23806a 0%,#0f3a38 38%,#0a1416 70%,#07080a)}
+.art-aitest{--art:radial-gradient(110% 120% at 20% 0%,#3149a6,#131c42 48%,#07080a)}
+.art-jobagent{--art:radial-gradient(110% 120% at 80% 0%,#6a40a3,#261843 48%,#07080a)}
+.art-riffle{--art:radial-gradient(110% 120% at 30% 0%,#a0662a,#3d2612 50%,#07080a)}
+.art-addons{--art:radial-gradient(110% 120% at 50% 0%,#1e6a88,#0f2a36 50%,#07080a)}
+.art-idlegame{--art:radial-gradient(110% 120% at 60% 0%,#8f3549,#33131c 50%,#07080a)}

@@ -1,0 +1,75 @@
+---
+// Stand-in ported from v0.3. Phase 4 replaces it with the Markdown case study
+// template and facts checked against the Jumps repo.
+import Base from "../../layouts/Base.astro";
+import { site } from "../../data/site";
+import "../../styles/art.css";
+import "../../styles/case.css";
+
+const lede = "A guild leaderboard for jumping, with duels, challenges and a weekly goal. It syncs between players with no server of its own, and every release passes 50 simulated scenarios first.";
+const chips = ["duelrank", "crown_catchup", "upgrade", "bnet_offline", "msgsize", "tracereplay", "weekly", "prestige", "throttle", "mesh"];
+---
+<Base title={`Jumps · ${site.name}`} description={lede}>
+  <main class="case-jumps" aria-labelledby="ctitle">
+    <div class="w">
+      <a class="crumb" href="/#work"><span aria-hidden="true">←</span> All work</a>
+      <div class="chead">
+        <span class="k">WoW addon · Forever</span>
+        <h1 id="ctitle">Jumps</h1>
+        <p>{lede}</p>
+      </div>
+      <div class="media art-jumps"><span>Screenshot or short clip: the leaderboard, then a jump duel</span></div>
+      <div class="cg">
+        <div class="body">
+          <section>
+            <h2>The problem</h2>
+            <p>Friends wanted to know who in the guild really jumps the most. A WoW addon can't call a web server, so a shared leaderboard has to live entirely inside the game: every player's addon talks to the others through the game's own addon channels, with small messages and strict limits.</p>
+          </section>
+          <section>
+            <h2>What I built</h2>
+            <ul>
+              <li>A jump counter across all characters, with jump levels, prestige stars and combos.</li>
+              <li>A leaderboard that fills itself from guild, friends and Battle.net friends. No setup, no accounts, and strangers from a dungeon never end up on it.</li>
+              <li>Over 100 challenges, daily challenges, an hourly crown race and a weekly goal everyone works on together.</li>
+              <li>Rated 30-second jump duels between players who happen to be jumping at the same time.</li>
+              <li>Fair-play rules: hopping against a wall or pressing jump while stunned doesn't count.</li>
+            </ul>
+          </section>
+          <section>
+            <h2>How I proved it</h2>
+            <p>You can't gather a guild of real players for every change, so I built a multi-client simulator. It loads the addon against a stub of the WoW API, lets several clients talk to each other, and runs each scenario as a script with pass and fail checks. Recorded jump traces from the real game are replayed through it.</p>
+            <div class="term" role="group" aria-label="What one check run prints"><i>$ sh tools/check.sh</i><br />lua5.1: <b>OK</b> · luajit: <b>OK</b> · load <b>OK</b><br />scenario_duelrank: <b>passed</b>, 0 failed<br />scenario_crown_catchup: <b>passed</b>, 0 failed<br />scenario_msgsize: <b>passed</b>, 0 failed<br />… 50 scenarios</div>
+            <p>Some scenarios run against older release tags to check that upgrades keep players' data. One checks that every message fits the game's 250-byte limit.</p>
+            <div class="chips">{chips.map((c) => <span>{c}</span>)}</div>
+          </section>
+          <section>
+            <h2>How it ships</h2>
+            <div class="flow">
+              <div><small>01</small><b>Check</b>All scenarios pass</div>
+              <div><small>02</small><b>Version</b>Bump and changelog</div>
+              <div><small>03</small><b>Tag</b>Release on GitHub</div>
+              <div><small>04</small><b>Publish</b>Actions uploads to CurseForge</div>
+            </div>
+            <p>Players get it through the CurseForge app. Latest release: 1.8.17.</p>
+          </section>
+        </div>
+        <aside class="rail" aria-label="Facts">
+          <dl>
+            <div><dt>Role</dt><dd>Solo: idea, code, tests, releases</dd></div>
+            <div><dt>Stack</dt><dd>Lua 5.1, Python test harness, GitHub Actions</dd></div>
+            <div><dt>Client</dt><dd>World of Warcraft, Forever</dd></div>
+            <div><dt>Proof</dt><dd>50 scenarios · Lua 5.1 + LuaJIT compile · load test</dd></div>
+            <div><dt>Links</dt><dd>
+              {site.links.curseforge && <><a href={site.links.curseforge}>CurseForge</a> · </>}
+              <a href={site.links.github}>GitHub</a>
+            </dd></div>
+          </dl>
+        </aside>
+      </div>
+      <nav class="pager" aria-label="More">
+        <a href="/#work"><small>← Back to</small><b>All work</b></a>
+        <div class="next"><small>Next case study</small><b>JobAgent (coming)</b></div>
+      </nav>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,96 @@
+/* Home page: hero, project bento, band, contact. Ported from v0.3. */
+
+/* hero */
+.hero{text-align:center;padding-block:clamp(56px,10vw,130px) clamp(36px,6vw,64px)}
+.badge{display:inline-flex;gap:9px;align-items:center;border:1px solid #232833;background:#0d1015cc;border-radius:999px;padding:6px 14px 6px 10px;font-size:13px;color:#c9ced6}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 #5ee39a88}
+.hero h1{font-size:clamp(40px,6.4vw,84px);font-weight:600;letter-spacing:-.045em;line-height:1;margin:24px auto 20px;max-width:16ch}
+.hero h1 span{color:var(--dim);transition:color .6s}
+.hero h1:hover span{color:#8d95a3}
+.hero p.l{color:var(--soft);max-width:44ch;margin:0 auto;font-size:clamp(17px,1.6vw,19px)}
+.cta{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
+.stats{display:flex;justify-content:center;gap:clamp(24px,6vw,72px);margin-top:52px;flex-wrap:wrap}
+.stats div{text-align:center}
+.stats b{display:block;font-size:clamp(30px,3.4vw,40px);font-weight:600;letter-spacing:-.03em}
+.stats span{font-size:13px;color:#7d8490}
+@media(prefers-reduced-motion:no-preference){
+ .badge i{animation:ping 2.6s var(--ease) infinite}
+ @keyframes ping{0%{box-shadow:0 0 0 0 #5ee39a88}70%,100%{box-shadow:0 0 0 8px #5ee39a00}}
+ .hero>*{animation:up .9s var(--ease) both}
+ .hero>*:nth-child(2){animation-delay:.06s}.hero>*:nth-child(3){animation-delay:.12s}.hero>*:nth-child(4){animation-delay:.18s}.hero>*:nth-child(5){animation-delay:.26s}
+ @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+
+/* section heads */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.sh h2{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.03em}
+.sh p{color:var(--dim);font-size:14px}
+@media(hover:none){.sh .hint{display:none}}
+
+/* cards */
+.work{padding-block:clamp(20px,4vw,40px) 70px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.card{grid-column:span 3;position:relative;border-radius:20px;background:var(--card);min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;isolation:isolate;text-decoration:none;color:inherit;--x:-500px;--y:-500px;overflow:hidden;transition:transform .35s var(--ease)}
+.card.wide{grid-column:span 6;min-height:440px}
+.card.small{grid-column:span 2;min-height:280px}
+.card .art{position:absolute;inset:0;z-index:-3;background:var(--art);border-radius:inherit}
+.card .art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#07080a 12%,#07080acc 35%,transparent 75%)}
+/* surface light */
+.card::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:radial-gradient(420px circle at var(--x) var(--y),#ffffff18,transparent 42%);opacity:0;transition:opacity .35s}
+.card:hover::before{opacity:1}
+/* edge light: reacts to the pointer anywhere near, so neighbours' edges catch it too */
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--x) var(--y),#ffffff70,#ffffff10 45%,transparent 70%),linear-gradient(var(--line),var(--line));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.card .big{position:absolute;top:18px;right:24px;font-size:clamp(64px,9vw,128px);font-weight:600;letter-spacing:-.05em;line-height:1;color:#ffffff17;z-index:-1;transition:color .4s,transform .6s var(--ease)}
+.card:hover .big{color:#ffffff2a}
+.card .k{font:12.5px "Geist Mono",ui-monospace,monospace;color:#8d94a0;text-transform:uppercase;letter-spacing:.04em;width:fit-content}
+.card h3{font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:6px 0 8px;width:fit-content}
+.card p{color:var(--soft);max-width:46ch;font-size:15px}
+.card .pr{display:flex;align-items:center;gap:8px;margin-top:14px;font:13px "Geist Mono",ui-monospace,monospace;color:#c9ced6}
+.card .pr::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.card .go{position:absolute;top:22px;left:24px;font-size:13px;color:var(--ink);border:1px solid #ffffff26;background:#07080a66;backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px;opacity:0;transition:opacity .25s,transform .25s var(--ease)}
+.card:hover .go,.card:focus-visible .go{opacity:1}
+@media(hover:none){.card .go{opacity:1}.card::before{opacity:.8;--x:85%;--y:10%}}
+@media(prefers-reduced-motion:no-preference){
+ .card:hover .big{transform:translateY(-4px)}
+ .card .go{transform:translateY(-4px)}
+ .card:hover .go,.card:focus-visible .go{transform:none}
+ /* Timeline on its own, more specific rule: the minifier would otherwise fold it
+    into the animation shorthand, which browsers reject. */
+ @supports (animation-timeline:view()){
+  .card{animation:rise linear both}
+  .grid>.card{animation-timeline:view();animation-range:entry 0% entry 65%}
+  @keyframes rise{from{opacity:0;transform:translateY(46px) scale(.965)}to{opacity:1;transform:none}}
+ }
+}
+@media(prefers-reduced-motion:no-preference) and (hover:none){.card .go{transform:none}}
+@media(max-width:860px){.card,.card.wide,.card.small{grid-column:span 6;min-height:300px}.card.wide{min-height:360px}}
+
+/* the Jumps card morphs into the Jumps case page header */
+.card.art-jumps h3{view-transition-name:jumps-title}
+.card.art-jumps .k{view-transition-name:jumps-kicker}
+.card.art-jumps .art{view-transition-name:jumps-art}
+
+/* now band */
+.band{padding-block:20px 70px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:22px;background:#0a0c10}
+.tile .k{font:12px "Geist Mono",ui-monospace,monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.tile h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:8px 0 6px}
+.tile p{color:var(--soft);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tools span{font:12.5px "Geist Mono",ui-monospace,monospace;color:#c9ced6;border:1px solid var(--line);background:#0e1116;border-radius:6px;padding:3px 8px}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center;padding-block:70px 80px;border-top:1px solid #12151b}
+.contact h2{font-size:clamp(34px,5vw,60px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.contact p{color:var(--soft);margin:14px auto 0;max-width:40ch}
+.mail{display:inline-flex;align-items:center;gap:6px;margin-top:26px;border:1px solid #2a2f38;background:#0e1116;border-radius:12px;padding:6px 6px 6px 16px;font:15px "Geist Mono",ui-monospace,monospace;max-width:100%}
+.mail span{overflow-wrap:anywhere;padding-block:8px}
+.mail:not(:has(button:not([hidden]))){padding-right:16px}
+.mail button{font:500 14px "Geist",system-ui,sans-serif;border:0;border-radius:8px;background:var(--ink);color:var(--bg);padding:8px 14px;cursor:pointer;min-width:84px;transition:transform .12s}
+.mail button:active{transform:scale(.96)}
+.links{display:flex;justify-content:center;gap:6px 20px;margin-top:18px;flex-wrap:wrap;font-size:14px}
+.links a{color:var(--soft);text-decoration:none}
+.links a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.mail button{transition:none}.mail button:active{transform:none}.hero h1 span{transition:none}}
