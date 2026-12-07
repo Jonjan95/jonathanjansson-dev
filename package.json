@@ -1,0 +1,26 @@
+{
+  "name": "jonathanjansson-dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-dist.mjs",
+    "facts:cache": "node scripts/update-facts-cache.mjs",
+    "test": "playwright test",
+    "lighthouse": "lhci autorun",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2"
+  }
+}

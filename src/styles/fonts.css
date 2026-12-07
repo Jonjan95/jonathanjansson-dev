@@ -1,0 +1,17 @@
+/* Geist and Geist Mono, self-hosted (the CSP blocks Google Fonts).
+   Latin subset only: it covers å, ä and ö. Files come from the
+   @fontsource-variable packages (OFL-1.1) and are bundled into /_astro/. */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2-variations");
+}

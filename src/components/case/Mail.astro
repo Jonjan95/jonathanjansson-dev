@@ -1,0 +1,11 @@
+---
+// A plain-text email, shown as it arrives: subject, then the body as written.
+interface Props {
+  /** What the block shows, for screen readers. */
+  label: string;
+  subject: string;
+  body: string;
+}
+const { label, subject, body } = Astro.props;
+---
+<div class="inbox" role="group" aria-label={label}><i>{subject}</i><pre>{body}</pre></div>

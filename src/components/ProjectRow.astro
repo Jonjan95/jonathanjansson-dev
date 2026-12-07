@@ -1,0 +1,13 @@
+---
+import type { Project } from "../data/projects";
+import Chips from "./Chips.astro";
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+---
+<article class="prow" id={p.id}>
+  <div class="pt"><span class="k">{p.kicker}</span><h3>{p.title}</h3></div>
+  <div class="pd"><p>{p.blurb}</p><Chips items={p.stack} /></div>
+</article>

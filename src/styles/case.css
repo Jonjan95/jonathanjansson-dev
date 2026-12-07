@@ -1,0 +1,50 @@
+/* A case study, shown inside its card when the card is opened.
+   Text from src/content/cases/*.mdx, laid out by CaseStudy.astro. */
+.case{padding:6px 24px 26px;border-top:1px solid var(--line)}
+.case .lede{color:var(--ink);font-size:clamp(18px,1.8vw,21px);max-width:52ch;padding:26px 0 22px}
+.media{position:relative;border-radius:16px;aspect-ratio:16/7;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center;color:#c9ced6;font-size:14px;isolation:isolate;text-align:center;padding:16px}
+.media::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--art)}
+.media::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#07080acc,transparent 60%)}
+.media span{border:1px dashed #ffffff40;border-radius:10px;padding:10px 16px;background:#07080a55;backdrop-filter:blur(4px)}
+.media.clip{padding:0;aspect-ratio:auto;display:block;background:#07080a;max-width:776px;margin-inline:auto}
+.media.clip::before,.media.clip::after{display:none}
+.media.clip video{display:block;width:100%;height:auto}
+.shot{margin:4px 0 18px}
+.shot img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#0a0c10}
+.shot figcaption{font-size:13px;color:var(--dim);margin-top:8px}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:40px 64px;padding:40px 0 10px}
+.body h4{font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-.03em;margin:0 0 12px}
+.body h4:not(:first-child){margin-top:30px;padding-top:30px;border-top:1px solid #14171d}
+.body p{color:#c9ced6;max-width:64ch;margin-bottom:12px}
+.body ul{color:#c9ced6;padding-left:20px;max-width:64ch;margin:0}
+.body li{margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chips span{font:12.5px "Geist Mono",ui-monospace,monospace;color:#c9ced6;border:1px solid var(--line);background:#0e1116;border-radius:6px;padding:3px 8px}
+.term{border:1px solid var(--line);background:#0a0c10;border-radius:12px;padding:14px 16px;font:13px/1.8 "Geist Mono",ui-monospace,monospace;color:var(--soft);margin:8px 0 14px;overflow-x:auto}
+.term b{color:var(--ok);font-weight:400}
+.term i{color:var(--ink);font-style:normal}
+.inbox{border:1px solid var(--line);background:#0a0c10;border-radius:12px;padding:14px 16px;margin:8px 0 18px;font:13px/1.7 "Geist Mono",ui-monospace,monospace;color:var(--soft)}
+.inbox i{display:block;color:var(--ink);font-style:normal;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #14171d}
+.inbox pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.flow div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--soft);background:#0a0c10}
+.flow b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+.flow small{font:12px "Geist Mono",ui-monospace,monospace;color:var(--dim)}
+.rail{position:sticky;top:84px;align-self:start;border:1px solid var(--line);border-radius:16px;padding:18px;background:#0a0c10;font-size:14px}
+.rail dl{margin:0;display:grid;gap:14px}
+.rail dt{font:11.5px "Geist Mono",ui-monospace,monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.rail dd{margin:2px 0 0;color:#c9ced6}
+.case .close{display:flex;justify-content:center;padding-top:10px}
+@media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}.rail{position:static}.flow{grid-template-columns:1fr 1fr}.media{aspect-ratio:4/3}.case{padding-inline:18px}}
+
+/* as the card drops open, its content settles in, in reading order */
+@media(prefers-reduced-motion:no-preference){
+ .card[open] .case>*,.card[open] .cg>*{animation:case-in .6s var(--ease) both}
+ .card[open] .case>.lede{animation-delay:.08s}
+ .card[open] .case>.media{animation-delay:.16s}
+ .card[open] .case>.cg{animation:none}
+ .card[open] .cg>.body{animation-delay:.26s}
+ .card[open] .cg>.rail{animation-delay:.34s}
+ .card[open] .case>.close{animation-delay:.4s}
+ @keyframes case-in{from{opacity:0;transform:translateY(16px)}}
+}

@@ -1,0 +1,9 @@
+---
+// Small monospace tags, e.g. the names of test scenarios.
+interface Props {
+  items: string[];
+  label?: string;
+}
+const { items, label } = Astro.props;
+---
+<div class="chips" role="list" aria-label={label}>{items.map((c) => <span role="listitem">{c}</span>)}</div>

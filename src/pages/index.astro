@@ -1,0 +1,93 @@
+---
+import Base from "../layouts/Base.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import Chips from "../components/Chips.astro";
+import { featured, more } from "../data/projects";
+import { experience } from "../data/experience";
+import { site } from "../data/site";
+import { facts } from "../data/facts";
+import "../styles/art.css";
+import "../styles/home.css";
+import "../styles/case.css";
+
+// Copy from v0.3, swapped for approved texts once phase 1 is done.
+const stats = [
+  { value: String(facts.jumps.scenarios), label: "simulator scenarios per release" },
+  { value: String(facts.aitest.backendTests), label: "backend tests" },
+  { value: facts.jumps.release, label: "latest release, shipped by CI" },
+];
+
+const tools = [
+  "Java 21", "Spring Boot", "Playwright", "TypeScript", "React", "Next.js",
+  "PostgreSQL", "Docker", "GitHub Actions", "Azure DevOps", "Lua",
+];
+
+const contactLinks = [
+  { label: "LinkedIn", href: site.links.linkedin },
+  { label: "GitHub", href: site.links.github },
+  { label: "CurseForge", href: site.links.curseforge },
+  { label: "CV (PDF)", href: site.links.cv },
+].filter((l): l is { label: string; href: string } => Boolean(l.href));
+---
+<Base title={site.title} description={site.description}>
+  <main id="home">
+    <section class="w hero">
+      <span class="badge"><i></i>Open for LIA · {site.lia.short}</span>
+      <h1>Most of what I build started as <span>something I needed myself.</span></h1>
+      <p class="l">{site.description}</p>
+      <div class="cta">
+        <a class="btn p" href="#work">See the work <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn" href="#jumps">Read a case study</a>
+      </div>
+      <div class="stats">
+        {stats.map((s) => <div><b>{s.value}</b><span>{s.label}</span></div>)}
+      </div>
+    </section>
+
+    <section class="w work" id="work" aria-labelledby="work-h">
+      <div class="sh"><h2 id="work-h">Selected work</h2><p class="hint">Move your pointer over the cards</p></div>
+      <div class="grid">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <div class="more">
+        <div class="more-h"><h3>More projects</h3><a href={site.links.github}>All on GitHub ↗</a></div>
+        {more.map((p) => <ProjectRow project={p} />)}
+      </div>
+    </section>
+
+    <section class="w about" id="now" aria-labelledby="exp-h">
+      <div>
+        <h2 id="exp-h">Experience and education</h2>
+        <ol class="tl">
+          {experience.map((e) => (
+            <li class:list={{ now: e.now }}>
+              <span class="when">{e.when}</span>
+              <div><h3>{e.title}</h3><span class="where">{e.where}</span>{e.text && <p>{e.text}</p>}</div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="tile">
+        <span class="k">How I work</span>
+        <h3>Ideas into tools</h3>
+        <p>I build the tools I wish existed, and nothing counts as done until it's tested. I work with Claude Code daily, inside guardrails.</p>
+        <Chips items={tools} label="Toolbox" />
+      </div>
+    </section>
+
+    <section class="w contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Let's build something.</h2>
+      <p>Looking for an LIA from {site.lia.long}, in Malmö, Lund or remote.</p>
+      <div class="mail"><span id="addr">{site.email}</span><button id="copy" type="button" hidden>Copy</button></div>
+      <div class="links">
+        {contactLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+      </div>
+    </section>
+  </main>
+  <script>
+    import "../scripts/torch";
+    import "../scripts/cases";
+    import "../scripts/clips";
+  </script>
+</Base>
