@@ -126,7 +126,7 @@ retaken. The result is noted per file in the Decisions table.
 - [x] **AC8** Each clip file is under 1.5 MB and has no audio track. *Check:* file size and `ffprobe`.
 - [ ] **AC9** Every committed image and clip passed the privacy pass, noted in Decisions.
   *Check:* reviewer reads the notes and looks at the files.
-- [ ] **AC10** Preview link on Cloudflare shows the images and clip with the security headers unchanged.
+- [x] **AC10** Preview link on Cloudflare shows the images and clip with the security headers unchanged.
   *Check:* open the branch preview, compare response headers with today's.
 
 Always (from the coordinator's rules):
@@ -169,3 +169,4 @@ Each with a proposed default, so you can just say yes.
 | 2026-12-07 | Privacy pass, first batch. From `Pictures\portfolio`: jumps1 (Overview) shows only Jonathan's own character, used as `src/assets/work/jumps.png` (cropped to 16:10). jumps2 (Leaderboard) shows eleven other players' character names: **not used**. jumps3 (Challenges) and jumps4 (Settings) are clean but not used yet. From the JumpCounter simulator replay (branch `claude/sim-replay-1ce601`): all names invented, message log holds only made-up IDs and realms; `duel-live.png` used as the clip poster, `duel.gif` encoded as the clip. |
 | 2026-12-07 | Deviations, Jumps clip: the simulator replay instead of a game recording (it shows the testing story; the in-game look is on the card). It runs 22 s, not 5 to 8 s, to keep the duel from invite to result; 465 KB H.264, no audio. WebM dropped (it came out larger than the MP4). The clip is capped at its own 776 px width so it never upscales. Cards with a screenshot hide the big figure, which sat on top of the picture. |
 | 2026-12-07 | Checked: phone first screen 29 KB of images, layout shift 0, no sideways scroll at 1440, 390 and 320 px; clip plays on screen at 1440 and 320. AC1 waits for AI Test Engineer, JobAgent, Riffle, IdleGame and the addons screenshots (they keep their gradient until then); AC9 per batch; AC10 after the push. |
+| 2026-12-07 | AC10: preview (deploy of bca23e5) serves the clip as video/mp4 and images as AVIF with the immutable cache; CSP and other headers unchanged; `/#jumps` opens and plays the clip with no console errors. |
