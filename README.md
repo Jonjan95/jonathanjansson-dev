@@ -13,11 +13,44 @@ npm install
 npm run dev       # local dev server with reload
 npm run build     # build the site into dist/
 npm run check     # after a build: fails if anything in dist/ breaks the CSP
+npm test          # after a build: browser tests, axe and unit tests (Playwright)
+npm run lighthouse  # after a build: Lighthouse budgets
 npm run preview   # serve dist/ locally
 ```
 
-The local servers don't apply `public/_headers`, so check the CSP on a
-Cloudflare preview link (see Deploy).
+`npm test` serves `dist/` with `scripts/serve-dist.mjs`, which applies
+`public/_headers` like Cloudflare does, so a CSP violation fails a test. The
+first time, install the browser: `npx playwright install chromium`. For
+Lighthouse on Windows, point it at that browser:
+`CHROME_PATH=$(node -e "console.log(require('playwright-core').chromium.executablePath())") npm run lighthouse`.
+
+## Tests
+
+| File | Checks |
+| --- | --- |
+| `tests/links.spec.ts` | Every `#` link has a target; no empty or `#` links; outside links are https; site links answer 200. |
+| `tests/keyboard.spec.ts` | Tab reaches nav, cards and contact links in order, always with a visible focus ring; Enter opens a card. |
+| `tests/cases.spec.ts` | Each case opens by click and by `/#id`, has its four sections and facts, loads its pictures only when opened; Close goes back to the card. |
+| `tests/layout.spec.ts` | No sideways scroll at 320 and 390 px with any case open. |
+| `tests/motion.spec.ts` | With reduced motion nothing animates and the clip stays paused. |
+| `tests/email.spec.ts` | Copy puts the address on the clipboard. |
+| `tests/notfound.spec.ts` | Unknown addresses answer 404 with the 404 page. |
+| `tests/a11y.spec.ts` | axe finds no violations on the home page, the 404 page and each open case. |
+| `tests/facts.spec.ts` | The numbers read from GitHub (unit tests, no browser). |
+
+Every browser test also fails on any console error, which includes anything the
+CSP blocks. Each runs at desktop and phone size. Budgets for Lighthouse are in
+`lighthouserc.json`.
+
+## Numbers on the page
+
+Every number about a project comes from `src/data/facts.ts`. The Jumps release
+and scenario count are read from GitHub when the site is built; the rest are
+written there by hand with their source. Use them in a case file's frontmatter
+as `{jumps.release}`, or in its text as `{facts.jumps.release}` after
+`import { facts } from "../../data/facts";`. An unknown name fails the build.
+Without internet, a local build uses `src/data/facts.cache.json` and says so;
+`npm run facts:cache` refreshes it.
 
 ## Where things live
 
@@ -25,9 +58,13 @@ Cloudflare preview link (see Deploy).
 | --- | --- |
 | `src/pages/index.astro` | The home page (the site is one page). |
 | `src/layouts/Base.astro` | The shared page: head, header, footer, fonts. |
-| `src/components/` | Header, footer, project card. `cases/` holds the case studies that open inside their card. |
+| `src/components/` | Header, footer, project card, case study template; `case/` holds the blocks a case file can use. |
 | `src/data/projects.ts` | The project cards. |
 | `src/data/site.ts` | Name, email, LIA dates and links. A link set to `null` is not shown. |
+| `src/data/facts.ts` | Every number shown about a project (see Numbers on the page). |
+| `src/content/cases/` | The case studies, one MDX file per project. |
+| `tests/`, `playwright.config.ts`, `lighthouserc.json` | The checks (see Tests). |
+| `.github/workflows/site.yml` | CI: build, check, test, deploy. |
 | `src/styles/` | CSS. `art.css` holds one colour per project. |
 | `src/scripts/` | The card light (`torch.ts`), case study links (`cases.ts`), header and copy email (`site.ts`). |
 | `public/` | Copied as is: `_headers`, `favicon.svg`. |
@@ -102,18 +139,33 @@ job ads or letters, and file paths. `npm run check` fails on an image over
 
 ## Deploy
 
-Cloudflare Pages builds the site from GitHub:
-
-| Setting | Value |
-| --- | --- |
-| Framework preset | Astro |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Node version | from `.node-version` |
-| Production branch | `main` |
-| Preview branches | all other branches |
+GitHub Actions (`.github/workflows/site.yml`) runs on every push and pull
+request: it reads the numbers from GitHub, builds, runs `npm run check`, the
+tests and the Lighthouse budgets, then builds once more with the footer line
+("N checks passed", linking to the run) and deploys to Cloudflare Pages.
+**Nothing is deployed when any check fails**: the preview or live site stays as
+it was.
 
 - **Pushing to `main` deploys the live site.**
-- Pushing any other branch builds a preview at
-  `https://<branch>.<project>.pages.dev`. Do the work on a branch and check the
-  preview before merging.
+- Pushing any other branch deploys a preview at
+  `https://<branch>.jonathanjansson-dev.pages.dev`. Do the work on a branch and
+  check the preview before merging.
+
+### One-time setup (Jonathan)
+
+Until this is done, the workflow runs every check but skips the deploy, and
+Cloudflare keeps building the site itself as before.
+
+1. Cloudflare dashboard → My Profile → API Tokens → Create Token → "Create
+   Custom Token": permission **Account · Cloudflare Pages · Edit**, limited to
+   your account. Copy the token.
+2. Your account id: Workers & Pages → the right-hand column of the overview.
+3. GitHub → the repo → Settings → Secrets and variables → Actions → New
+   repository secret: `CLOUDFLARE_API_TOKEN` (the token) and
+   `CLOUDFLARE_ACCOUNT_ID` (the id).
+4. Cloudflare → Workers & Pages → jonathanjansson-dev → Settings → Builds →
+   **pause automatic deployments** (or disconnect Git), so only CI deploys.
+5. Push any commit: the run ends with "Deploy to Cloudflare Pages".
+
+At launch (phase 6): make the "Build, check, deploy" check required for `main`
+(Settings → Branches), so a pull request can't merge with a failing check.
