@@ -1,6 +1,6 @@
 # Phase 6: Launch polish and go-live
 
-Status: Approved
+Status: In progress (waits on the email alias, the CV and the go-live)
 Plan reference: "jonathanjansson.dev Release Plan" artifact, phase 6 "Launch polish and go-live".
 Builds on: [phase 2](phase-2-astro-foundation.md) (site, CSP, `site.ts`), [phase 4](phase-4-case-studies.md)
 (cases inside their cards, `/#id` links), [phase 5](phase-5-proof.md) (test suite, CI deploy, the 404 page).
@@ -72,14 +72,14 @@ itself.
 
 ## Acceptance criteria
 
-- [ ] **AC1** The home page has a title, a description, a canonical URL and `og:title`, `og:description`,
+- [x] **AC1** The home page has a title, a description, a canonical URL and `og:title`, `og:description`,
   `og:url`, `og:image` and `twitter:card=summary_large_image`, all with absolute `https://jonathanjansson.dev`
   URLs. *Test:* `meta.spec`. The image the tag names loads as a 1200×630 PNG.
-- [ ] **AC2** Every icon the page links to loads: `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`
+- [x] **AC2** Every icon the page links to loads: `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`
   (180×180). *Test:* `meta.spec`. A deleted icon fails `npm run check` (try it once).
-- [ ] **AC3** Opening a case from its card or its `/#id` link puts the case's name in the tab title.
+- [x] **AC3** Opening a case from its card or its `/#id` link puts the case's name in the tab title.
   Closing the case restores the home title. *Test:* `cases.spec`, desktop and phone.
-- [ ] **AC4** `sitemap.xml` lists only `https://jonathanjansson.dev/`. `robots.txt` names the sitemap. The
+- [x] **AC4** `sitemap.xml` lists only `https://jonathanjansson.dev/`. `robots.txt` names the sitemap. The
   404 page has `noindex`. *Test:* `meta.spec`. *Check:* the branch preview answers with
   `X-Robots-Tag: noindex`.
 - [ ] **AC5** The email on the page is the alias, and Copy puts it on the clipboard. The placeholder
@@ -89,7 +89,7 @@ itself.
   *Check:* the PDF has no phone number or home address, read before commit.
 - [ ] **AC7** With analytics on, the live site sends no CSP violations, and visits show up in Cloudflare's
   Web Analytics. The browser fixture fails on any console error, so AC9 also covers the first part.
-- [ ] **AC8** The Lighthouse budgets and the AC8 rule from phase 5 still hold. The site's own JavaScript
+- [x] **AC8** The Lighthouse budgets and the AC8 rule from phase 5 still hold. The site's own JavaScript
   grows only by the case-title change. *Test:* CI.
 - [ ] **AC9** After the merge, `BASE_URL=https://jonathanjansson.dev npx playwright test --project=desktop
   --project=phone` passes. The live footer shows the `main` run's check count and links to it.
@@ -135,3 +135,7 @@ Each one has a proposed default, so you can just say yes.
 | --- | --- |
 | 2026-12-07 | Drafted. Jonathan: texts change after launch, so this phase uses stand-in wording and doesn't wait for the copy round. |
 | 2026-12-07 | Approved with all five default answers. |
+| 2026-12-07 | Built: head tags, `npm run icons` (preview image and icons rendered in the site's fonts), sitemap endpoint, robots.txt, `noindex` 404, case tab titles, `BASE_URL` live runs. CI run 47936563896 green, 70 checks; preview sends `X-Robots-Tag: noindex`. |
+| 2026-12-07 | `check-dist`'s image rule never ran: a backspace character stood where `\b` should be in `/<img\b/`, and `\s` in a template string lost its backslash. Fixed; a deliberately broken `<img>`, a missing `og.png` and the placeholder email each fail the check now. |
+| 2026-12-07 | Web Analytics turned on for the Pages project; Pages injects the beacon on previews too. The CSP allows it. Cloudflare's report endpoint refuses preview hosts with a CORS error, so the test fixture ignores failed reports to `cloudflareinsights.com/cdn-cgi/rum` only; a CSP block still fails. Against the preview: 58 passed, 2 skipped (CV). |
+| 2026-12-07 | Email Routing: Cloudflare's MX, DKIM and SPF records added to the domain. Destination address and the `hello@` rule wait on Jonathan. |
