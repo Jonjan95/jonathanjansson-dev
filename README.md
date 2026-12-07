@@ -30,10 +30,11 @@ Lighthouse on Windows, point it at that browser:
 | --- | --- |
 | `tests/links.spec.ts` | Every `#` link has a target; no empty or `#` links; outside links are https; site links answer 200. |
 | `tests/keyboard.spec.ts` | Tab reaches nav, cards and contact links in order, always with a visible focus ring; Enter opens a card. |
-| `tests/cases.spec.ts` | Each case opens by click and by `/#id`, has its four sections and facts, loads its pictures only when opened; Close goes back to the card. |
+| `tests/cases.spec.ts` | Each case opens by click and by `/#id`, has its four sections and facts, loads its pictures only when opened; Close goes back to the card; the tab title names the open case. |
 | `tests/layout.spec.ts` | No sideways scroll at 320 and 390 px with any case open. |
 | `tests/motion.spec.ts` | With reduced motion nothing animates and the clip stays paused. |
-| `tests/email.spec.ts` | Copy puts the address on the clipboard. |
+| `tests/email.spec.ts` | Copy puts the address on the clipboard; it's the site alias; the CV link serves a PDF (skipped until there is one). |
+| `tests/meta.spec.ts` | Title, description, canonical, link preview tags and image, icons, sitemap, robots.txt, `noindex` on the 404 page. |
 | `tests/notfound.spec.ts` | Unknown addresses answer 404 with the 404 page. |
 | `tests/a11y.spec.ts` | axe finds no violations on the home page, the 404 page and each open case. |
 | `tests/facts.spec.ts` | The numbers read from GitHub (unit tests, no browser). |
@@ -41,6 +42,19 @@ Lighthouse on Windows, point it at that browser:
 Every browser test also fails on any console error, which includes anything the
 CSP blocks. Each runs at desktop and phone size. Budgets for Lighthouse are in
 `lighthouserc.json`.
+
+To run the browser tests against a deployed site instead of a local build:
+
+```sh
+BASE_URL=https://jonathanjansson.dev npx playwright test --project=desktop --project=phone
+```
+
+## Link preview and icons
+
+`public/og.png` (1200×630), `public/apple-touch-icon.png` and
+`public/favicon.ico` are made from `public/favicon.svg` and the hero text by
+`npm run icons`, and committed. Run it again after changing the mark, the
+headline or the LIA dates. Titles and the description live in `src/data/site.ts`.
 
 ## Numbers on the page
 
@@ -136,6 +150,9 @@ job ads or letters, and file paths. `npm run check` fails on an image over
 - **Private tools stay private.** They live on subdomains behind Cloudflare
   Access (login required). The root domain stays public: never put it behind
   Access, and never publish personal data from private tools here.
+- **Outside hosts.** The only ones the CSP allows are Cloudflare Web
+  Analytics' beacon (`static.cloudflareinsights.com`, reporting to
+  `cloudflareinsights.com`), which Cloudflare Pages adds to every page.
 
 ## Deploy
 

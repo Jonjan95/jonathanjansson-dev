@@ -30,12 +30,12 @@ const contactLinks = [
   { label: "CV (PDF)", href: site.links.cv },
 ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 ---
-<Base title={site.name} description="Jonathan Jansson: projects and tools.">
+<Base title={site.title} description={site.description}>
   <main id="home">
     <section class="w hero">
       <span class="badge"><i></i>Open for LIA · {site.lia.short}</span>
       <h1>Most of what I build started as <span>something I needed myself.</span></h1>
-      <p class="l">A job agent for my own LIA search, WoW addons my friends asked for, a game or two. Each one tested before it ships.</p>
+      <p class="l">{site.description}</p>
       <div class="cta">
         <a class="btn p" href="#work">See the work <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn" href="#jumps">Read a case study</a>

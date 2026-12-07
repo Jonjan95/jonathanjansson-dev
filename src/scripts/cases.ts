@@ -3,6 +3,14 @@
 // /#jumps, and a Close button at the end of a long case study.
 const cards = [...document.querySelectorAll<HTMLDetailsElement>("details.card")];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const homeTitle = document.title;
+const siteName = homeTitle.split(" · ")[0];
+
+// The tab names the open case, so a bookmark or a shared /#id reads right.
+function syncTitle() {
+  const open = cards.find((c) => c.open);
+  document.title = open?.dataset.title ? `${open.dataset.title} · ${siteName}` : homeTitle;
+}
 
 function scrollToCard(card: HTMLElement) {
   card.scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" });
@@ -18,6 +26,7 @@ function openFromHash() {
 
 for (const card of cards) {
   card.addEventListener("toggle", () => {
+    syncTitle();
     const here = location.hash.slice(1) === card.id;
     if (card.open && !here) history.replaceState(null, "", `#${card.id}`);
     else if (!card.open && here) history.replaceState(null, "", location.pathname);

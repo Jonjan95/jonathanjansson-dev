@@ -1,9 +1,11 @@
 // Guards the CSP and the media budget until phase 5 brings real tests. Fails
 // if any built HTML has inline code the CSP would block, a dead "#" link, a
 // request to an outside font host, or an <img> without width, height or alt;
-// or if a served image is over 300 KB or a clip over 1.5 MB.
+// or if a served image is over 300 KB or a clip over 1.5 MB. Phase 6: fails on
+// the old placeholder email, and on an icon or preview image the head names
+// that isn't in the build.
 // Run after `npm run build`: `npm run check`.
-import { readdir, readFile, stat } from "node:fs/promises";
+import { access, readdir, readFile, stat } from "node:fs/promises";
 import { extname, join, relative } from "node:path";
 
 const dist = new URL("../dist/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
@@ -25,9 +27,9 @@ const budget = {
 // Every <img> needs width and height (no layout shift) and alt.
 function imgProblems(html) {
   const out = [];
-  for (const tag of html.match(/<img[^>]*>/gi) ?? []) {
+  for (const tag of html.match(/<img\b[^>]*>/gi) ?? []) {
     for (const attr of ["width", "height", "alt"]) {
-      if (!new RegExp(`\s${attr}\s*=`, "i").test(tag)) out.push(`<img> without ${attr}`);
+      if (!new RegExp(`\\s${attr}\\s*=`, "i").test(tag)) out.push(`<img> without ${attr}`);
     }
   }
   return out;
@@ -39,7 +41,18 @@ const rules = [
   ["style= attribute", /\sstyle\s*=/gi],
   ["dead href=\"#\" link", /href\s*=\s*["']#["']/gi],
   ["outside font host", /fonts\.(googleapis|gstatic)\.com/gi],
+  ["placeholder email", /email@jonathanjansson\.dev/gi],
 ];
+
+// Files the <head> points at: icons, and the link preview image (absolute URL).
+function headFiles(html) {
+  const out = [];
+  for (const m of html.matchAll(/<link[^>]+rel="(?:icon|apple-touch-icon)"[^>]*href="(\/[^"]+)"/gi)) out.push(m[1]);
+  for (const m of html.matchAll(/<meta[^>]+property="og:image"[^>]*content="https:\/\/jonathanjansson\.dev(\/[^"]+)"/gi)) out.push(m[1]);
+  return out;
+}
+
+const exists = (p) => access(p).then(() => true, () => false);
 
 let files = 0;
 let media = 0;
@@ -62,6 +75,9 @@ try {
       if (hits) problems.push(`${relative(dist, file)}: ${hits.length} × ${name}`);
     }
     for (const p of imgProblems(html)) problems.push(`${relative(dist, file)}: ${p}`);
+    for (const p of headFiles(html)) {
+      if (!(await exists(join(dist, p)))) problems.push(`${relative(dist, file)}: names ${p}, which isn't in the build`);
+    }
   }
 } catch (err) {
   console.error(`Could not read dist/ (run npm run build first): ${err.message}`);

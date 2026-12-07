@@ -9,7 +9,8 @@
     "check": "node scripts/check-dist.mjs",
     "facts:cache": "node scripts/update-facts-cache.mjs",
     "test": "playwright test",
-    "lighthouse": "lhci autorun"
+    "lighthouse": "lhci autorun",
+    "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

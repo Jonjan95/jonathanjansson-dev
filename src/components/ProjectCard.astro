@@ -16,7 +16,7 @@ const entry = await getEntry("cases", p.id);
 const classes = ["card", `art-${p.id}`];
 ---
 {entry ? (
-  <details class:list={classes} id={p.id} name="work">
+  <details class:list={classes} id={p.id} name="work" data-title={p.title}>
     <summary class="face">
       <div class="art"></div>
       {p.figure && <span class="big" aria-hidden="true">{p.figure}</span>}

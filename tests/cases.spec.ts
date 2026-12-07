@@ -39,3 +39,17 @@ for (const id of CASES) {
     await expect(page.locator(`#${id}`)).toHaveAttribute("open", "");
   });
 }
+
+test("the tab title names the open case, and goes back when it closes", async ({ page }) => {
+  await page.goto("/");
+  const home = await page.title();
+  await page.locator("#jumps summary").click();
+  await expect(page).toHaveTitle("Jumps · Jonathan Jansson");
+  await page.locator("#jobagent summary").click();
+  await expect(page).toHaveTitle("JobAgent · Jonathan Jansson");
+  await page.locator("#jobagent summary").click();
+  await expect(page).toHaveTitle(home);
+
+  await page.goto("/#aitest");
+  await expect(page).toHaveTitle("AI-Powered Test Engineer · Jonathan Jansson");
+});

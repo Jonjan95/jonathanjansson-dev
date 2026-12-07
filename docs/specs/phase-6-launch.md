@@ -1,6 +1,6 @@
 # Phase 6: Launch polish and go-live
 
-Status: Draft
+Status: Approved
 Plan reference: "jonathanjansson.dev Release Plan" artifact, phase 6 "Launch polish and go-live".
 Builds on: [phase 2](phase-2-astro-foundation.md) (site, CSP, `site.ts`), [phase 4](phase-4-case-studies.md)
 (cases inside their cards, `/#id` links), [phase 5](phase-5-proof.md) (test suite, CI deploy, the 404 page).
@@ -134,3 +134,4 @@ Each one has a proposed default, so you can just say yes.
 | Date | Decision |
 | --- | --- |
 | 2026-12-07 | Drafted. Jonathan: texts change after launch, so this phase uses stand-in wording and doesn't wait for the copy round. |
+| 2026-12-07 | Approved with all five default answers. |

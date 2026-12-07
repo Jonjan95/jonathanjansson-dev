@@ -2,7 +2,11 @@
 // so the site never shows a dead "#" link.
 export interface Site {
   name: string;
-  /** Placeholder until the Cloudflare email alias exists (phase 6). */
+  /** Absolute address of the live site; link previews and the sitemap need it. */
+  url: string;
+  /** Stand-in wording until the copy round: the home page's tab title and description. */
+  title: string;
+  description: string;
   email: string;
   lia: { short: string; long: string };
   links: {
@@ -15,7 +19,11 @@ export interface Site {
 
 export const site: Site = {
   name: "Jonathan Jansson",
-  email: "email@jonathanjansson.dev",
+  url: "https://jonathanjansson.dev",
+  title: "Jonathan Jansson · Systems developer student in Malmö",
+  description:
+    "A job agent for my own LIA search, WoW addons my friends asked for, a game or two. Each one tested before it ships.",
+  email: "hello@jonathanjansson.dev",
   lia: {
     short: "25 Jan – 16 Apr 2027",
     long: "25 January to 16 April 2027",
