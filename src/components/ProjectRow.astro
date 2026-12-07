@@ -12,7 +12,7 @@ const shot = shotFor(p);
 ---
 <article class:list={["prow", { "has-shot": shot }]} id={p.id}>
   {shot && (
-    <Picture class="thumb" src={shot} alt={p.alt!} width={240} height={Math.round((240 * shot.height) / shot.width)} widths={[120, 240]} sizes="120px"
+    <Picture class="thumb" src={shot} alt={p.alt!} width={240} height={Math.round((240 * shot.height) / shot.width)} widths={[120, 240]} sizes="120px" quality={90}
       formats={["avif", "webp"]} fallbackFormat="jpg" loading="lazy" decoding="async" />
   )}
   <div class="pt"><span class="k">{p.kicker}</span><h3>{p.title}</h3></div>
