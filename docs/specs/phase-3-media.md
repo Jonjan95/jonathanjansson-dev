@@ -115,15 +115,15 @@ retaken. The result is noted per file in the Decisions table.
   *Test:* `npm run check`.
 - [x] **AC4** A project with no `image` looks exactly as it does today. *Check:* temporarily drop one
   image and compare.
-- [ ] **AC5** Phone load: on a 390 px viewport, the first screen downloads under 500 KB of images, and
+- [x] **AC5** Phone load: on a 390 px viewport, the first screen downloads under 500 KB of images, and
   images below the fold only load when scrolled to. *Check:* network panel in the browser pane, cache
   disabled.
-- [ ] **AC6** The page does not shift as images load (width/height or aspect-ratio reserved).
+- [x] **AC6** The page does not shift as images load (width/height or aspect-ratio reserved).
   *Check:* reload on a throttled connection and watch the cards.
 - [x] **AC7** The Jumps clip plays when opened and visible, pauses when scrolled away, downloads nothing
   before the case is opened, and with reduced motion shows the poster without playing.
   *Check:* browser pane with and without emulated reduced motion; network panel.
-- [ ] **AC8** Each clip file is under 1.5 MB and has no audio track. *Check:* file size and `ffprobe`.
+- [x] **AC8** Each clip file is under 1.5 MB and has no audio track. *Check:* file size and `ffprobe`.
 - [ ] **AC9** Every committed image and clip passed the privacy pass, noted in Decisions.
   *Check:* reviewer reads the notes and looks at the files.
 - [ ] **AC10** Preview link on Cloudflare shows the images and clip with the security headers unchanged.
@@ -166,3 +166,6 @@ Each with a proposed default, so you can just say yes.
 | 2026-12-07 | Spec drafted. |
 | 2026-12-07 | Approved by Jonathan with all five defaults: images on featured cards, he takes the screenshots, made-up or own names in Jumps shots, ffmpeg installed with winget, clip for Jumps only. |
 | 2026-12-07 | Pipeline built and checked with throwaway test-pattern media (not committed): AVIF/WebP/JPG at 400/640/960 (cards) and 120/240 (rows), width/height on every `<img>`, CSP check clean. Without media the built page is identical to the previous commit apart from asset names (AC4). Clip plays on screen, pauses off screen, stays paused if the visitor paused it, and with reduced motion only shows its poster (AC7). Deviation from Design: the clip poster sits in `data-poster` and the script sets it near the screen, because a `poster` attribute downloads even inside a closed case; without JavaScript the clip shows controls but no poster. A screenshot without `alt` fails the build. Cards grow about 160 px on a laptop (477 px tall), not the estimated 110. AC1, AC5, AC6, AC8 to AC10 wait for the real media. |
+| 2026-12-07 | Privacy pass, first batch. From `Pictures\portfolio`: jumps1 (Overview) shows only Jonathan's own character, used as `src/assets/work/jumps.png` (cropped to 16:10). jumps2 (Leaderboard) shows eleven other players' character names: **not used**. jumps3 (Challenges) and jumps4 (Settings) are clean but not used yet. From the JumpCounter simulator replay (branch `claude/sim-replay-1ce601`): all names invented, message log holds only made-up IDs and realms; `duel-live.png` used as the clip poster, `duel.gif` encoded as the clip. |
+| 2026-12-07 | Deviations, Jumps clip: the simulator replay instead of a game recording (it shows the testing story; the in-game look is on the card). It runs 22 s, not 5 to 8 s, to keep the duel from invite to result; 465 KB H.264, no audio. WebM dropped (it came out larger than the MP4). The clip is capped at its own 776 px width so it never upscales. Cards with a screenshot hide the big figure, which sat on top of the picture. |
+| 2026-12-07 | Checked: phone first screen 29 KB of images, layout shift 0, no sideways scroll at 1440, 390 and 320 px; clip plays on screen at 1440 and 320. AC1 waits for AI Test Engineer, JobAgent, Riffle, IdleGame and the addons screenshots (they keep their gradient until then); AC9 per batch; AC10 after the push. |

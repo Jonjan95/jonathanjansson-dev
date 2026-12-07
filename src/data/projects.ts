@@ -34,6 +34,7 @@ export const projects: Project[] = [
     stack: ["Lua 5.1", "Python test harness", "GitHub Actions"],
     role: "Solo",
     proof: "50 / 50 scenarios pass before every release",
+    alt: "The Jumps window in game: 72,066 total jumps, sixth of twelve on the leaderboard, jumps per day for the last week, and progress toward the next rank and challenges.",
     figure: "50",
     featured: true,
     hasCase: true,
