@@ -12,8 +12,8 @@ export interface Project {
   /** The large faint figure in the card's corner. */
   figure: string;
   size: CardSize;
-  /** Path of the case page, or null when the card has none yet. */
-  href: string | null;
+  /** True when the card opens into a case study (src/components/cases/). */
+  hasCase: boolean;
 }
 
 export const projects: Project[] = [
@@ -25,7 +25,7 @@ export const projects: Project[] = [
     proof: "50 / 50 scenarios pass before every release",
     figure: "50",
     size: "wide",
-    href: "/work/jumps/",
+    hasCase: true,
   },
   {
     id: "aitest",
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     proof: "55 backend tests",
     figure: "55",
     size: "half",
-    href: null,
+    hasCase: false,
   },
   {
     id: "jobagent",
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     proof: "Unit and E2E tests in every phase",
     figure: "E2E",
     size: "half",
-    href: null,
+    hasCase: false,
   },
   {
     id: "riffle",
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     proof: "Played through as a real build",
     figure: "v0",
     size: "small",
-    href: null,
+    hasCase: false,
   },
   {
     id: "addons",
@@ -65,7 +65,7 @@ export const projects: Project[] = [
     proof: "Tried in game before every release",
     figure: "4",
     size: "small",
-    href: null,
+    hasCase: false,
   },
   {
     id: "idlegame",
@@ -75,6 +75,6 @@ export const projects: Project[] = [
     proof: "Typed end to end",
     figure: "TS",
     size: "small",
-    href: null,
+    hasCase: false,
   },
 ];

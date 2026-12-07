@@ -5,6 +5,7 @@ import { projects } from "../data/projects";
 import { site } from "../data/site";
 import "../styles/art.css";
 import "../styles/home.css";
+import "../styles/case.css";
 
 // Copy from v0.3, swapped for approved texts once phase 1 is done.
 const stats = [
@@ -25,7 +26,7 @@ const contactLinks = [
   { label: "CV (PDF)", href: site.links.cv },
 ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 ---
-<Base title={site.name} description="Jonathan Jansson: projects and tools." expect="work">
+<Base title={site.name} description="Jonathan Jansson: projects and tools.">
   <main id="home">
     <section class="w hero">
       <span class="badge"><i></i>Open for LIA · {site.lia.short}</span>
@@ -33,7 +34,7 @@ const contactLinks = [
       <p class="l">A job agent for my own LIA search, WoW addons my friends asked for, a game or two. Each one tested before it ships.</p>
       <div class="cta">
         <a class="btn p" href="#work">See the work <span class="ar" aria-hidden="true">→</span></a>
-        <a class="btn" href="/work/jumps/">Read a case study</a>
+        <a class="btn" href="#jumps">Read a case study</a>
       </div>
       <div class="stats">
         {stats.map((s) => <div><b>{s.value}</b><span>{s.label}</span></div>)}
@@ -66,5 +67,6 @@ const contactLinks = [
   </main>
   <script>
     import "../scripts/torch";
+    import "../scripts/cases";
   </script>
 </Base>

@@ -1,20 +1,15 @@
-/* Case study page. Ported from v0.3. Phase 4 replaces it with a Markdown template. */
-.crumb{display:inline-flex;gap:8px;align-items:center;margin-top:28px;color:var(--soft);text-decoration:none;font-size:14px}
-.crumb:hover{color:var(--ink)}
-.crumb span{transition:transform .2s var(--ease)}
-.crumb:hover span{transform:translateX(-3px)}
-.chead{padding:22px 0 28px}
-.chead .k{display:block;width:fit-content;font:12.5px "Geist Mono",ui-monospace,monospace;color:#8d94a0;text-transform:uppercase;letter-spacing:.04em}
-.chead h1{font-size:clamp(52px,9vw,112px);font-weight:600;letter-spacing:-.055em;line-height:.95;margin:8px 0 18px;width:fit-content}
-.chead p{color:var(--soft);font-size:clamp(18px,1.8vw,21px);max-width:46ch}
-.media{position:relative;border-radius:22px;aspect-ratio:16/7;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center;color:#c9ced6;font-size:14px;isolation:isolate;text-align:center;padding:16px}
+/* A case study, shown inside its card when the card is opened.
+   Content ported from v0.3; phase 4 moves it to Markdown with checked facts. */
+.case{padding:6px 24px 26px;border-top:1px solid var(--line)}
+.case .lede{color:var(--ink);font-size:clamp(18px,1.8vw,21px);max-width:52ch;padding:26px 0 22px}
+.media{position:relative;border-radius:16px;aspect-ratio:16/7;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center;color:#c9ced6;font-size:14px;isolation:isolate;text-align:center;padding:16px}
 .media::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--art)}
 .media::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#07080acc,transparent 60%)}
 .media span{border:1px dashed #ffffff40;border-radius:10px;padding:10px 16px;background:#07080a55;backdrop-filter:blur(4px)}
-.cg{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:40px 64px;padding:48px 0 30px}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:40px 64px;padding:40px 0 10px}
 .body section{padding-bottom:30px;margin-bottom:30px;border-bottom:1px solid #14171d}
-.body section:last-child{border:0}
-.body h2{font-size:clamp(24px,2.6vw,30px);font-weight:600;letter-spacing:-.03em;margin-bottom:12px}
+.body section:last-child{border:0;margin-bottom:0}
+.body h4{font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-.03em;margin:0 0 12px}
 .body p{color:#c9ced6;max-width:64ch;margin-bottom:12px}
 .body ul{color:#c9ced6;padding-left:20px;max-width:64ch;margin:0}
 .body li{margin-bottom:7px}
@@ -31,27 +26,17 @@
 .rail dl{margin:0;display:grid;gap:14px}
 .rail dt{font:11.5px "Geist Mono",ui-monospace,monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
 .rail dd{margin:2px 0 0;color:#c9ced6}
-.pager{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #14171d;padding:22px 0 60px;flex-wrap:wrap}
-.pager a,.pager div{text-decoration:none}
-.pager .next{text-align:right}
-.pager small{display:block;font-size:12.5px;color:var(--dim)}
-.pager b{font-size:22px;font-weight:600;letter-spacing:-.02em}
-@media(max-width:860px){.cg{grid-template-columns:1fr}.rail{position:static}.flow{grid-template-columns:1fr 1fr}.media{aspect-ratio:4/3}}
-@media(prefers-reduced-motion:reduce){.crumb span{transition:none}.crumb:hover span{transform:none}}
+.case .close{display:flex;justify-content:center;padding-top:10px}
+@media(max-width:860px){.cg{grid-template-columns:1fr}.rail{position:static}.flow{grid-template-columns:1fr 1fr}.media{aspect-ratio:4/3}.case{padding-inline:18px}}
 
-/* the case page header receives the Jumps card's morph */
-.case-jumps .chead h1{view-transition-name:jumps-title}
-.case-jumps .chead .k{view-transition-name:jumps-kicker}
-.case-jumps .media{view-transition-name:jumps-art}
-
-/* The case content settles in under the morphing header, in reading order.
-   Also gives browsers without page morphs a soft entrance. */
+/* as the card drops open, its content settles in, in reading order */
 @media(prefers-reduced-motion:no-preference){
- .crumb,.chead p,.cg>*,.pager{animation:case-in .6s var(--ease) both}
- .crumb{animation-delay:.1s}
- .chead p{animation-delay:.28s}
- .cg>.body{animation-delay:.4s}
- .cg>.rail{animation-delay:.5s}
- .pager{animation-delay:.6s}
- @keyframes case-in{from{opacity:0;transform:translateY(18px)}}
+ .card[open] .case>*,.card[open] .cg>*{animation:case-in .6s var(--ease) both}
+ .card[open] .case>.lede{animation-delay:.08s}
+ .card[open] .case>.media{animation-delay:.16s}
+ .card[open] .case>.cg{animation:none}
+ .card[open] .cg>.body{animation-delay:.26s}
+ .card[open] .cg>.rail{animation-delay:.34s}
+ .card[open] .case>.close{animation-delay:.4s}
+ @keyframes case-in{from{opacity:0;transform:translateY(16px)}}
 }

@@ -27,14 +27,24 @@
 .sh p{color:var(--dim);font-size:14px}
 @media(hover:none){.sh .hint{display:none}}
 
-/* cards */
+/* cards
+   A card is an <article>, or a <details> when it has a case study: the face is
+   its <summary>, and the case study drops open inside the card, on this page. */
 .work{padding-block:clamp(20px,4vw,40px) 70px}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.card{grid-column:span 3;position:relative;border-radius:20px;background:var(--card);min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;isolation:isolate;text-decoration:none;color:inherit;--x:-500px;--y:-500px;overflow:hidden;transition:transform .35s var(--ease)}
-.card.wide{grid-column:span 6;min-height:440px}
-.card.small{grid-column:span 2;min-height:280px}
+.card{grid-column:span 3;position:relative;border-radius:20px;background:var(--card);isolation:isolate;color:inherit;--x:-500px;--y:-500px;overflow:clip}
+.card.wide{grid-column:span 6}
+.card.small{grid-column:span 2}
+.card[open]{grid-column:1/-1}
+.card{scroll-margin-top:76px}
+.face{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;padding:24px;border-radius:20px}
+.card.wide .face{min-height:440px}
+.card.small .face{min-height:280px}
+summary.face{cursor:pointer;list-style:none}
+summary.face::-webkit-details-marker{display:none}
+summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .card .art{position:absolute;inset:0;z-index:-3;background:var(--art);border-radius:inherit}
-.card .art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#07080a 12%,#07080acc 35%,transparent 75%)}
+.card .art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--card) 12%,#0c0e12cc 35%,transparent 75%)}
 /* surface light */
 .card::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:radial-gradient(420px circle at var(--x) var(--y),#ffffff18,transparent 42%);opacity:0;transition:opacity .35s}
 .card:hover::before{opacity:1}
@@ -44,16 +54,28 @@
 .card:hover .big{color:#ffffff2a}
 .card .k{font:12.5px "Geist Mono",ui-monospace,monospace;color:#8d94a0;text-transform:uppercase;letter-spacing:.04em;width:fit-content}
 .card h3{font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:6px 0 8px;width:fit-content}
-.card p{color:var(--soft);max-width:46ch;font-size:15px}
+.face p{color:var(--soft);max-width:46ch;font-size:15px}
 .card .pr{display:flex;align-items:center;gap:8px;margin-top:14px;font:13px "Geist Mono",ui-monospace,monospace;color:#c9ced6}
 .card .pr::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
-.card .go{position:absolute;top:22px;left:24px;font-size:13px;color:var(--ink);border:1px solid #ffffff26;background:#07080a66;backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px;opacity:0;transition:opacity .25s,transform .25s var(--ease)}
-.card:hover .go,.card:focus-visible .go{opacity:1}
+/* the open/close label */
+.card .go{position:absolute;top:22px;left:24px;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);border:1px solid #ffffff26;background:#07080a66;backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px;opacity:0;transition:opacity .25s,transform .25s var(--ease)}
+.card .go i{font-style:normal;display:inline-block;transition:transform .4s var(--ease)}
+.card .go .c{display:none}
+.card[open] .go .o{display:none}
+.card[open] .go .c{display:inline}
+.card[open] .go i{transform:rotate(180deg)}
+.card:hover .go,.face:focus-visible .go,.card[open] .go{opacity:1}
 @media(hover:none){.card .go{opacity:1}.card::before{opacity:.8;--x:85%;--y:10%}}
+
+/* the drop: the card grows to fit its case study */
+:root{interpolate-size:allow-keywords}
+.card::details-content{block-size:0;overflow:clip;transition:block-size .6s var(--ease),content-visibility .6s allow-discrete}
+.card[open]::details-content{block-size:auto}
+
 @media(prefers-reduced-motion:no-preference){
  .card:hover .big{transform:translateY(-4px)}
  .card .go{transform:translateY(-4px)}
- .card:hover .go,.card:focus-visible .go{transform:none}
+ .card:hover .go,.face:focus-visible .go,.card[open] .go{transform:none}
  /* Timeline on its own, more specific rule: the minifier would otherwise fold it
     into the animation shorthand, which browsers reject. */
  @supports (animation-timeline:view()){
@@ -63,12 +85,8 @@
  }
 }
 @media(prefers-reduced-motion:no-preference) and (hover:none){.card .go{transform:none}}
-@media(max-width:860px){.card,.card.wide,.card.small{grid-column:span 6;min-height:300px}.card.wide{min-height:360px}}
-
-/* the Jumps card morphs into the Jumps case page header */
-.card.art-jumps h3{view-transition-name:jumps-title}
-.card.art-jumps .k{view-transition-name:jumps-kicker}
-.card.art-jumps .art{view-transition-name:jumps-art}
+@media(prefers-reduced-motion:reduce){.card::details-content{transition:none}.card .go i{transition:none}}
+@media(max-width:860px){.card,.card.wide,.card.small{grid-column:span 6}.card .face,.card.small .face{min-height:300px}.card.wide .face{min-height:360px}}
 
 /* now band */
 .band{padding-block:20px 70px}

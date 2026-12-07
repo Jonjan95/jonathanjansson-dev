@@ -42,26 +42,9 @@ header.stuck{background:#07080acc;backdrop-filter:blur(12px) saturate(1.2);borde
 footer{border-top:1px solid #12151b;padding-block:22px 40px;color:var(--dim);font-size:13px}
 footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
 
-/* page morph: cross-document view transitions, CSS only.
-   Browsers without them change pages normally. */
-@view-transition{navigation:auto}
-/* The header stays put instead of cross-fading. */
-header{view-transition-name:site-header}
-/* The card's title, label and colour fly into place first; the old page
-   sinks away quickly and the new page's content rises in behind them. */
-::view-transition-group(jumps-title),::view-transition-group(jumps-kicker),::view-transition-group(jumps-art){animation-duration:.7s;animation-timing-function:var(--ease)}
-::view-transition-old(root){animation:vt-out .25s ease-in both}
-::view-transition-new(root){animation:vt-in .55s var(--ease) .18s both}
-@keyframes vt-out{to{opacity:0;transform:scale(.985)}}
-@keyframes vt-in{from{opacity:0;transform:translateY(28px)}}
-::view-transition-old(jumps-title),::view-transition-new(jumps-title){height:100%;object-fit:contain;object-position:left center}
-::view-transition-old(jumps-art),::view-transition-new(jumps-art){height:100%;width:100%;object-fit:cover}
-
-/* reduced motion: no morph, no entrance or hover movement.
+/* reduced motion: no entrance or hover movement.
    The torch stays: it only follows the pointer. */
 @media(prefers-reduced-motion:reduce){
- @view-transition{navigation:none}
- ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
  .btn,.btn .ar{transition:none}
  .btn:active,.btn:hover .ar{transform:none}
 }

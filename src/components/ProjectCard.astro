@@ -1,19 +1,43 @@
 ---
 import type { Project } from "../data/projects";
+import JumpsCase from "./cases/JumpsCase.astro";
 
 interface Props {
   project: Project;
 }
 
 const { project: p } = Astro.props;
-const Tag = p.href ? "a" : "article";
+
+// Case studies by project id. A card with one becomes a <details> that drops
+// open on the page; without JavaScript it still opens and closes.
+const cases: Record<string, typeof JumpsCase> = { jumps: JumpsCase };
+const Case = p.hasCase ? cases[p.id] : undefined;
+const classes = ["card", p.size, `art-${p.id}`];
 ---
-<Tag class:list={["card", p.size, `art-${p.id}`]} href={p.href ?? undefined}>
-  <div class="art"></div>
-  <span class="big" aria-hidden="true">{p.figure}</span>
-  {p.href && <span class="go" aria-hidden="true">Read case study →</span>}
-  <span class="k">{p.kicker}</span>
-  <h3>{p.title}</h3>
-  <p>{p.blurb}</p>
-  <span class="pr">{p.proof}</span>
-</Tag>
+{Case ? (
+  <details class:list={classes} id={p.id} name="work">
+    <summary class="face">
+      <div class="art"></div>
+      <span class="big" aria-hidden="true">{p.figure}</span>
+      <span class="go" aria-hidden="true"><span class="o">Open case study</span><span class="c">Close</span> <i>↓</i></span>
+      <span class="k">{p.kicker}</span>
+      <h3>{p.title}</h3>
+      <p>{p.blurb}</p>
+      <span class="pr">{p.proof}</span>
+    </summary>
+    <div class:list={["case", `art-${p.id}`]} role="region" aria-label={`${p.title} case study`}>
+      <Case />
+    </div>
+  </details>
+) : (
+  <article class:list={classes}>
+    <div class="face">
+      <div class="art"></div>
+      <span class="big" aria-hidden="true">{p.figure}</span>
+      <span class="k">{p.kicker}</span>
+      <h3>{p.title}</h3>
+      <p>{p.blurb}</p>
+      <span class="pr">{p.proof}</span>
+    </div>
+  </article>
+)}

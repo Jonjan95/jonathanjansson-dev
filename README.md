@@ -2,7 +2,7 @@
 
 My personal site, served by Cloudflare Pages at https://jonathanjansson.dev.
 Built with [Astro](https://astro.build) to plain static files: no server, and
-JavaScript only for the small extras (the card light, copy email).
+JavaScript only for the small extras (the card light, copy email, case study links).
 
 ## Run it
 
@@ -23,19 +23,23 @@ Cloudflare preview link (see Deploy).
 
 | Path | What |
 | --- | --- |
-| `src/pages/` | One file per page. `index.astro` is the home page, `work/jumps.astro` the Jumps case study. |
+| `src/pages/index.astro` | The home page (the site is one page). |
 | `src/layouts/Base.astro` | The shared page: head, header, footer, fonts. |
-| `src/components/` | Header, footer, project card. |
+| `src/components/` | Header, footer, project card. `cases/` holds the case studies that open inside their card. |
 | `src/data/projects.ts` | The project cards. |
 | `src/data/site.ts` | Name, email, LIA dates and links. A link set to `null` is not shown. |
 | `src/styles/` | CSS. `art.css` holds one colour per project. |
-| `src/scripts/` | The card light (`torch.ts`) and header and copy-email (`site.ts`). |
+| `src/scripts/` | The card light (`torch.ts`), case study links (`cases.ts`), header and copy email (`site.ts`). |
 | `public/` | Copied as is: `_headers`, `favicon.svg`. |
 
 ## Add a project card
 
-1. Add an entry to `src/data/projects.ts`. Set `href` to its case page, or `null`.
+1. Add an entry to `src/data/projects.ts`.
 2. Add its colour to `src/styles/art.css` as `.art-<id>`.
+
+To give it a case study, set `hasCase: true`, add a component in
+`src/components/cases/` and register it in `ProjectCard.astro`. The card then
+drops open on the page to show it, and `/#<id>` links straight to it open.
 
 ## Rules
 
