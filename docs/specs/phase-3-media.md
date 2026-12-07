@@ -1,6 +1,6 @@
 # Phase 3: Media
 
-Status: In progress
+Status: Done
 Plan reference: "jonathanjansson.dev Release Plan" artifact, phase 3 "Media" (called "spec 2" there).
 Builds on: [phase 2](phase-2-astro-foundation.md) (one-page site, three featured cards, project rows,
 case studies that drop open inside their card).
@@ -107,7 +107,7 @@ retaken. The result is noted per file in the Decisions table.
 
 ## Acceptance criteria
 
-- [ ] **AC1** Each of the six projects shows its screenshot (featured cards and rows) at 1440, 390 and
+- [x] **AC1** *(changed, see Decisions)* Each of the six projects shows its screenshot (featured cards and rows) at 1440, 390 and
   320 px wide, with no sideways scroll. *Check:* screenshots at those widths.
 - [x] **AC2** The built HTML serves AVIF with WebP and JPG fallbacks, each `<img>` has width, height and
   alt text, and no served image is over 300 KB. *Test:* `npm run build && npm run check`.
@@ -124,7 +124,7 @@ retaken. The result is noted per file in the Decisions table.
   before the case is opened, and with reduced motion shows the poster without playing.
   *Check:* browser pane with and without emulated reduced motion; network panel.
 - [x] **AC8** Each clip file is under 1.5 MB and has no audio track. *Check:* file size and `ffprobe`.
-- [ ] **AC9** Every committed image and clip passed the privacy pass, noted in Decisions.
+- [x] **AC9** Every committed image and clip passed the privacy pass, noted in Decisions.
   *Check:* reviewer reads the notes and looks at the files.
 - [x] **AC10** Preview link on Cloudflare shows the images and clip with the security headers unchanged.
   *Check:* open the branch preview, compare response headers with today's.
@@ -175,3 +175,4 @@ Each with a proposed default, so you can just say yes.
 | 2026-12-07 | Jonathan: blur every player name, his own included, lightly enough that class colours still show; same in the clip. New `scripts/blur-regions.mjs` (ffmpeg gblur in RGB). Leaderboard (jumps2) added to the Jumps case under "What I built", with all twelve names, the header name and the "behind <name>" footer blurred. Overview header name blurred. Clip and poster re-made from the simulator duel with these rectangles at 775 px (poster x1.6, sigma 9): `110,57,78,18 465,57,84,18 206,96,88,18 570,96,76,18 47,304,332,58 402,304,332,58 78,474,158,200 508,474,246,200`. That covers the client headers, the duel window titles, the whole chat block (names sit at varying spots in it), the From/To columns and the payload column of the message log. Clip now 325 KB. |
 | 2026-12-07 | Jonathan: the blur did not hide names well; use made-up names instead, and no blur on the clip (its names are invented). Clip and poster are back to the unblurred originals (commit bca23e5). In the leaderboard and Overview, every real name (Jonathan's included) is replaced by a made-up one, set in the game's own Friz Quadrata letters cut from text in the same screenshot (titles, ranks, names), recoloured in each row's class colour, on the same baseline, with the game's 1 px drop shadow; the old text and its shadow are painted over with the row's background. New names, top to bottom: Thalric, Morwenna, Bramwell, Jorvel (Jonathan), Saelith, Kestrel, Dorran, Liraelle, Garrick, Fenwick, Tobren, Wendolyn; header "Jorvel <Meteor>", footer "behind Bramwell". The tooling was one-off (sharp, in the session scratchpad); `scripts/blur-regions.mjs` removed. |
 | 2026-12-07 | Jonathan: Forever names have two parts; use two-part made-up names of about the original lengths. Now: Thal Rook, Morwen Ashgrove, Bram Holt, Jaro Mell (Jonathan), Saela Dorn, Kestrel Whitmoor, Dorran Kell, Liraelle Fawkes, Garrick Ravenmoor, Fenwick Tarrow, Tob Rell, Wendolyn Ashby; header "Jaro Mell <Meteor>" (the header size only has capital J and M to build from), footer "behind Bram Holt". |
+| 2026-12-07 | Phase done (Jonathan: "Perfect"). AC1 as changed: Jumps shows its pictures and clip inside its case; AI Test Engineer and JobAgent pictures move to phase 4 with their case studies; Riffle, IdleGame and the addons stay text rows. AC9: every committed picture passed the privacy pass (real names replaced). |
