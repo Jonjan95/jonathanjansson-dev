@@ -5,6 +5,8 @@
 // Each featured id needs a matching `.art-<id>` gradient in src/styles/art.css.
 // Copy is from the v0.3 prototype; stacks from earlier drafts. Both wait for
 // Jonathan's approval in phase 1.
+import { facts } from "./facts";
+
 export interface Project {
   id: string;
   kicker: string;
@@ -29,8 +31,8 @@ export const projects: Project[] = [
     blurb: "A jump leaderboard for friends on both factions and the guild, with duels, 100+ challenges and a weekly goal. Syncs between players with no server.",
     stack: ["Lua 5.1", "Python test harness", "GitHub Actions"],
     role: "Solo",
-    proof: "50 / 50 scenarios pass before every release",
-    figure: "50",
+    proof: `${facts.jumps.scenarios} / ${facts.jumps.scenarios} scenarios pass before every release`,
+    figure: String(facts.jumps.scenarios),
     featured: true,
   },
   {
@@ -39,8 +41,8 @@ export const projects: Project[] = [
     title: "AI-Powered Test Engineer",
     blurb: "Turns user stories into structured test cases and runnable Playwright code. Runs free locally with a built-in mock AI.",
     stack: ["Spring Boot", "React", "Playwright"],
-    proof: "58 backend tests and a Playwright E2E run in CI",
-    figure: "58",
+    proof: `${facts.aitest.backendTests} backend tests and a Playwright E2E run in CI`,
+    figure: String(facts.aitest.backendTests),
     featured: true,
   },
   {
@@ -49,8 +51,8 @@ export const projects: Project[] = [
     title: "JobAgent",
     blurb: "Fetches new job ads every morning, scores them against my profile with AI and emails me the best matches.",
     stack: ["Java 21", "Spring AI", "htmx"],
-    proof: "523 tests, 12 of them Playwright E2E",
-    figure: "523",
+    proof: `${facts.jobagent.tests} tests, ${facts.jobagent.e2eTests} of them Playwright E2E`,
+    figure: String(facts.jobagent.tests),
     featured: true,
   },
   {

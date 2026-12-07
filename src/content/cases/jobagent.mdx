@@ -7,12 +7,13 @@ facts:
     value: Java 21, Spring Boot 4, Spring AI, Thymeleaf and htmx, H2
     source: "JobAgent: pom.xml, CLAUDE.md (221cf6a)"
   - label: Proof
-    value: 523 tests, 12 of them Playwright E2E · commit blocked unless all pass
+    value: "{jobagent.tests} tests, {jobagent.e2eTests} of them Playwright E2E · commit blocked unless all pass"
     source: "JobAgent: ./mvnw test, 523 run, 0 failed on 2026-12-07 (221cf6a), run without the JOBAGENT_* settings; 12 in the 10 *E2ETest classes; guard-commit in CLAUDE.md"
   - label: Code
     value: Private repo, a tool for my own use
 links: []
 ---
+import { facts } from "../../data/facts";
 import CaseShot from "../../components/CaseShot.astro";
 import Term from "../../components/case/Term.astro";
 import Mail from "../../components/case/Mail.astro";
@@ -68,7 +69,7 @@ Looking for an LIA placement or a job means checking several job boards every da
 
 Fetching, scoring and the email each have their own tests. In tests, the job boards and the AI are replaced with fakes (WireMock for the HTTP calls), so the tests never depend on an outside service. They check, for example, that fetching the same ad again doesn't store it twice, that one failing job board doesn't stop the others, that a bad answer from the AI is skipped without stopping the run, and that a match is emailed once, or again on the next run if sending failed. Playwright tests drive the real pages in a browser.
 
-<Term label="What the test run prints" cmd="./mvnw test" lines={["Tests run: **523**, Failures: 0, Errors: 0, Skipped: 0", "**BUILD SUCCESS**"]} />
+<Term label="What the test run prints" cmd="./mvnw test" lines={[`Tests run: **${facts.jobagent.tests}**, Failures: 0, Errors: 0, Skipped: 0`, "**BUILD SUCCESS**"]} />
 
 All test data is made up, and my own profile stays in a folder that is never committed.
 

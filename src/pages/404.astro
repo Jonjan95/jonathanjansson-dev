@@ -1,0 +1,14 @@
+---
+// Shown for any address that doesn't exist (Cloudflare Pages serves 404.html
+// with status 404). Final copy comes in phase 6.
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+---
+<Base title={`Page not found · ${site.name}`} description="This page doesn't exist.">
+  <main class="w notfound">
+    <p class="code">404</p>
+    <h1>This page doesn't exist.</h1>
+    <p>The link may be old, or the address mistyped.</p>
+    <a class="btn p" href="/">Back to the start <span class="ar" aria-hidden="true">→</span></a>
+  </main>
+</Base>

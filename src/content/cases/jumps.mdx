@@ -1,5 +1,5 @@
 ---
-lede: It syncs between players with no server of its own, and every release passes 50 simulated scenarios first.
+lede: It syncs between players with no server of its own, and every release passes {jumps.scenarios} simulated scenarios first.
 media:
   clip: jumps-duel
   label: "Simulator replay of a jump duel: two simulated players, each running the real addon, with their duel windows side by side and the addon messages passing between them, from the invite to a 29 to 28 result"
@@ -13,12 +13,13 @@ facts:
     value: World of Warcraft, Forever
     source: "Jumps: JumpCounter.toc, ## Interface: 16001 (6aebfcf)"
   - label: Proof
-    value: 50 scenarios · Lua 5.1 + LuaJIT compile · load test
+    value: "{jumps.scenarios} scenarios · Lua 5.1 + LuaJIT compile · load test"
     source: "Jumps: tools/check.sh runs 50 scenarios, all pass on 2026-12-07 (6aebfcf). scenario_savedload needs local saved data and is skipped in a fresh clone."
 links:
   - label: GitHub
     href: https://github.com/Jonjan95/Jumps
 ---
+import { facts } from "../../data/facts";
 import CaseShot from "../../components/CaseShot.astro";
 import Term from "../../components/case/Term.astro";
 import Tags from "../../components/case/Tags.astro";
@@ -28,7 +29,7 @@ import Flow from "../../components/case/Flow.astro";
     100+ challenges: CHALLENGES in JumpCounter.lua has 108.
     30-second duels: DUEL_LENGTH = 30 in JumpCounter.lua.
     255 bytes: tools/scenario_msgsize.lua checks every message fits in 255.
-    1.8.17: latest GitHub release, 2026-12-03. */}
+    Release and scenario count: src/data/facts.ts, fetched from GitHub at build. */}
 
 ## The problem
 
@@ -52,7 +53,7 @@ Friends wanted to know how much their friends jumped, on both factions. Guild su
 
 You can't gather a guild of real players for every change, so I built a multi-client simulator. It loads the addon against a stub of the WoW API, lets several clients talk to each other, and runs each scenario as a script with pass and fail checks. Recorded jump traces from the real game are replayed through it.
 
-<Term label="What one check run prints" cmd="sh tools/check.sh" lines={["lua5.1: **OK** · luajit: **OK** · load **OK**", "scenario_duelrank: **15 passed**, 0 failed", "scenario_crown_catchup: **7 passed**, 0 failed", "scenario_msgsize: **3 passed**, 0 failed", "… 50 scenarios, 0 failed"]} />
+<Term label="What one check run prints" cmd="sh tools/check.sh" lines={["lua5.1: **OK** · luajit: **OK** · load **OK**", "scenario_duelrank: **15 passed**, 0 failed", "scenario_crown_catchup: **7 passed**, 0 failed", "scenario_msgsize: **3 passed**, 0 failed", `… ${facts.jumps.scenarios} scenarios, 0 failed`]} />
 
 Some scenarios run against older release tags to check that upgrades keep players' data. One checks that every message fits the game's 255-byte limit.
 
@@ -62,4 +63,4 @@ Some scenarios run against older release tags to check that upgrades keep player
 
 <Flow steps={[["Check", "All scenarios pass"], ["Version", "Bump and changelog"], ["Tag", "Release on GitHub"], ["Publish", "Actions uploads to CurseForge"]]} />
 
-Players get it through the CurseForge app. Latest release: 1.8.17.
+Players get it through the CurseForge app. Latest release: {facts.jumps.release}.

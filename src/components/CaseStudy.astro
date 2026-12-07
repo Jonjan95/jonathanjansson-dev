@@ -3,6 +3,7 @@
 // with its ## sections, the facts panel and a Close button.
 import { render, type CollectionEntry } from "astro:content";
 import { clipFor } from "../data/media";
+import { fillFacts } from "../data/facts";
 import Clip from "./Clip.astro";
 import Heading from "./case/Heading.astro";
 
@@ -10,7 +11,10 @@ interface Props {
   entry: CollectionEntry<"cases">;
 }
 const { entry } = Astro.props;
-const { lede, media, facts, links } = entry.data;
+const where = `src/content/cases/${entry.id}.mdx`;
+const lede = fillFacts(entry.data.lede, where);
+const { media, links } = entry.data;
+const facts = entry.data.facts.map((f) => ({ ...f, value: fillFacts(f.value, where) }));
 const { Content } = await render(entry);
 
 const clip = media ? clipFor(media.clip) : undefined;

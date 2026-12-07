@@ -1,0 +1,26 @@
+// Every browser test fails on a console error or an uncaught exception, which
+// includes anything the Content Security Policy blocks.
+import { test as base, expect } from "@playwright/test";
+
+export const test = base.extend<{ consoleErrors: string[] }>({
+  consoleErrors: [
+    async ({ page }, use) => {
+      const errors: string[] = [];
+      page.on("console", (m) => {
+        // A 404 page is meant to answer 404; the browser logs that as an error.
+        if (m.type() === "error" && !/status of 404/.test(m.text())) errors.push(m.text());
+      });
+      page.on("pageerror", (e) => errors.push(e.message));
+      await use(errors);
+      expect(errors, "console errors").toEqual([]);
+    },
+    { auto: true },
+  ],
+});
+
+export { expect };
+
+export const CASES = ["jumps", "aitest", "jobagent"] as const;
+
+/** Media files Astro builds for case pictures and clips. */
+export const CASE_MEDIA = /\/_astro\/.+\.(avif|webp|jpe?g|png)$|\/media\/.+\.(mp4|webm)$/;

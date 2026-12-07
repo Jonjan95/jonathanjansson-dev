@@ -1,0 +1,88 @@
+# Builds the site, runs every check, and deploys to Cloudflare Pages only when
+# all of them pass: a branch to its preview URL, main to jonathanjansson.dev.
+# The footer's "N checks passed" comes from this run (scripts/count-checks.mjs).
+name: Site
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Build, check, deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      FACTS_SOURCE: cache
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Read the numbers from GitHub
+        run: npm run facts:cache
+
+      - name: Build
+        run: npm run build
+
+      - name: Check the built files
+        run: npm run check
+
+      - name: Browser tests, accessibility and unit tests
+        run: npm test
+
+      - name: Lighthouse budgets
+        run: |
+          export CHROME_PATH="$(node -e "console.log(require('playwright-core').chromium.executablePath())")"
+          npm run lighthouse
+
+      - name: Count the checks
+        id: count
+        run: node scripts/count-checks.mjs >> "$GITHUB_OUTPUT"
+
+      - name: Build with the footer line
+        env:
+          CHECKS_PASSED: ${{ steps.count.outputs.passed }}
+          CHECKS_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          npm run build
+          npm run check
+          grep -q "${CHECKS_PASSED} checks passed" dist/index.html
+
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name == 'push' && env.HAS_CLOUDFLARE == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 pages deploy dist --project-name=jonathanjansson-dev --branch="${{ github.ref_name }}" --commit-hash="${{ github.sha }}" --commit-dirty=true
+
+      - name: No deploy yet
+        if: github.event_name == 'push' && env.HAS_CLOUDFLARE != 'true'
+        run: echo "::notice::Not deployed: the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets aren't set yet (see README, Deploy)."
+
+      - name: Keep the reports of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            test-results/
+            .lighthouseci/
+          retention-days: 14

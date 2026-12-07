@@ -10,12 +10,13 @@ facts:
     value: Built-in mock by default, OpenAI optional
     source: "AI-Powered-Test-Engineer: README.md AI Provider Modes (a6c485a)"
   - label: Proof
-    value: 58 backend tests · Playwright E2E · CI on every push
+    value: "{aitest.backendTests} backend tests · Playwright E2E · CI on every push"
     source: "AI-Powered-Test-Engineer: backend ./mvnw test, 58 run, 0 failed on 2026-12-07 (a6c485a); frontend/tests/example.spec.ts; .github/workflows/ci.yml"
 links:
   - label: GitHub
     href: https://github.com/Jonjan95/AI-Powered-Test-Engineer
 ---
+import { facts } from "../../data/facts";
 import CaseShot from "../../components/CaseShot.astro";
 import Term from "../../components/case/Term.astro";
 import Flow from "../../components/case/Flow.astro";
@@ -42,7 +43,7 @@ Writing tests by hand from a user story takes time, and most of it follows the s
 
 The backend has unit tests with JUnit and Mockito, and controller tests with MockMvc. Integration tests start a real PostgreSQL in Docker with Testcontainers and run the Flyway migrations against it. In the frontend, a Playwright test walks the whole workflow, from project to generated code, against a mocked API.
 
-<Term label="What the backend test run prints" cmd="./mvnw test" lines={["Tests run: **58**, Failures: 0, Errors: 0, Skipped: 0", "**BUILD SUCCESS**"]} />
+<Term label="What the backend test run prints" cmd="./mvnw test" lines={[`Tests run: **${facts.aitest.backendTests}**, Failures: 0, Errors: 0, Skipped: 0`, "**BUILD SUCCESS**"]} />
 
 The mock AI is what makes this testable: the same story always gives the same test cases, so the tests never depend on an outside service.
 

@@ -1,6 +1,6 @@
 # Phase 5: Proof: tests and the footer line
 
-Status: Draft
+Status: Approved
 Plan reference: "jonathanjansson.dev Release Plan" artifact, phase 5 "Proof: tests and the footer line" (called "spec 4" there).
 Builds on: [phase 2](phase-2-astro-foundation.md) (site, CSP, Cloudflare Pages), [phase 3](phase-3-media.md)
 (`npm run check`), [phase 4](phase-4-case-studies.md) (case files, numbers with a `source`).
@@ -162,3 +162,4 @@ Each with a proposed default, so you can just say yes.
 | Date | Decision |
 | --- | --- |
 | 2026-12-07 | Spec drafted. |
+| 2026-12-07 | Approved with all four default answers. |
