@@ -43,15 +43,28 @@ Cloudflare preview link (see Deploy).
 Jobs, LIA and school for the "Experience and education" timeline live in
 `src/data/experience.ts`.
 
-To give it a case study, set `hasCase: true`, add a component in
-`src/components/cases/` and register it in `ProjectCard.astro`. The card then
-drops open on the page to show it, and `/#<id>` links straight to it open.
+## Write a case study
+
+A featured project gets a case study when `src/content/cases/<id>.mdx` exists,
+named after its id in `projects.ts`. The card then drops open on the page to
+show it, and `/#<id>` links straight to it open. Copy `jumps.mdx` to start.
+
+- **Frontmatter:** `lede` (one sentence), an optional lead `media` clip,
+  `facts` for the panel on the right, and `links`. The build fails on a
+  missing or misspelled field and names the file.
+- **Every number needs a source.** Give the fact a `source` (repo, file or
+  command, and commit); it is not shown on the page. For a number in the text,
+  put the source in a `{/* comment */}` at the top of the file.
+- **Body:** Markdown with four `##` sections: The problem, What I built, How I
+  proved it, How it ships. Between paragraphs you can place `<CaseShot>`,
+  `<Term>` (a terminal block), `<Flow>` (numbered steps) and `<Tags>`; import
+  them at the top like `jumps.mdx` does.
 
 ## Add a screenshot or clip
 
 Screenshots only appear inside an opened case study, never on the closed
 cards. Save a PNG as `src/assets/work/<name>.png`, cropped to what matters but
-at its full resolution, and place it in the case component:
+at its full resolution, and place it in the case file:
 `<CaseShot name="<name>" alt="what it shows" caption="..." />`. It is never
 shown larger than the file, so it stays sharp. The build fails if the file or
 the alt text is missing.
@@ -65,11 +78,12 @@ ffmpeg -i in.mp4 -t 8 -vf scale=720:-2 -an -c:v libvpx-vp9 -b:v 0 -crf 40 -row-m
 ffmpeg -i public/media/<name>.mp4 -frames:v 1 src/assets/work/<name>-poster.png
 ```
 
-Show it with `<Clip clip={clipFor("<name>")} label="..." />` (see
-`src/components/cases/JumpsCase.astro`). It plays only while on screen, and
-never by itself with reduced motion.
+Show it at the top of a case with `media: { clip: <name>, label: "..." }` in
+the frontmatter (see `jumps.mdx`). It plays only while on screen, and never by
+itself with reduced motion.
 
-Real player names never go on the site: in a screenshot they are replaced
+Screenshots of the private tools (JobAgent) use made-up data only: a made-up
+profile, companies and ads. Real player names never go on the site: in a screenshot they are replaced
 with made-up names set in the game's own letters (see the phase 3 spec).
 
 Before committing any media, check it for other people's names, emails, real

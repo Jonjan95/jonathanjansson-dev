@@ -1,6 +1,6 @@
 # Phase 4: Case studies
 
-Status: Draft
+Status: Built, waiting for Jonathan's done-check
 Plan reference: "jonathanjansson.dev Release Plan" artifact, phase 4 "Case studies" (called "spec 3" there).
 Builds on: [phase 2](phase-2-astro-foundation.md) (case studies drop open inside their card) and
 [phase 3](phase-3-media.md) (`CaseShot`, `Clip`, pictures only inside an opened case).
@@ -93,29 +93,29 @@ style, so the card's `h3` stays the top level.
 
 ## Acceptance criteria
 
-- [ ] **AC1** Jumps, AI-Powered Test Engineer and JobAgent each open into a case study in their card, with
+- [x] **AC1** Jumps, AI-Powered Test Engineer and JobAgent each open into a case study in their card, with
   the four sections and a facts panel. *Check:* open each at 1440 and 390 px.
-- [ ] **AC2** The Jumps case looks as it does now (same pictures, clip and text), now from `jumps.mdx`.
+- [x] **AC2** The Jumps case looks as it does now (same pictures, clip and text), now from `jumps.mdx`.
   *Check:* side by side with the current preview.
-- [ ] **AC3** A case file with a missing or misspelled frontmatter field, or a `<CaseShot>` naming a
+- [x] **AC3** A case file with a missing or misspelled frontmatter field, or a `<CaseShot>` naming a
   missing picture, fails `npm run build` with a message that names the file. *Test:* break one on
   purpose, run the build, revert.
-- [ ] **AC4** Every number in the cases and on the three cards has a `source` that holds: I re-run or
+- [x] **AC4** Every number in the cases and on the three cards has a `source` that holds: I re-run or
   re-read each source and note the result in Decisions. Numbers that don't hold are corrected or removed.
   *Check:* the Decisions table lists each number with its source.
-- [ ] **AC5** No real personal data in the JobAgent case: text and pictures use made-up data only.
+- [x] **AC5** No real personal data in the JobAgent case: text and pictures use made-up data only.
   *Check:* I review every JobAgent file and picture; reviewer double-checks.
-- [ ] **AC6** Nothing inline and within budget: `npm run check` passes; MDX adds no JavaScript to the
+- [x] **AC6** Nothing inline and within budget: `npm run check` passes; MDX adds no JavaScript to the
   page. *Test:* `npm run build && npm run check`; compare the built JS with today's.
-- [ ] **AC7** Reads well on a phone: no sideways scroll at 320 px, pictures never wider than the screen,
+- [x] **AC7** Reads well on a phone: no sideways scroll at 320 px, pictures never wider than the screen,
   Close returns to the card. *Check:* 390 and 320 px.
-- [ ] **AC8** Pictures still load only after their case is opened. *Check:* network panel, page load
+- [x] **AC8** Pictures still load only after their case is opened. *Check:* network panel, page load
   with all cards closed.
 - [ ] **AC9** Preview link shows all three cases with headers unchanged. *Check:* branch preview.
 
 Always:
-- [ ] No personal data from the private tools in any committed file or image.
-- [ ] Nothing pushed to `main`; commits without Claude attribution.
+- [x] No personal data from the private tools in any committed file or image.
+- [x] Nothing pushed to `main`; commits without Claude attribution.
 
 ## Done-check
 
@@ -147,3 +147,9 @@ Each with a proposed default, so you can just say yes.
 | Date | Decision |
 | --- | --- |
 | 2026-12-07 | Spec drafted. |
+| 2026-12-07 | Approved with all five default answers. |
+| 2026-12-07 | Numbers checked (AC4). Jumps at 6aebfcf: `tools/check.sh` runs 50 scenarios, all pass; 108 challenges; duels 30 s; latest release 1.8.17. The game's message limit is 255 bytes, not 250 (the addon caps its own at 250): text corrected. |
+| 2026-12-07 | AI Test at a6c485a: `./mvnw test` runs 58 backend tests, 0 failed. The card said 55: corrected to 58. One Playwright E2E test; CI runs on every pull request and push to main. |
+| 2026-12-07 | JobAgent at 221cf6a: `./mvnw test` runs 523 tests, 0 failed, 12 of them Playwright E2E (10 classes). "Unit and E2E tests in every phase" did not hold (E2E starts in phase 4): card now says "523 tests, 12 of them Playwright E2E". |
+| 2026-12-07 | AI Test screenshots taken locally with the mock AI against a separate, throwaway database and a made-up bookshop project. JobAgent has no screenshots yet (open question 2: Jonathan takes them). |
+| 2026-12-07 | AC3: a misspelled frontmatter field fails the build naming the case file; a missing picture fails it naming the picture. Case cards' CurseForge link waits for the real URL (site.links.curseforge is still empty). |

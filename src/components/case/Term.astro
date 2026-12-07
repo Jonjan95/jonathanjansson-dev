@@ -1,0 +1,13 @@
+---
+// A terminal block: the command, then its output. Text between ** and ** is
+// shown green, like a passing check.
+interface Props {
+  /** What the block shows, for screen readers. */
+  label: string;
+  cmd: string;
+  lines: string[];
+}
+const { label, cmd, lines } = Astro.props;
+const parts = (line: string) => line.split("**").map((text, i) => ({ text, ok: i % 2 === 1 }));
+---
+<div class="term" role="group" aria-label={label}><i>$ {cmd}</i>{lines.map((l) => <><br />{parts(l).map((p) => (p.ok ? <b>{p.text}</b> : p.text))}</>)}</div>

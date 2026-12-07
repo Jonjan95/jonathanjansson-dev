@@ -1,6 +1,7 @@
 ---
 import type { Project } from "../data/projects";
-import JumpsCase from "./cases/JumpsCase.astro";
+import { getEntry } from "astro:content";
+import CaseStudy from "./CaseStudy.astro";
 import Chips from "./Chips.astro";
 
 interface Props {
@@ -9,13 +10,12 @@ interface Props {
 
 const { project: p } = Astro.props;
 
-// Case studies by project id. A card with one becomes a <details> that drops
+// A project with src/content/cases/<id>.mdx gets a <details> card that drops
 // open on the page; without JavaScript it still opens and closes.
-const cases: Record<string, typeof JumpsCase> = { jumps: JumpsCase };
-const Case = p.hasCase ? cases[p.id] : undefined;
+const entry = await getEntry("cases", p.id);
 const classes = ["card", `art-${p.id}`];
 ---
-{Case ? (
+{entry ? (
   <details class:list={classes} id={p.id} name="work">
     <summary class="face">
       <div class="art"></div>
@@ -28,7 +28,7 @@ const classes = ["card", `art-${p.id}`];
       {(p.proof || p.role) && <span class="pr">{p.role && <b>{p.role}</b>}{p.role && p.proof && <i> · </i>}{p.proof}</span>}
     </summary>
     <div class:list={["case", `art-${p.id}`]} role="region" aria-label={`${p.title} case study`}>
-      <Case />
+      <CaseStudy entry={entry} />
     </div>
   </details>
 ) : (

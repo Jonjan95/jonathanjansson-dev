@@ -1,0 +1,49 @@
+---
+lede: It finds job ads, scores them against my profile and drafts a CV and cover letter for each good match. Nothing goes out until I approve it.
+facts:
+  - label: Role
+    value: "Solo: idea, code, tests"
+  - label: Stack
+    value: Java 21, Spring Boot 4, Spring AI, Thymeleaf and htmx, H2
+    source: "JobAgent: pom.xml, CLAUDE.md (221cf6a)"
+  - label: Proof
+    value: 523 tests, 12 of them Playwright E2E · commit blocked unless all pass
+    source: "JobAgent: ./mvnw test, 523 run, 0 failed on 2026-12-07 (221cf6a), run without the JOBAGENT_* settings; 12 in the 10 *E2ETest classes; guard-commit in CLAUDE.md"
+  - label: Code
+    value: Private repo, it holds my own CV data
+links: []
+---
+import Term from "../../components/case/Term.astro";
+import Flow from "../../components/case/Flow.astro";
+
+{/* Sources, all in the JobAgent repo at 221cf6a. Never use private/ or data/ for this page.
+    07:00 fetch: jobagent.fetch.cron in src/main/resources/application.yml.
+    Send gate: SendService.send() throws unless APPROVED with an approval time.
+    Guardrail: tailoring/GuardrailValidator.java. Commit gate: guard-commit in CLAUDE.md. */}
+
+## The problem
+
+Applying for an LIA placement or a job means reading a lot of ads, picking the few that fit, and rewriting a CV and a letter for each one. Most of that time goes into the same steps every time. I wanted a tool that does the searching and the first draft, and leaves every decision to me.
+
+## What I built
+
+- Every morning it fetches new ads from Platsbanken through the open JobTech API, plus more Swedish job boards and any link I paste.
+- A cheap AI model scores each ad from 0 to 100 against my profile and hides the weak matches.
+- A stronger model drafts a CV and cover letter in the ad's language. A check in code flags any skill or project that isn't in my profile, so the AI can't invent facts about me.
+- One review screen: the ad, the CV with a diff against my base CV, and the letter, which I edit sentence by sentence. When I regenerate, my own sentences are kept.
+- It tracks every application, from draft to sent, reply and interview.
+- The AI sits behind my own small interface on Spring AI, so each task can use a different model with one line of config.
+
+## How I proved it
+
+Two rules are enforced in code and covered by tests: nothing is sent unless I approved it, and the AI can't add facts that aren't in my profile. In tests, the job boards and the AI are replaced with fakes (WireMock for the HTTP calls), so the tests never depend on an outside service. Playwright tests drive the real pages in a browser: open an ad, edit the letter, approve.
+
+<Term label="What the test run prints" cmd="./mvnw test" lines={["Tests run: **523**, Failures: 0, Errors: 0, Skipped: 0", "**BUILD SUCCESS**"]} />
+
+All test data is made up. My real profile and letters stay in a folder that is never committed.
+
+## How it ships
+
+<Flow steps={[["Spec", "Acceptance criteria per phase"], ["Tests", "Written with the code"], ["Commit", "Blocked unless all tests pass"], ["Run", "On my own machine"]]} />
+
+It's built in small phases, each one usable on its own. It's my own tool, so it runs locally rather than as a public service.
