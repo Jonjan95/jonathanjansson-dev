@@ -47,7 +47,7 @@ const contactLinks = [
     <section class="w work" id="work" aria-labelledby="work-h">
       <div class="sh"><h2 id="work-h">Selected work</h2><p class="hint">Move your pointer over the cards</p></div>
       <div class="grid">
-        {featured.map((p) => <ProjectCard project={p} />)}
+        {featured.map((p, i) => <ProjectCard project={p} eager={i === 0} />)}
       </div>
       <div class="more">
         <div class="more-h"><h3>More projects</h3><a href={site.links.github}>All on GitHub ↗</a></div>
@@ -87,5 +87,6 @@ const contactLinks = [
   <script>
     import "../scripts/torch";
     import "../scripts/cases";
+    import "../scripts/clips";
   </script>
 </Base>

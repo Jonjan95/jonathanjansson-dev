@@ -1,0 +1,24 @@
+---
+// A short muted loop. Nothing downloads before it nears the screen: the
+// poster is in data-poster and src/scripts/clips.ts sets it then, and the
+// video itself waits for play (preload="none"). The script plays it while it
+// is on screen; with reduced motion it stays on its poster with native
+// controls. Without JavaScript it shows the controls only.
+import { getImage } from "astro:assets";
+import type { ClipFiles } from "../data/media";
+
+interface Props {
+  clip: ClipFiles;
+  /** What the clip shows, for screen readers. */
+  label: string;
+}
+const { clip, label } = Astro.props;
+const poster = await getImage({ src: clip.poster, format: "webp", width: Math.min(1400, clip.poster.width) });
+---
+<div class="media clip">
+  <video data-clip muted loop playsinline controls preload="none" data-poster={poster.src}
+    width={clip.poster.width} height={clip.poster.height} aria-label={label}>
+    {clip.webm && <source src={clip.webm} type="video/webm" />}
+    <source src={clip.mp4} type="video/mp4" />
+  </video>
+</div>

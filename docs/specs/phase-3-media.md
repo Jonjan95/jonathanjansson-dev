@@ -1,6 +1,6 @@
 # Phase 3: Media
 
-Status: Draft
+Status: In progress
 Plan reference: "jonathanjansson.dev Release Plan" artifact, phase 3 "Media" (called "spec 2" there).
 Builds on: [phase 2](phase-2-astro-foundation.md) (one-page site, three featured cards, project rows,
 case studies that drop open inside their card).
@@ -109,18 +109,18 @@ retaken. The result is noted per file in the Decisions table.
 
 - [ ] **AC1** Each of the six projects shows its screenshot (featured cards and rows) at 1440, 390 and
   320 px wide, with no sideways scroll. *Check:* screenshots at those widths.
-- [ ] **AC2** The built HTML serves AVIF with WebP and JPG fallbacks, each `<img>` has width, height and
+- [x] **AC2** The built HTML serves AVIF with WebP and JPG fallbacks, each `<img>` has width, height and
   alt text, and no served image is over 300 KB. *Test:* `npm run build && npm run check`.
-- [ ] **AC3** Nothing inline: `npm run check` still passes (no `style=` from the image component).
+- [x] **AC3** Nothing inline: `npm run check` still passes (no `style=` from the image component).
   *Test:* `npm run check`.
-- [ ] **AC4** A project with no `image` looks exactly as it does today. *Check:* temporarily drop one
+- [x] **AC4** A project with no `image` looks exactly as it does today. *Check:* temporarily drop one
   image and compare.
 - [ ] **AC5** Phone load: on a 390 px viewport, the first screen downloads under 500 KB of images, and
   images below the fold only load when scrolled to. *Check:* network panel in the browser pane, cache
   disabled.
 - [ ] **AC6** The page does not shift as images load (width/height or aspect-ratio reserved).
   *Check:* reload on a throttled connection and watch the cards.
-- [ ] **AC7** The Jumps clip plays when opened and visible, pauses when scrolled away, downloads nothing
+- [x] **AC7** The Jumps clip plays when opened and visible, pauses when scrolled away, downloads nothing
   before the case is opened, and with reduced motion shows the poster without playing.
   *Check:* browser pane with and without emulated reduced motion; network panel.
 - [ ] **AC8** Each clip file is under 1.5 MB and has no audio track. *Check:* file size and `ffprobe`.
@@ -164,3 +164,5 @@ Each with a proposed default, so you can just say yes.
 | Date | Decision |
 | --- | --- |
 | 2026-12-07 | Spec drafted. |
+| 2026-12-07 | Approved by Jonathan with all five defaults: images on featured cards, he takes the screenshots, made-up or own names in Jumps shots, ffmpeg installed with winget, clip for Jumps only. |
+| 2026-12-07 | Pipeline built and checked with throwaway test-pattern media (not committed): AVIF/WebP/JPG at 400/640/960 (cards) and 120/240 (rows), width/height on every `<img>`, CSP check clean. Without media the built page is identical to the previous commit apart from asset names (AC4). Clip plays on screen, pauses off screen, stays paused if the visitor paused it, and with reduced motion only shows its poster (AC7). Deviation from Design: the clip poster sits in `data-poster` and the script sets it near the screen, because a `poster` attribute downloads even inside a closed case; without JavaScript the clip shows controls but no poster. A screenshot without `alt` fails the build. Cards grow about 160 px on a laptop (477 px tall), not the estimated 110. AC1, AC5, AC6, AC8 to AC10 wait for the real media. |

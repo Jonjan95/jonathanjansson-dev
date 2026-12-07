@@ -2,11 +2,19 @@
 // The Jumps case study, shown inside its card. Stand-in ported from v0.3:
 // phase 4 moves it to Markdown, with facts checked against the Jumps repo.
 import { site } from "../../data/site";
+import { clipFor } from "../../data/media";
+import Clip from "../Clip.astro";
+
+const duel = clipFor("jumps-duel");
 
 const chips = ["duelrank", "crown_catchup", "upgrade", "bnet_offline", "msgsize", "tracereplay", "weekly", "prestige", "throttle", "mesh"];
 ---
 <p class="lede">It syncs between players with no server of its own, and every release passes 50 simulated scenarios first.</p>
-<div class="media art-jumps"><span>Screenshot or short clip: the leaderboard, then a jump duel</span></div>
+{duel ? (
+  <Clip clip={duel} label="Two players in a 30-second jump duel, with the score counting up for both" />
+) : (
+  <div class="media art-jumps"><span>Screenshot or short clip: the leaderboard, then a jump duel</span></div>
+)}
   <div class="cg">
     <div class="body">
       <section>

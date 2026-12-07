@@ -47,6 +47,31 @@ To give it a case study, set `hasCase: true`, add a component in
 `src/components/cases/` and register it in `ProjectCard.astro`. The card then
 drops open on the page to show it, and `/#<id>` links straight to it open.
 
+## Add a screenshot or clip
+
+Screenshots: save a PNG (16:10, at least 1600 px wide) as
+`src/assets/work/<project id>.png` and add `alt` (what the picture shows) to
+that project in `src/data/projects.ts`. The build makes AVIF and WebP sizes;
+it fails if the alt text is missing. A project without a screenshot keeps its
+colour gradient.
+
+Clips: 5 to 8 seconds, no sound, under 1.5 MB. Encode the recording with
+ffmpeg, then save its first frame as `src/assets/work/<name>-poster.png`:
+
+```sh
+ffmpeg -i in.mp4 -t 8 -vf scale=720:-2 -an -c:v libx264 -pix_fmt yuv420p -crf 28 -preset slow -movflags +faststart public/media/<name>.mp4
+ffmpeg -i in.mp4 -t 8 -vf scale=720:-2 -an -c:v libvpx-vp9 -b:v 0 -crf 40 -row-mt 1 public/media/<name>.webm
+ffmpeg -i public/media/<name>.mp4 -frames:v 1 src/assets/work/<name>-poster.png
+```
+
+Show it with `<Clip clip={clipFor("<name>")} label="..." />` (see
+`src/components/cases/JumpsCase.astro`). It plays only while on screen, and
+never by itself with reduced motion.
+
+Before committing any media, check it for other people's names, emails, real
+job ads or letters, and file paths. `npm run check` fails on an image over
+300 KB, a clip over 1.5 MB, or an `<img>` without width, height or alt.
+
 ## Rules
 
 - **Nothing inline.** The CSP in `public/_headers` allows scripts, styles and

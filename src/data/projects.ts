@@ -15,6 +15,9 @@ export interface Project {
   role?: string;
   /** The green status line on a featured card. */
   proof?: string;
+  /** What the screenshot shows, for screen readers. The image itself is
+   *  src/assets/work/<id>.png (see src/data/media.ts). */
+  alt?: string;
   /** The large faint figure in a featured card's corner. */
   figure?: string;
   featured: boolean;

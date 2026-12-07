@@ -2,23 +2,29 @@
 import type { Project } from "../data/projects";
 import JumpsCase from "./cases/JumpsCase.astro";
 import Chips from "./Chips.astro";
+import Shot from "./Shot.astro";
+import { shotFor } from "../data/media";
 
 interface Props {
   project: Project;
+  /** Load the image right away (the first card); the rest load when scrolled to. */
+  eager?: boolean;
 }
 
-const { project: p } = Astro.props;
+const { project: p, eager = false } = Astro.props;
+const shot = shotFor(p);
 
 // Case studies by project id. A card with one becomes a <details> that drops
 // open on the page; without JavaScript it still opens and closes.
 const cases: Record<string, typeof JumpsCase> = { jumps: JumpsCase };
 const Case = p.hasCase ? cases[p.id] : undefined;
-const classes = ["card", `art-${p.id}`];
+const classes = ["card", `art-${p.id}`, { "has-shot": shot }];
 ---
 {Case ? (
   <details class:list={classes} id={p.id} name="work">
     <summary class="face">
       <div class="art"></div>
+      {shot && <Shot src={shot} alt={p.alt!} eager={eager} />}
       {p.figure && <span class="big" aria-hidden="true">{p.figure}</span>}
       <span class="go" aria-hidden="true"><span class="o">Open case study</span><span class="c">Close</span> <i>↓</i></span>
       <span class="k">{p.kicker}</span>
@@ -35,6 +41,7 @@ const classes = ["card", `art-${p.id}`];
   <article class:list={classes}>
     <div class="face">
       <div class="art"></div>
+      {shot && <Shot src={shot} alt={p.alt!} eager={eager} />}
       {p.figure && <span class="big" aria-hidden="true">{p.figure}</span>}
       <span class="k">{p.kicker}</span>
       <h3>{p.title}</h3>

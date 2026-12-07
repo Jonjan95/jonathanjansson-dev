@@ -1,17 +1,36 @@
-// Guards the CSP until phase 5 brings real tests. Fails if any built HTML has
-// inline code the CSP would block, a dead "#" link, or a request to an
-// outside font host. Run after `npm run build`: `npm run check`.
-import { readdir, readFile } from "node:fs/promises";
-import { join, relative } from "node:path";
+// Guards the CSP and the media budget until phase 5 brings real tests. Fails
+// if any built HTML has inline code the CSP would block, a dead "#" link, a
+// request to an outside font host, or an <img> without width, height or alt;
+// or if a served image is over 300 KB or a clip over 1.5 MB.
+// Run after `npm run build`: `npm run check`.
+import { readdir, readFile, stat } from "node:fs/promises";
+import { extname, join, relative } from "node:path";
 
 const dist = new URL("../dist/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 
-async function* htmlFiles(dir) {
+async function* allFiles(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) yield* htmlFiles(path);
-    else if (entry.name.endsWith(".html")) yield path;
+    if (entry.isDirectory()) yield* allFiles(path);
+    else yield path;
   }
+}
+
+const KB = 1024;
+const budget = {
+  ".avif": 300 * KB, ".webp": 300 * KB, ".jpg": 300 * KB, ".jpeg": 300 * KB, ".png": 300 * KB, ".gif": 300 * KB,
+  ".mp4": 1536 * KB, ".webm": 1536 * KB,
+};
+
+// Every <img> needs width and height (no layout shift) and alt.
+function imgProblems(html) {
+  const out = [];
+  for (const tag of html.match(/<img[^>]*>/gi) ?? []) {
+    for (const attr of ["width", "height", "alt"]) {
+      if (!new RegExp(`\s${attr}\s*=`, "i").test(tag)) out.push(`<img> without ${attr}`);
+    }
+  }
+  return out;
 }
 
 const rules = [
@@ -23,15 +42,26 @@ const rules = [
 ];
 
 let files = 0;
+let media = 0;
 const problems = [];
 try {
-  for await (const file of htmlFiles(dist)) {
+  for await (const file of allFiles(dist)) {
+    const ext = extname(file).toLowerCase();
+    if (budget[ext]) {
+      media++;
+      const { size } = await stat(file);
+      if (size > budget[ext]) {
+        problems.push(`${relative(dist, file)}: ${Math.round(size / KB)} KB, over the ${Math.round(budget[ext] / KB)} KB budget`);
+      }
+    }
+    if (ext !== ".html") continue;
     files++;
     const html = await readFile(file, "utf8");
     for (const [name, re] of rules) {
       const hits = html.match(re);
       if (hits) problems.push(`${relative(dist, file)}: ${hits.length} × ${name}`);
     }
+    for (const p of imgProblems(html)) problems.push(`${relative(dist, file)}: ${p}`);
   }
 } catch (err) {
   console.error(`Could not read dist/ (run npm run build first): ${err.message}`);
@@ -43,7 +73,7 @@ if (files === 0) {
   process.exit(1);
 }
 if (problems.length) {
-  console.error("CSP check failed:\n  " + problems.join("\n  "));
+  console.error("Check failed:\n  " + problems.join("\n  "));
   process.exit(1);
 }
-console.log(`CSP check passed: ${files} HTML files, nothing inline.`);
+console.log(`Check passed: ${files} HTML files, nothing inline; ${media} media files within budget.`);
