@@ -1,0 +1,10 @@
+---
+interface Props {
+  items: string[];
+  label?: string;
+}
+const { items, label = "Built with" } = Astro.props;
+---
+<ul class="stack" aria-label={label}>
+  {items.map((t) => <li>{t}</li>)}
+</ul>

@@ -1,15 +1,15 @@
 /* Home page: hero, project bento, band, contact. Ported from v0.3. */
 
 /* hero */
-.hero{text-align:center;padding-block:clamp(56px,10vw,130px) clamp(36px,6vw,64px)}
+.hero{text-align:center;padding-block:clamp(40px,7vw,96px) clamp(28px,4vw,48px)}
 .badge{display:inline-flex;gap:9px;align-items:center;border:1px solid #232833;background:#0d1015cc;border-radius:999px;padding:6px 14px 6px 10px;font-size:13px;color:#c9ced6}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 #5ee39a88}
-.hero h1{font-size:clamp(40px,6.4vw,84px);font-weight:600;letter-spacing:-.045em;line-height:1;margin:24px auto 20px;max-width:16ch}
+.hero h1{font-size:clamp(38px,6vw,80px);font-weight:600;letter-spacing:-.045em;line-height:1;margin:22px auto 18px;max-width:16ch}
 .hero h1 span{color:var(--dim);transition:color .6s}
 .hero h1:hover span{color:#8d95a3}
 .hero p.l{color:var(--soft);max-width:44ch;margin:0 auto;font-size:clamp(17px,1.6vw,19px)}
 .cta{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
-.stats{display:flex;justify-content:center;gap:clamp(24px,6vw,72px);margin-top:52px;flex-wrap:wrap}
+.stats{display:flex;justify-content:center;gap:clamp(24px,6vw,72px);margin-top:38px;flex-wrap:wrap}
 .stats div{text-align:center}
 .stats b{display:block;font-size:clamp(30px,3.4vw,40px);font-weight:600;letter-spacing:-.03em}
 .stats span{font-size:13px;color:#7d8490}
@@ -30,16 +30,12 @@
 /* cards
    A card is an <article>, or a <details> when it has a case study: the face is
    its <summary>, and the case study drops open inside the card, on this page. */
-.work{padding-block:clamp(20px,4vw,40px) 70px}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.card{grid-column:span 3;position:relative;border-radius:20px;background:var(--card);isolation:isolate;color:inherit;--x:-500px;--y:-500px;overflow:clip}
-.card.wide{grid-column:span 6}
-.card.small{grid-column:span 2}
+.work{padding-block:clamp(16px,3vw,32px) 56px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{position:relative;border-radius:20px;background:var(--card);isolation:isolate;color:inherit;--x:-500px;--y:-500px;overflow:clip}
 .card[open]{grid-column:1/-1}
 .card{scroll-margin-top:76px}
-.face{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;padding:24px;border-radius:20px}
-.card.wide .face{min-height:440px}
-.card.small .face{min-height:280px}
+.face{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:270px;padding:76px 22px 22px;border-radius:20px}
 summary.face{cursor:pointer;list-style:none}
 summary.face::-webkit-details-marker{display:none}
 summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
@@ -50,15 +46,21 @@ summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .card:hover::before{opacity:1}
 /* edge light: reacts to the pointer anywhere near, so neighbours' edges catch it too */
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--x) var(--y),#ffffff70,#ffffff10 45%,transparent 70%),linear-gradient(var(--line),var(--line));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
-.card .big{position:absolute;top:18px;right:24px;font-size:clamp(64px,9vw,128px);font-weight:600;letter-spacing:-.05em;line-height:1;color:#ffffff17;z-index:-1;transition:color .4s,transform .6s var(--ease)}
+.card .big{position:absolute;top:14px;right:20px;font-size:clamp(56px,6vw,92px);font-weight:600;letter-spacing:-.05em;line-height:1;color:#ffffff17;z-index:-1;transition:color .4s,transform .6s var(--ease)}
 .card:hover .big{color:#ffffff2a}
 .card .k{font:12.5px "Geist Mono",ui-monospace,monospace;color:#8d94a0;text-transform:uppercase;letter-spacing:.04em;width:fit-content}
-.card h3{font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:6px 0 8px;width:fit-content}
-.face p{color:var(--soft);max-width:46ch;font-size:15px}
-.card .pr{display:flex;align-items:center;gap:8px;margin-top:14px;font:13px "Geist Mono",ui-monospace,monospace;color:#c9ced6}
-.card .pr::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.card h3{font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:6px 0 8px;width:fit-content}
+.face p{color:var(--soft);max-width:46ch;font-size:15px;line-height:1.5}
+.card .pr{display:block;margin-top:12px;line-height:1.5;font:13px "Geist Mono",ui-monospace,monospace;color:#c9ced6}
+.card .pr::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:1px}
+.card .pr b{font-weight:500;color:var(--ink)}
+.card .pr i{font-style:normal;color:var(--dim)}
+
+/* stack chips, on cards and rows */
+.stack{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:12px 0 0;padding:0}
+.stack li{font:12px "Geist Mono",ui-monospace,monospace;color:#c9ced6;border:1px solid #262b34;background:#0e1116cc;border-radius:6px;padding:2px 7px}
 /* the open/close label */
-.card .go{position:absolute;top:22px;left:24px;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);border:1px solid #ffffff26;background:#07080a66;backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px;opacity:0;transition:opacity .25s,transform .25s var(--ease)}
+.card .go{position:absolute;top:20px;left:22px;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);border:1px solid #ffffff26;background:#07080a66;backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px;opacity:0;transition:opacity .25s,transform .25s var(--ease)}
 .card .go i{font-style:normal;display:inline-block;transition:transform .4s var(--ease)}
 .card .go .c{display:none}
 .card[open] .go .o{display:none}
@@ -86,18 +88,41 @@ summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 }
 @media(prefers-reduced-motion:no-preference) and (hover:none){.card .go{transform:none}}
 @media(prefers-reduced-motion:reduce){.card::details-content{transition:none}.card .go i{transition:none}}
-@media(max-width:860px){.card,.card.wide,.card.small{grid-column:span 6}.card .face,.card.small .face{min-height:300px}.card.wide .face{min-height:360px}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.face{min-height:0;padding-top:72px}}
 
-/* now band */
-.band{padding-block:20px 70px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+/* more projects: one line each */
+.more{margin-top:30px}
+.more-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:8px}
+.more-h h3{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.more-h a{color:var(--soft);font-size:14px;text-decoration:none}
+.more-h a:hover{color:var(--ink)}
+.prow{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:4px 28px;padding:16px 2px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.prow:last-child{border-bottom:1px solid var(--line)}
+.prow .k{font:12px "Geist Mono",ui-monospace,monospace;color:#8d94a0;text-transform:uppercase;letter-spacing:.04em}
+.prow h3{font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin-top:2px}
+.prow p{color:var(--soft);font-size:15px}
+.prow .stack{margin-top:8px}
+@media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr)}}
+
+/* about: experience and education, how I work */
+.about{padding-block:20px 64px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+.about h2{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.03em;margin-bottom:14px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:2px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl .when{font:13px "Geist Mono",ui-monospace,monospace;color:var(--dim);padding-top:3px;white-space:nowrap}
+.tl .now .when{color:var(--ok)}
+.tl .now .when::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:1px}
+.tl h3{font-size:18px;font-weight:600;letter-spacing:-.015em}
+.tl .where{color:#c9ced6;font-size:15px}
+.tl p{color:var(--soft);font-size:15px;margin-top:4px}
 .tile{border:1px solid var(--line);border-radius:16px;padding:22px;background:#0a0c10}
 .tile .k{font:12px "Geist Mono",ui-monospace,monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
 .tile h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:8px 0 6px}
 .tile p{color:var(--soft);font-size:15px}
-.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tools span{font:12.5px "Geist Mono",ui-monospace,monospace;color:#c9ced6;border:1px solid var(--line);background:#0e1116;border-radius:6px;padding:3px 8px}
-@media(max-width:860px){.three{grid-template-columns:1fr}}
+.tile .stack{margin-top:14px}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr)}.tl .when{padding-top:0}}
 
 /* contact */
 .contact{text-align:center;padding-block:70px 80px;border-top:1px solid #12151b}

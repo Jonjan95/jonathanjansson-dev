@@ -34,8 +34,14 @@ Cloudflare preview link (see Deploy).
 
 ## Add a project card
 
-1. Add an entry to `src/data/projects.ts`.
-2. Add its colour to `src/styles/art.css` as `.art-<id>`.
+1. Add an entry to `src/data/projects.ts`, with `stack` (the chips) and an
+   optional `role` and `proof` line.
+2. `featured: true` makes it one of the cards at the top (keep it to three).
+   Anything else becomes a compact row under "More projects".
+3. For a featured card, add its colour to `src/styles/art.css` as `.art-<id>`.
+
+Jobs, LIA and school for the "Experience and education" timeline live in
+`src/data/experience.ts`.
 
 To give it a case study, set `hasCase: true`, add a component in
 `src/components/cases/` and register it in `ProjectCard.astro`. The card then

@@ -1,6 +1,7 @@
 ---
 import type { Project } from "../data/projects";
 import JumpsCase from "./cases/JumpsCase.astro";
+import Chips from "./Chips.astro";
 
 interface Props {
   project: Project;
@@ -12,18 +13,19 @@ const { project: p } = Astro.props;
 // open on the page; without JavaScript it still opens and closes.
 const cases: Record<string, typeof JumpsCase> = { jumps: JumpsCase };
 const Case = p.hasCase ? cases[p.id] : undefined;
-const classes = ["card", p.size, `art-${p.id}`];
+const classes = ["card", `art-${p.id}`];
 ---
 {Case ? (
   <details class:list={classes} id={p.id} name="work">
     <summary class="face">
       <div class="art"></div>
-      <span class="big" aria-hidden="true">{p.figure}</span>
+      {p.figure && <span class="big" aria-hidden="true">{p.figure}</span>}
       <span class="go" aria-hidden="true"><span class="o">Open case study</span><span class="c">Close</span> <i>↓</i></span>
       <span class="k">{p.kicker}</span>
       <h3>{p.title}</h3>
       <p>{p.blurb}</p>
-      <span class="pr">{p.proof}</span>
+      <Chips items={p.stack} />
+      {(p.proof || p.role) && <span class="pr">{p.role && <b>{p.role}</b>}{p.role && p.proof && <i> · </i>}{p.proof}</span>}
     </summary>
     <div class:list={["case", `art-${p.id}`]} role="region" aria-label={`${p.title} case study`}>
       <Case />
@@ -33,11 +35,12 @@ const classes = ["card", p.size, `art-${p.id}`];
   <article class:list={classes}>
     <div class="face">
       <div class="art"></div>
-      <span class="big" aria-hidden="true">{p.figure}</span>
+      {p.figure && <span class="big" aria-hidden="true">{p.figure}</span>}
       <span class="k">{p.kicker}</span>
       <h3>{p.title}</h3>
       <p>{p.blurb}</p>
-      <span class="pr">{p.proof}</span>
+      <Chips items={p.stack} />
+      {(p.proof || p.role) && <span class="pr">{p.role && <b>{p.role}</b>}{p.role && p.proof && <i> · </i>}{p.proof}</span>}
     </div>
   </article>
 )}

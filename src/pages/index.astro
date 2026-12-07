@@ -1,7 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { projects } from "../data/projects";
+import ProjectRow from "../components/ProjectRow.astro";
+import Chips from "../components/Chips.astro";
+import { featured, more } from "../data/projects";
+import { experience } from "../data/experience";
 import { site } from "../data/site";
 import "../styles/art.css";
 import "../styles/home.css";
@@ -44,15 +47,31 @@ const contactLinks = [
     <section class="w work" id="work" aria-labelledby="work-h">
       <div class="sh"><h2 id="work-h">Selected work</h2><p class="hint">Move your pointer over the cards</p></div>
       <div class="grid">
-        {projects.map((p) => <ProjectCard project={p} />)}
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <div class="more">
+        <div class="more-h"><h3>More projects</h3><a href={site.links.github}>All on GitHub ↗</a></div>
+        {more.map((p) => <ProjectRow project={p} />)}
       </div>
     </section>
 
-    <section class="w band" id="now" aria-label="About">
-      <div class="three">
-        <div class="tile"><span class="k">Now</span><h3>First LIA at VertiGIS</h3><p>Bringing in Playwright E2E tests and building the frontend CI/CD pipeline.</p></div>
-        <div class="tile"><span class="k">How I work</span><h3>Ideas into tools</h3><p>I build the tools I wish existed, and nothing counts as done until it's tested. I work with Claude Code daily, inside guardrails.</p></div>
-        <div class="tile"><span class="k">Toolbox</span><h3>What I reach for</h3><div class="tools">{tools.map((t) => <span>{t}</span>)}</div></div>
+    <section class="w about" id="now" aria-labelledby="exp-h">
+      <div>
+        <h2 id="exp-h">Experience and education</h2>
+        <ol class="tl">
+          {experience.map((e) => (
+            <li class:list={{ now: e.now }}>
+              <span class="when">{e.when}</span>
+              <div><h3>{e.title}</h3><span class="where">{e.where}</span>{e.text && <p>{e.text}</p>}</div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="tile">
+        <span class="k">How I work</span>
+        <h3>Ideas into tools</h3>
+        <p>I build the tools I wish existed, and nothing counts as done until it's tested. I work with Claude Code daily, inside guardrails.</p>
+        <Chips items={tools} label="Toolbox" />
       </div>
     </section>
 
