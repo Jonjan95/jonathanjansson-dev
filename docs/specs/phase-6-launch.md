@@ -1,6 +1,6 @@
 # Phase 6: Launch polish and go-live
 
-Status: In progress (waits on the email alias, the CV and the go-live)
+Status: Done
 Plan reference: "jonathanjansson.dev Release Plan" artifact, phase 6 "Launch polish and go-live".
 Builds on: [phase 2](phase-2-astro-foundation.md) (site, CSP, `site.ts`), [phase 4](phase-4-case-studies.md)
 (cases inside their cards, `/#id` links), [phase 5](phase-5-proof.md) (test suite, CI deploy, the 404 page).
@@ -87,18 +87,18 @@ itself.
   the alias, and it arrives in his inbox.
 - [x] **AC6** The CV link (header and contact) serves a PDF. *Test:* `email.spec` (contact section).
   *Check:* the PDF has no phone number or home address, read before commit.
-- [ ] **AC7** With analytics on, the live site sends no CSP violations, and visits show up in Cloudflare's
+- [x] **AC7** With analytics on, the live site sends no CSP violations, and visits show up in Cloudflare's
   Web Analytics. The browser fixture fails on any console error, so AC9 also covers the first part.
 - [x] **AC8** The Lighthouse budgets and the AC8 rule from phase 5 still hold. The site's own JavaScript
   grows only by the case-title change. *Test:* CI.
-- [ ] **AC9** After the merge, `BASE_URL=https://jonathanjansson.dev npx playwright test --project=desktop
+- [x] **AC9** After the merge, `BASE_URL=https://jonathanjansson.dev npx playwright test --project=desktop
   --project=phone` passes. The live footer shows the `main` run's check count and links to it.
-- [ ] **AC10** `main` refuses a direct push and a pull request whose "Build, check, deploy" run is red.
+- [x] **AC10** `main` refuses a direct push and a pull request whose "Build, check, deploy" run is red.
   *Check:* `gh api` shows the rule. A test PR with a broken link can't be merged; it is closed afterwards.
 
 Always:
-- [ ] No secrets and no personal data in committed files. The only address on the site is the alias.
-- [ ] Tests make no real network calls, except the live check in AC9, which runs on purpose.
+- [x] No secrets and no personal data in committed files. The only address on the site is the alias.
+- [x] Tests make no real network calls, except the live check in AC9, which runs on purpose.
 
 ## Done-check
 
@@ -140,3 +140,5 @@ Each one has a proposed default, so you can just say yes.
 | 2026-12-07 | Web Analytics turned on for the Pages project; Pages injects the beacon on previews too. The CSP allows it. Cloudflare's report endpoint refuses preview hosts with a CORS error, so the test fixture ignores failed reports to `cloudflareinsights.com/cdn-cgi/rum` only; a CSP block still fails. Against the preview: 58 passed, 2 skipped (CV). |
 | 2026-12-07 | Email Routing: Cloudflare's MX, DKIM and SPF records added; `hello@` forwards to Jonathan's own inbox (verified by him; the address is only in Cloudflare, not in the repo); everything else is dropped. A test mail arrived. |
 | 2026-12-07 | CV: `Jonathan_Jansson_CV_EN.pdf` from the media drop folder (moved to `C:\Users\Jonis\Documents\Dev\portfolio-media`) as `public/cv/jonathan-jansson-cv.pdf`. Read in full before commit: no phone or address, contact is the alias; PDF metadata holds only a title and the Chrome PDF engine. `serve-dist` learned `.pdf`, `.ico` and `.xml`. LinkedIn and CurseForge still to come. |
+| 2026-12-08 | **Live.** PR #1 merged (2026-12-07 23:11 UTC); `main` run 47941855034 green, 72 checks, deployed. jonathanjansson.dev shows the new site and its footer links that run. AC9: the browser suite against the live URL passed 60/60, then 120/120 on two more rounds; a first run straight after the deploy had 5 failures while Cloudflare's edge still held the old page. AC7: on the live domain the beacon loads and every report answers 204, no console errors. |
+| 2026-12-08 | AC10: `main` requires a pull request and a green "Build, check, deploy", for admins too; no force push or deletion. Scratch PR #2 with a dead link went red at the browser tests, skipped the deploy and showed BLOCKED; closed and its branch deleted. |
