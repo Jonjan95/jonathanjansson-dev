@@ -13,6 +13,7 @@ facts:
     value: Private repo, it holds my own CV data
 links: []
 ---
+import CaseShot from "../../components/CaseShot.astro";
 import Term from "../../components/case/Term.astro";
 import Flow from "../../components/case/Flow.astro";
 
@@ -27,10 +28,16 @@ Applying for an LIA placement or a job means reading a lot of ads, picking the f
 
 ## What I built
 
+<CaseShot name="jobagent-ads" caption="New ads, scored against the profile. Everything here is made up: the ads, the companies and the person applying."
+  alt="The JobAgent ads list in a dark theme: seven made-up ads sorted by score from 91 down to 41, each with title, employer, town, dates, matched skills and a button to draft a CV and letter." />
+
 - Every morning it fetches new ads from Platsbanken through the open JobTech API, plus more Swedish job boards and any link I paste.
 - A cheap AI model scores each ad from 0 to 100 against my profile and hides the weak matches.
 - A stronger model drafts a CV and cover letter in the ad's language. A check in code flags any skill or project that isn't in my profile, so the AI can't invent facts about me.
 - One review screen: the ad, the CV with a diff against my base CV, and the letter, which I edit sentence by sentence. When I regenerate, my own sentences are kept.
+<CaseShot name="jobagent-review" caption="The review screen: the ad, the CV with changes against the base CV marked, and the letter. Made-up profile and ad."
+  alt="The JobAgent review screen for a made-up LIA ad: the ad with score 91 and matched and missing skills, the tailored CV with the summary's changes marked in red and green and a note that the guardrail found nothing, and the cover letter in Swedish, with Approve, Regenerate and Dismiss buttons." />
+
 - It tracks every application, from draft to sent, reply and interview.
 - The AI sits behind my own small interface on Spring AI, so each task can use a different model with one line of config.
 
