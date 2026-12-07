@@ -30,7 +30,7 @@ export const site: Site = {
   },
   links: {
     github: "https://github.com/Jonjan95",
-    linkedin: null,
+    linkedin: "https://www.linkedin.com/in/jonjan123/",
     curseforge: null,
     cv: "/cv/jonathan-jansson-cv.pdf",
   },
