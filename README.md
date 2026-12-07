@@ -69,13 +69,8 @@ Show it with `<Clip clip={clipFor("<name>")} label="..." />` (see
 `src/components/cases/JumpsCase.astro`). It plays only while on screen, and
 never by itself with reduced motion.
 
-Player names are lightly blurred in every picture and clip (the class colour still
-shows). `scripts/blur-regions.mjs` does it with ffmpeg, from rectangles in the
-input's pixels:
-
-```sh
-node scripts/blur-regions.mjs in.png src/assets/work/<name>.png 108,46,134,22 86,164,154,260
-```
+Real player names never go on the site: in a screenshot they are replaced
+with made-up names set in the game's own letters (see the phase 3 spec).
 
 Before committing any media, check it for other people's names, emails, real
 job ads or letters, and file paths. `npm run check` fails on an image over
