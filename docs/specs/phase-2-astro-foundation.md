@@ -1,6 +1,6 @@
 # Phase 2: Astro foundation
 
-Status: Approved
+Status: Done
 Plan reference: "jonathanjansson.dev Release Plan" artifact, phase 2 "Foundation" (called "spec 1" there).
 Design reference: "Portfolio v0.3 Night Launch" prototype artifact.
 
@@ -176,44 +176,44 @@ and this port keeps it that way. The subdomain and Cloudflare Access are not tou
 
 The site has no tests yet (phase 5), so each check is manual unless marked `npm run check`.
 
-- [ ] **AC1** `npm ci && npm run build` succeeds on a clean checkout with Node 24 and writes `dist/`.
+- [x] **AC1** `npm ci && npm run build` succeeds on a clean checkout with Node 24 and writes `dist/`.
   *Check:* run it; `dist/index.html` and `dist/work/jumps/index.html` exist.
-- [ ] **AC2** Nothing inline: `dist/` has no inline `<script>` or `<style>` and no `style=` attribute.
+- [x] **AC2** Nothing inline: `dist/` has no inline `<script>` or `<style>` and no `style=` attribute.
   *Test:* `npm run check` (proposal) or a grep of `dist/`.
-- [ ] **AC3** The home page matches v0.3 side by side at 1440 px and 375 px: hero, stats, six cards in the
+- [x] **AC3** The home page matches v0.3 side by side at 1440 px and 375 px: hero, stats, six cards in the
   same bento, band, contact, footer. *Check:* compare the preview with the prototype artifact.
-- [ ] **AC4** The page works without JavaScript: every card, text and link is in the HTML and the case
+- [x] **AC4** The page works without JavaScript: every card, text and link is in the HTML and the case
   page opens from its card. *Check:* DevTools → disable JavaScript → reload both pages.
-- [ ] **AC5** Torch: with a mouse, the card under the pointer lights up and neighbouring card edges catch
+- [x] **AC5** Torch: with a mouse, the card under the pointer lights up and neighbouring card edges catch
   the light; the page glow follows. On touch (DevTools device mode), cards show the corner light and the
   "Read case study" label without a hover. *Check:* by hand.
-- [ ] **AC6** Morph: in Chrome or Edge, clicking the Jumps card morphs its title, kicker and colour into the
+- [x] **AC6** Morph: in Chrome or Edge, clicking the Jumps card morphs its title, kicker and colour into the
   case page header; Back morphs back and lands on the same card. *Check:* by hand.
-- [ ] **AC7** Fallback: in Firefox the same clicks change pages normally, and the console has no errors.
+- [x] **AC7** Fallback: in Firefox the same clicks change pages normally, and the console has no errors.
   *Check:* by hand.
-- [ ] **AC8** Reduced motion: with "prefers-reduced-motion: reduce" emulated, nothing animates on load or
+- [x] **AC8** Reduced motion: with "prefers-reduced-motion: reduce" emulated, nothing animates on load or
   scroll, the badge does not pulse, and the page change is instant. *Check:* DevTools → Rendering.
-- [ ] **AC9** Fonts: headings and body render in Geist, labels and figures in Geist Mono. The Network tab
+- [x] **AC9** Fonts: headings and body render in Geist, labels and figures in Geist Mono. The Network tab
   shows `woff2` files from the site's own `/_astro/` and no request to any other host. *Check:* by hand on
   the preview.
-- [ ] **AC10** Headers: on the preview, the response headers of `/` match `public/_headers`, and the
+- [x] **AC10** Headers: on the preview, the response headers of `/` match `public/_headers`, and the
   console shows no CSP violation on either page. A `/_astro/` file has the immutable cache header.
   *Check:* DevTools → Network → Headers, and Console.
-- [ ] **AC11** Keyboard: Tab reaches every link and the copy button in order, focus is always visible, and
+- [x] **AC11** Keyboard: Tab reaches every link and the copy button in order, focus is always visible, and
   Enter on the Jumps card opens the case page. *Check:* by hand.
-- [ ] **AC12** No sideways scroll at 320 px on either page. *Check:* DevTools responsive mode.
-- [ ] **AC13** Copy email: the button copies the address and shows "Copied ✓", then resets. *Check:* by hand.
-- [ ] **AC14** Unknown links are hidden: LinkedIn, CurseForge and CV links appear only when set in
+- [x] **AC12** No sideways scroll at 320 px on either page. *Check:* DevTools responsive mode.
+- [x] **AC13** Copy email: the button copies the address and shows "Copied ✓", then resets. *Check:* by hand.
+- [x] **AC14** Unknown links are hidden: LinkedIn, CurseForge and CV links appear only when set in
   `src/data/site.ts`, and no `href="#"` is left in `dist/`. *Check:* grep `dist/`.
-- [ ] **AC15** Previews: a push to this branch produces a Cloudflare preview link, and
+- [x] **AC15** Previews: a push to this branch produces a Cloudflare preview link, and
   https://jonathanjansson.dev still shows the old page. *Check:* Cloudflare dashboard and the live site.
-- [ ] **AC16** The README describes how to run, build, add a project and deploy, and the commands in it
+- [x] **AC16** The README describes how to run, build, add a project and deploy, and the commands in it
   work as written. *Check:* follow it from a clean clone.
 
 Always (checked by the reviewer):
-- [ ] No secrets and no personal data in committed files: no phone number, no private email, nothing from
+- [x] No secrets and no personal data in committed files: no phone number, no private email, nothing from
   JobAgent or the CVs.
-- [ ] No commit or push to `main`.
+- [x] No commit or push to `main`.
 
 ## Done-check
 
@@ -249,3 +249,4 @@ Each has a proposed default, so a plain "yes" settles it.
 | 2026-12-07 | Astro, static output, English only, headline H1, closing "Let's build something" for now (release plan). |
 | 2026-12-07 | Cross-document view transitions instead of Astro's `<ClientRouter />`, so no inline scripts are needed and the CSP stays strict (proposal in this spec). |
 | 2026-12-07 | Spec approved with every open-question default: change the existing Pages project's build settings and freeze `main` until launch; drop the mock footer test line; port the v0.3 Jumps text as a stand-in; placeholder email until the alias exists; add `npm run check`; torch stays on under reduced motion; case pages at `/work/<id>/`. |
+| 2026-12-07 | Done: preview https://claude-astro-foundation-d0a9.jonathanjansson-dev.pages.dev checked (headers, CSP, fonts, morph) and confirmed working by Jonathan. `main` untouched. |
