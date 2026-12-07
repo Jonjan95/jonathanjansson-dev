@@ -32,6 +32,6 @@ export const site: Site = {
     github: "https://github.com/Jonjan95",
     linkedin: null,
     curseforge: null,
-    cv: null,
+    cv: "/cv/jonathan-jansson-cv.pdf",
   },
 };
