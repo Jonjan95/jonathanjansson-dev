@@ -1,0 +1,46 @@
+---
+import type { Project } from "../data/projects";
+import { getEntry } from "astro:content";
+import CaseStudy from "./CaseStudy.astro";
+import Chips from "./Chips.astro";
+
+interface Props {
+  project: Project;
+}
+
+const { project: p } = Astro.props;
+
+// A project with src/content/cases/<id>.mdx gets a <details> card that drops
+// open on the page; without JavaScript it still opens and closes.
+const entry = await getEntry("cases", p.id);
+const classes = ["card", `art-${p.id}`];
+---
+{entry ? (
+  <details class:list={classes} id={p.id} name="work" data-title={p.title}>
+    <summary class="face">
+      <div class="art"></div>
+      {p.figure && <span class="big" aria-hidden="true">{p.figure}</span>}
+      <span class="go" aria-hidden="true"><span class="o">Open case study</span><span class="c">Close</span> <i>↓</i></span>
+      <span class="k">{p.kicker}</span>
+      <h3>{p.title}</h3>
+      <p>{p.blurb}</p>
+      <Chips items={p.stack} />
+      {(p.proof || p.role) && <span class="pr">{p.role && <b>{p.role}</b>}{p.role && p.proof && <i> · </i>}{p.proof}</span>}
+    </summary>
+    <div class:list={["case", `art-${p.id}`]} role="region" aria-label={`${p.title} case study`}>
+      <CaseStudy entry={entry} />
+    </div>
+  </details>
+) : (
+  <article class:list={classes}>
+    <div class="face">
+      <div class="art"></div>
+      {p.figure && <span class="big" aria-hidden="true">{p.figure}</span>}
+      <span class="k">{p.kicker}</span>
+      <h3>{p.title}</h3>
+      <p>{p.blurb}</p>
+      <Chips items={p.stack} />
+      {(p.proof || p.role) && <span class="pr">{p.role && <b>{p.role}</b>}{p.role && p.proof && <i> · </i>}{p.proof}</span>}
+    </div>
+  </article>
+)}

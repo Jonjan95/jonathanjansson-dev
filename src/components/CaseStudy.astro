@@ -1,0 +1,38 @@
+---
+// The case study inside an opened card: lede, optional clip, the MDX body
+// with its ## sections, the facts panel and a Close button.
+import { render, type CollectionEntry } from "astro:content";
+import { clipFor } from "../data/media";
+import { fillFacts } from "../data/facts";
+import Clip from "./Clip.astro";
+import Heading from "./case/Heading.astro";
+
+interface Props {
+  entry: CollectionEntry<"cases">;
+}
+const { entry } = Astro.props;
+const where = `src/content/cases/${entry.id}.mdx`;
+const lede = fillFacts(entry.data.lede, where);
+const { media, links } = entry.data;
+const facts = entry.data.facts.map((f) => ({ ...f, value: fillFacts(f.value, where) }));
+const { Content } = await render(entry);
+
+const clip = media ? clipFor(media.clip) : undefined;
+if (media && !clip) throw new Error(`Case "${entry.id}": no clip named "${media.clip}" (needs src/assets/work/${media.clip}-poster.* and public/media/${media.clip}.mp4)`);
+---
+<p class="lede">{lede}</p>
+{clip && media && <Clip clip={clip} label={media.label} />}
+<div class="cg">
+  <div class="body">
+    <Content components={{ h2: Heading }} />
+  </div>
+  <aside class="rail" aria-label="Facts">
+    <dl>
+      {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+      {links.length > 0 && (
+        <div><dt>Links</dt><dd>{links.map((l, i) => <>{i > 0 && " · "}<a href={l.href}>{l.label}</a></>)}</dd></div>
+      )}
+    </dl>
+  </aside>
+</div>
+<div class="close"><button class="btn" type="button" data-close hidden>Close <span aria-hidden="true">↑</span></button></div>

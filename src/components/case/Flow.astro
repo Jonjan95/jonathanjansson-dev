@@ -1,0 +1,10 @@
+---
+// Numbered steps, e.g. how a release ships: [title, text] pairs.
+interface Props {
+  steps: [string, string][];
+}
+const { steps } = Astro.props;
+---
+<div class="flow">
+  {steps.map(([title, text], i) => <div><small>{String(i + 1).padStart(2, "0")}</small><b>{title}</b>{text}</div>)}
+</div>

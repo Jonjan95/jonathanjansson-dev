@@ -1,0 +1,54 @@
+---
+lede: Write a user story, get structured test cases, then runnable Playwright code. Free to run locally, and tested end to end.
+facts:
+  - label: Role
+    value: "Solo: idea, code, tests"
+  - label: Stack
+    value: Java 21, Spring Boot, Next.js 16, PostgreSQL 16 with Flyway
+    source: "AI-Powered-Test-Engineer: README.md Technology Stack, frontend/package.json (a6c485a)"
+  - label: AI
+    value: Built-in mock by default, OpenAI optional
+    source: "AI-Powered-Test-Engineer: README.md AI Provider Modes (a6c485a)"
+  - label: Proof
+    value: "{aitest.backendTests} backend tests · Playwright E2E · CI on every push"
+    source: "AI-Powered-Test-Engineer: backend ./mvnw test, 58 run, 0 failed on 2026-12-07 (a6c485a); frontend/tests/example.spec.ts; .github/workflows/ci.yml"
+links:
+  - label: GitHub
+    href: https://github.com/Jonjan95/AI-Powered-Test-Engineer
+---
+import { facts } from "../../data/facts";
+import CaseShot from "../../components/CaseShot.astro";
+import Term from "../../components/case/Term.astro";
+import Flow from "../../components/case/Flow.astro";
+
+## The problem
+
+Writing tests by hand from a user story takes time, and most of it follows the same pattern: preconditions, steps, expected result, then the same thing again as Playwright code. I wanted to see how much of that first draft AI could write, with a person still reviewing what comes out.
+
+## What I built
+
+<CaseShot name="aitest-cases" caption="A user story and the test cases generated from it, with the built-in mock AI. The bookshop is a made-up example."
+  alt="The user story page: the story Add a book to the cart with its description and acceptance criteria, and below it three generated test cases, a successful flow, invalid input and a repeated submission, with preconditions, steps and expected result for the first." />
+
+- Projects and user stories with acceptance criteria, stored in PostgreSQL.
+- One click turns a story into structured test cases: preconditions, steps, expected results and test type.
+- A second click turns those test cases into Playwright TypeScript you can copy or export.
+- A built-in mock AI is the default, so it runs locally for free and gives the same answer every time. Switching to OpenAI is one environment variable.
+- Generated code is stored for review. Nothing runs it automatically.
+
+<CaseShot name="aitest-code" caption="The Playwright file generated from those test cases. Copy it or download it as a .spec.ts file."
+  alt="The Playwright tests panel: a generated TypeScript file named add-a-book-to-the-cart.spec.ts with one test per test case, and buttons to copy the code or download the file." />
+
+## How I proved it
+
+The backend has unit tests with JUnit and Mockito, and controller tests with MockMvc. Integration tests start a real PostgreSQL in Docker with Testcontainers and run the Flyway migrations against it. In the frontend, a Playwright test walks the whole workflow, from project to generated code, against a mocked API.
+
+<Term label="What the backend test run prints" cmd="./mvnw test" lines={[`Tests run: **${facts.aitest.backendTests}**, Failures: 0, Errors: 0, Skipped: 0`, "**BUILD SUCCESS**"]} />
+
+The mock AI is what makes this testable: the same story always gives the same test cases, so the tests never depend on an outside service.
+
+## How it ships
+
+<Flow steps={[["Push", "Every pull request and main"], ["Backend", "JUnit, MockMvc, Testcontainers"], ["Frontend", "Type check and build"], ["E2E", "Playwright in Chromium"]]} />
+
+GitHub Actions runs all of it on every pull request and every push to main.

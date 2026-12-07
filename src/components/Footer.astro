@@ -1,0 +1,20 @@
+---
+// The checks line is written by CI (.github/workflows/site.yml): it builds the
+// site again after every check passed, with CHECKS_PASSED and CHECKS_RUN_URL
+// set. Any other build (local, or before the checks) shows no count.
+import { site } from "../data/site";
+
+const now = new Date();
+const year = now.getFullYear();
+const passed = Number(process.env.CHECKS_PASSED);
+const runUrl = process.env.CHECKS_RUN_URL;
+const checks = Number.isInteger(passed) && passed > 0 && runUrl?.startsWith("https://github.com/")
+  ? { passed, runUrl, date: now.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Stockholm" }) }
+  : null;
+---
+<footer>
+  <div class="w">
+    <span>© {year} {site.name}</span>
+    <span>Built and tested by {site.name}{checks && <> · <a href={checks.runUrl}>{checks.passed} checks passed</a> on {checks.date}</>}</span>
+  </div>
+</footer>

@@ -1,0 +1,33 @@
+---
+// A screenshot inside a case study. Shown at most at its own size (never
+// upscaled, so UI text stays sharp), as AVIF and WebP at quality 90, with
+// JPG for old browsers. It only loads when the case is opened and scrolled to.
+import { Picture } from "astro:assets";
+import { imageFor } from "../data/media";
+
+interface Props {
+  /** File name in src/assets/work/, without extension. */
+  name: string;
+  /** What the picture shows, for screen readers. */
+  alt: string;
+  caption?: string;
+}
+const { name, alt, caption } = Astro.props;
+if (!alt.trim()) throw new Error(`CaseShot "${name}" needs alt text`);
+const src = imageFor(name);
+const widths = [700, 1100, 1400].filter((w) => w < src.width).concat(src.width);
+---
+<figure class="shot">
+  <Picture
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes="(max-width: 860px) calc(100vw - 60px), 720px"
+    quality={90}
+    formats={["avif", "webp"]}
+    fallbackFormat="jpg"
+    loading="lazy"
+    decoding="async"
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
