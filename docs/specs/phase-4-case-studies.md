@@ -128,18 +128,18 @@ Always:
 
 Each with a proposed default, so you can just say yes.
 
-- [ ] **1. AI Test Engineer screenshots.** Default: I run it locally with its mock AI provider and a
+- [x] **1. AI Test Engineer screenshots.** Default: I run it locally with its mock AI provider and a
   made-up user story, and take the screenshots myself (needs Docker for PostgreSQL, which is installed).
   Alternative: you send them.
-- [ ] **2. JobAgent screenshots.** Default: you take them, with a made-up profile and made-up ads, because
+- [x] **2. JobAgent screenshots.** Default: you take them, with a made-up profile and made-up ads, because
   running it myself risks touching its real data. Alternative: I run a copy against an empty, separate data
   folder with made-up content only, never reading `private/` or `data/`.
-- [ ] **3. JobAgent's private repo.** Default: the case says "private repo" in the facts panel and links
+- [x] **3. JobAgent's private repo.** Default: the case says "private repo" in the facts panel and links
   nowhere. Alternative: make the repo public later, then add the link.
-- [ ] **4. Draft text.** Default: I write the AI Test and JobAgent texts from the repos in your voice
+- [x] **4. Draft text.** Default: I write the AI Test and JobAgent texts from the repos in your voice
   (plain, first person, short), you read them on the preview and correct anything. Alternative: you write
   the first draft.
-- [ ] **5. MDX.** Default: add `@astrojs/mdx` so a case file can place pictures between paragraphs.
+- [x] **5. MDX.** Default: add `@astrojs/mdx` so a case file can place pictures between paragraphs.
   Alternative: plain Markdown, with pictures listed in frontmatter and placed after a named section.
 
 ## Decisions
