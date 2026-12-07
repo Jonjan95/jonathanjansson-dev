@@ -1,6 +1,6 @@
 # Phase 4: Case studies
 
-Status: Built, waiting for Jonathan's done-check
+Status: Done
 Plan reference: "jonathanjansson.dev Release Plan" artifact, phase 4 "Case studies" (called "spec 3" there).
 Builds on: [phase 2](phase-2-astro-foundation.md) (case studies drop open inside their card) and
 [phase 3](phase-3-media.md) (`CaseShot`, `Clip`, pictures only inside an opened case).
@@ -111,7 +111,7 @@ style, so the card's `h3` stays the top level.
   Close returns to the card. *Check:* 390 and 320 px.
 - [x] **AC8** Pictures still load only after their case is opened. *Check:* network panel, page load
   with all cards closed.
-- [ ] **AC9** Preview link shows all three cases with headers unchanged. *Check:* branch preview.
+- [x] **AC9** Preview link shows all three cases with headers unchanged. *Check:* branch preview.
 
 Always:
 - [x] No personal data from the private tools in any committed file or image.
@@ -155,3 +155,4 @@ Each with a proposed default, so you can just say yes.
 | 2026-12-07 | AC3: a misspelled frontmatter field fails the build naming the case file; a missing picture fails it naming the picture. Case cards' CurseForge link waits for the real URL (site.links.curseforge is still empty). |
 | 2026-12-07 | JobAgent screenshots (open question 2, Jonathan chose "you run a copy"): a fresh clone with no `private/` or `data/`, the repo's made-up example profile, and a local stub serving seven made-up ads and canned AI answers. Real `JOBAGENT_*` settings unset, every outside address pointed at the stub. |
 | 2026-12-07 | Jonathan: JobAgent is mostly for his own use, so the case shows finding, scoring and the morning email, not the CV and letter drafting. Review screenshot removed; ads picture cropped to drop the draft buttons; the email shown as text in its exact format (digest/DigestEmail.java) with the same made-up ads. |
+| 2026-12-07 | Jonathan checked the preview: "Looks good". Phase 4 done. |
