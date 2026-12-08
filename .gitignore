@@ -4,3 +4,8 @@ dist/
 test-results/
 playwright-report/
 .lighthouseci/
+
+# Private details for the privacy guard. Never commit.
+.claude/private-terms.txt
+# Personal Claude settings.
+.claude/settings.local.json
