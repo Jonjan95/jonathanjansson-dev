@@ -8,7 +8,8 @@ export interface Site {
   title: string;
   description: string;
   email: string;
-  lia: { short: string; long: string };
+  /** The badge at the top of the page and on the link preview image. */
+  status: string;
   links: {
     github: string;
     linkedin: string | null;
@@ -22,12 +23,9 @@ export const site: Site = {
   url: "https://jonathanjansson.dev",
   title: "Jonathan Jansson · Systems developer student in Malmö",
   description:
-    "A job agent for my own LIA search, WoW addons my friends asked for, a game or two. Each one tested before it ships.",
+    "A job agent for my own job search, WoW addons my friends asked for, a game or two. Each one tested before it ships.",
   email: "hello@jonathanjansson.dev",
-  lia: {
-    short: "25 Jan – 16 Apr 2027",
-    long: "25 January to 16 April 2027",
-  },
+  status: "Open to junior developer roles",
   links: {
     github: "https://github.com/Jonjan95",
     linkedin: "https://www.linkedin.com/in/jonjan123/",
