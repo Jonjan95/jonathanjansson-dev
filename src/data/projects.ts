@@ -18,8 +18,6 @@ export interface Project {
   role?: string;
   /** The green status line on a featured card. */
   proof?: string;
-  /** The large faint figure in a featured card's corner. */
-  figure?: string;
   featured: boolean;
 }
 
@@ -32,7 +30,6 @@ export const projects: Project[] = [
     stack: ["Lua 5.1", "Python test harness", "GitHub Actions"],
     role: "Solo",
     proof: `${facts.jumps.scenarios} / ${facts.jumps.scenarios} scenarios pass before every release`,
-    figure: String(facts.jumps.scenarios),
     featured: true,
   },
   {
@@ -42,7 +39,6 @@ export const projects: Project[] = [
     blurb: "Turns user stories into structured test cases and runnable Playwright code. Runs free locally with a built-in mock AI.",
     stack: ["Spring Boot", "React", "Playwright"],
     proof: `${facts.aitest.backendTests} backend tests and a Playwright E2E run in CI`,
-    figure: String(facts.aitest.backendTests),
     featured: true,
   },
   {
@@ -52,7 +48,6 @@ export const projects: Project[] = [
     blurb: "Fetches new job ads every morning, scores them against my profile with AI and emails me the best matches.",
     stack: ["Java 21", "Spring AI", "htmx"],
     proof: `${facts.jobagent.tests} tests, ${facts.jobagent.e2eTests} of them Playwright E2E`,
-    figure: String(facts.jobagent.tests),
     featured: true,
   },
   {

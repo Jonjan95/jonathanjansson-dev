@@ -1,7 +1,7 @@
 // Renders the link preview image and the icons with Playwright's Chromium,
 // in the site's own fonts and colours. The output is committed under public/,
 // so builds don't need this script. Run it after changing the mark, the hero
-// text or the LIA dates: `npm run icons`.
+// text or the status badge: `npm run icons`.
 //   public/og.png               1200×630 link preview
 //   public/apple-touch-icon.png 180×180
 //   public/favicon.ico          32×32 (a PNG inside an ICO)
@@ -35,7 +35,7 @@ h1 span{color:#7d8492}
 .foot b{font-size:30px;font-weight:600;letter-spacing:-.02em;display:block}
 .foot span{font:22px "Geist Mono";color:#a7adb8}
 </style>
-<div class="badge"><i></i>Open for LIA · ${esc(site.lia.short)}</div>
+<div class="badge"><i></i>${esc(site.status)}</div>
 <h1>Most of what I build started as <span>something I needed myself.</span></h1>
 <div class="foot">${mark}<div><b>${esc(site.name)}</b><span>${esc(new URL(site.url).host)}</span></div></div>`;
 

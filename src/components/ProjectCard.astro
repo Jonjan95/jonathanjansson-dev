@@ -19,7 +19,6 @@ const classes = ["card", `art-${p.id}`];
   <details class:list={classes} id={p.id} name="work" data-title={p.title}>
     <summary class="face">
       <div class="art"></div>
-      {p.figure && <span class="big" aria-hidden="true">{p.figure}</span>}
       <span class="go" aria-hidden="true"><span class="o">Open case study</span><span class="c">Close</span> <i>↓</i></span>
       <span class="k">{p.kicker}</span>
       <h3>{p.title}</h3>
@@ -35,7 +34,6 @@ const classes = ["card", `art-${p.id}`];
   <article class:list={classes}>
     <div class="face">
       <div class="art"></div>
-      {p.figure && <span class="big" aria-hidden="true">{p.figure}</span>}
       <span class="k">{p.kicker}</span>
       <h3>{p.title}</h3>
       <p>{p.blurb}</p>
