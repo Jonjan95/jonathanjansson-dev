@@ -27,7 +27,7 @@ export const test = base.extend<{ consoleErrors: string[] }>({
 
 export { expect };
 
-export const CASES = ["jumps", "aitest", "jobagent"] as const;
+export const CASES = ["jumps", "jobagent", "hub"] as const;
 
 /** Media files Astro builds for case pictures and clips. */
 export const CASE_MEDIA = /\/_astro\/.+\.(avif|webp|jpe?g|png)$|\/media\/.+\.(mp4|webm)$/;

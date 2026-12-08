@@ -50,6 +50,6 @@ test("the tab title names the open case, and goes back when it closes", async ({
   await page.locator("#jobagent summary").click();
   await expect(page).toHaveTitle(home);
 
-  await page.goto("/#aitest");
-  await expect(page).toHaveTitle("AI-Powered Test Engineer · Jonathan Jansson");
+  await page.goto("/#hub");
+  await expect(page).toHaveTitle("The Hub · Jonathan Jansson");
 });

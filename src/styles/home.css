@@ -130,3 +130,8 @@ summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .links a{color:var(--soft);text-decoration:none}
 .links a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.mail button{transition:none}.mail button:active{transform:none}.hero h1 span{transition:none}}
+
+/* about: two short paragraphs */
+.intro{padding-block:20px 24px;max-width:68ch}
+.intro h2{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.03em;margin-bottom:14px}
+.intro p{color:var(--soft);font-size:17px;line-height:1.6;margin:0 0 14px}
