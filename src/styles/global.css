@@ -13,7 +13,6 @@ a{color:inherit}
 
 /* page glow */
 .glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(70% 45% at 50% -5%,#1b2a4a66,transparent 70%)}
-.glow::after{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--gx,50%) var(--gy,-200px),#5a7bd612,transparent 60%);transition:background .2s}
 main,header,footer{position:relative;z-index:1}
 
 /* nav */

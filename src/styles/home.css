@@ -9,10 +9,6 @@
 .hero h1:hover span{color:#8d95a3}
 .hero p.l{color:var(--soft);max-width:44ch;margin:0 auto;font-size:clamp(17px,1.6vw,19px)}
 .cta{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
-.stats{display:flex;justify-content:center;gap:clamp(24px,6vw,72px);margin-top:38px;flex-wrap:wrap}
-.stats div{text-align:center}
-.stats b{display:block;font-size:clamp(30px,3.4vw,40px);font-weight:600;letter-spacing:-.03em}
-.stats span{font-size:13px;color:#7d8490}
 @media(prefers-reduced-motion:no-preference){
  .badge i{animation:ping 2.6s var(--ease) infinite}
  @keyframes ping{0%{box-shadow:0 0 0 0 #5ee39a88}70%,100%{box-shadow:0 0 0 8px #5ee39a00}}
@@ -46,8 +42,6 @@ summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .card:hover::before{opacity:1}
 /* edge light: reacts to the pointer anywhere near, so neighbours' edges catch it too */
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--x) var(--y),#ffffff70,#ffffff10 45%,transparent 70%),linear-gradient(var(--line),var(--line));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
-.card .big{position:absolute;top:14px;right:20px;font-size:clamp(56px,6vw,92px);font-weight:600;letter-spacing:-.05em;line-height:1;color:#ffffff17;z-index:-1;transition:color .4s,transform .6s var(--ease)}
-.card:hover .big{color:#ffffff2a}
 .card .k{font:12.5px "Geist Mono",ui-monospace,monospace;color:#8d94a0;text-transform:uppercase;letter-spacing:.04em;width:fit-content}
 .card h3{font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:6px 0 8px;width:fit-content}
 .face p{color:var(--soft);max-width:46ch;font-size:15px;line-height:1.5}
@@ -75,7 +69,6 @@ summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .card[open]::details-content{block-size:auto}
 
 @media(prefers-reduced-motion:no-preference){
- .card:hover .big{transform:translateY(-4px)}
  .card .go{transform:translateY(-4px)}
  .card:hover .go,.face:focus-visible .go,.card[open] .go{transform:none}
  /* Timeline on its own, more specific rule: the minifier would otherwise fold it
@@ -137,3 +130,8 @@ summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .links a{color:var(--soft);text-decoration:none}
 .links a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.mail button{transition:none}.mail button:active{transform:none}.hero h1 span{transition:none}}
+
+/* about: two short paragraphs */
+.intro{padding-block:20px 24px;max-width:68ch}
+.intro h2{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.03em;margin-bottom:14px}
+.intro p{color:var(--soft);font-size:17px;line-height:1.6;margin:0 0 14px}
