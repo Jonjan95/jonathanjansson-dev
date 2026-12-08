@@ -1,0 +1,23 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-privacy.ps1\"; [ -f \"$h\" ] || h=\"$(git rev-parse --show-toplevel 2>/dev/null)/.claude/hooks/guard-privacy.ps1\"; [ -f \"$h\" ] || { echo \"guard-privacy: hook script not found, blocking to be safe\" >&2; exit 2; }; powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$h\"",
+            "timeout": 60,
+            "statusMessage": "guard-privacy: checking",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}
