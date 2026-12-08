@@ -29,12 +29,12 @@ import Flow from "../../components/case/Flow.astro";
 
 ## The problem
 
-Looking for an LIA placement or a job means checking several job boards every day and reading a lot of ads that don't fit. I wanted the searching and sorting done for me, so I only spend time on the ads worth reading.
+Looking for a job means checking several job boards every day and reading a lot of ads that don't fit. I wanted the searching and sorting done for me, so I only spend time on the ads worth reading.
 
 ## What I built
 
 - Every morning at 7 it fetches new ads from Platsbanken through the open JobTech API, plus more Swedish job boards and any link I paste. The same ad is never stored twice.
-- A small, cheap AI model scores each ad from 0 to 100 against my profile, lists the skills I have and the ones I'm missing, and marks LIA ads.
+- A small, cheap AI model scores each ad from 0 to 100 against my profile, lists the skills I have and the ones I'm missing.
 - The list shows the best matches first. I can save an ad or mark it as seen, and filter by day and score.
 
 <CaseShot name="jobagent-ads" caption="New ads, scored against the profile. Everything here is made up: the ads, the companies and the profile."

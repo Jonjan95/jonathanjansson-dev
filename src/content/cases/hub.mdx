@@ -1,0 +1,29 @@
+---
+lede: How I keep many projects moving at once without losing track of any of them.
+facts:
+  - label: Role
+    value: "Solo: idea, setup, rules"
+  - label: Status
+    value: In daily use, write-up coming
+---
+import Flow from "../../components/case/Flow.astro";
+
+{/* Placeholder until the full case study. Tool-neutral on purpose: don't name the AI tool. */}
+
+## The problem
+
+I work on many projects at once: addons, games, a job agent, this site. Jumping between them, it was easy to lose track of what was planned, what was half done and what was actually checked.
+
+## What I built
+
+The Hub is the one place they all run from. Every piece of work gets a short written spec first and runs in its own session, on its own branch.
+
+<Flow steps={[["Spec", "Each phase is planned in a short spec before any code"], ["Session", "One session per phase, on its own branch"], ["Review", "A shared reviewer checks the diff against the spec"], ["Route", "Everything is started and followed from one place"]]} />
+
+## How I proved it
+
+The same reviewer runs on every project: it reads the spec, runs the tests and reports what is missing. Nothing is called done until it passes.
+
+## How it ships
+
+Each project keeps its own pipeline. The Hub decides what runs next; the project's CI decides whether it ships. A longer write-up comes later.

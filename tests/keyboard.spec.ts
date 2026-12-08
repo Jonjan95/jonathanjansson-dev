@@ -34,8 +34,8 @@ test("Tab reaches the nav, every case study card and the contact links, with a v
 
 test("Enter opens a focused case study card", async ({ page }) => {
   await page.goto("/");
-  const summary = page.locator("#aitest > summary");
+  const summary = page.locator("#hub > summary");
   await summary.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#aitest")).toHaveAttribute("open", "");
+  await expect(page.locator("#hub")).toHaveAttribute("open", "");
 });
