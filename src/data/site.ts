@@ -31,7 +31,7 @@ export const site: Site = {
   links: {
     github: "https://github.com/Jonjan95",
     linkedin: "https://www.linkedin.com/in/jonjan123/",
-    curseforge: null,
+    curseforge: "https://www.curseforge.com/wow/addons/jumps",
     cv: "/cv/jonathan-jansson-cv.pdf",
   },
 };
