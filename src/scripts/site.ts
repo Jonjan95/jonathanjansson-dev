@@ -1,5 +1,23 @@
 // Small enhancements shared by every page. The page works without them.
 
+import { THEME_KEY, applyTheme, preferredTheme, type Theme } from "./theme";
+
+applyTheme(preferredTheme());
+
+const toggle = document.getElementById("theme-toggle");
+if (toggle instanceof HTMLButtonElement) {
+  toggle.addEventListener("click", () => {
+    const next: Theme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      /* ignore */
+    }
+    applyTheme(next);
+  });
+}
+
 // Header gets a background once the page scrolls.
 const hdr = document.getElementById("hdr");
 if (hdr) {
