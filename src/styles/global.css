@@ -38,7 +38,7 @@ html[data-theme="dark"]{
   --surface:#121c2b;
   --line:#2b3a50;
   --ink:#eef2f7;
-  --soft:#bac4d2;
+  --soft:#c6cfdb;
   --dim:#97a3b5;
   --ok:#5ee39a;
   --on-ink:#0b1320;
@@ -77,9 +77,12 @@ a{color:inherit}
    that tile, and one veil of mist covers both, so there is no edge to see.
    --hh is the picture's height: at least one screen, and never wider than 16:9,
    so the picture always fills the width and its own height. */
-:root{--hh:max(100svh,56.25vw);--sea-w:calc(var(--hh) * 1.7768)}
+:root{--hh:max(100vh,56.25vw);--sea-w:calc(var(--hh) * 1.7768)}
+@supports(height:1svh){:root{--hh:max(100svh,56.25vw)}}
 body{
   position:relative;
+  /* short pages (the 404) still end on water, below the picture */
+  min-height:calc(var(--hh) + 160px);
   background-color:var(--bg);
   background-image:linear-gradient(var(--veil),var(--veil)),var(--water);
   background-repeat:no-repeat,repeat;

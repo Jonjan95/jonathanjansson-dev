@@ -43,7 +43,7 @@ for (const card of cards) {
   }
 }
 
-// Links to #id on this page (e.g. the hero's "Read a case study").
+// Links to #id on this page (e.g. the hero's "See the work" or a link into a case).
 document.addEventListener("click", (e) => {
   const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
   const card = a && cards.find((c) => `#${c.id}` === a.getAttribute("href"));
