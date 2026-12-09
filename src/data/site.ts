@@ -8,8 +8,6 @@ export interface Site {
   title: string;
   description: string;
   email: string;
-  /** The badge at the top of the page and on the link preview image. */
-  status: string;
   links: {
     github: string;
     linkedin: string | null;
@@ -21,11 +19,10 @@ export interface Site {
 export const site: Site = {
   name: "Jonathan Jansson",
   url: "https://jonathanjansson.dev",
-  title: "Jonathan Jansson · Systems developer student in Malmö",
+  title: "Jonathan Jansson · Systems developer student · Malmö",
   description:
     "A job agent for my own job search, WoW addons my friends asked for, a game or two. Each one tested before it ships.",
   email: "hello@jonathanjansson.dev",
-  status: "Open to junior developer roles",
   links: {
     github: "https://github.com/Jonjan95",
     linkedin: "https://www.linkedin.com/in/jonjan123/",

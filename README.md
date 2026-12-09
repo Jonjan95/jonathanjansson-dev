@@ -3,6 +3,8 @@
 My personal site, served by Cloudflare Pages at https://jonathanjansson.dev.
 Built with [Astro](https://astro.build) to plain static files: no server, and
 JavaScript only for the small extras (the card light, copy email, case study links).
+The chrome is the Daylight portfolio: soft cool page shell, with personality in
+the project and case content (see `docs/specs/phase-7-daylight-portfolio.md`).
 
 ## Run it
 
@@ -54,7 +56,7 @@ BASE_URL=https://jonathanjansson.dev npx playwright test --project=desktop --pro
 `public/og.png` (1200×630), `public/apple-touch-icon.png` and
 `public/favicon.ico` are made from `public/favicon.svg` and the hero text by
 `npm run icons`, and committed. Run it again after changing the mark, the
-headline or the LIA dates. Titles and the description live in `src/data/site.ts`.
+hero, or the daylight chrome. Titles and the description live in `src/data/site.ts`.
 
 ## Numbers on the page
 

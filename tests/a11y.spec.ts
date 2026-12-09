@@ -3,7 +3,7 @@ import { test, expect, CASES } from "./fixtures";
 
 // Waits for time-based entrance animations to end first: mid-fade text would count as low contrast.
 async function scan(page: import("@playwright/test").Page) {
-  // Infinite ones (the badge pulse) and scroll-driven ones (the cards' rise) never finish, so they are skipped.
+  // Infinite / scroll-driven ones (the cards' rise) never finish, so they are skipped.
   await page.waitForFunction(() => document.getAnimations().every((a) => {
     const t = a.effect?.getComputedTiming();
     return a.playState !== "running" || typeof t?.duration !== "number" || t.endTime === Infinity;

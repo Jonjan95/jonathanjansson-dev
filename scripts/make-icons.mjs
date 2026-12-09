@@ -1,7 +1,7 @@
 // Renders the link preview image and the icons with Playwright's Chromium,
 // in the site's own fonts and colours. The output is committed under public/,
 // so builds don't need this script. Run it after changing the mark, the hero
-// text or the status badge: `npm run icons`.
+// text or the daylight chrome: `npm run icons`.
 //   public/og.png               1200×630 link preview
 //   public/apple-touch-icon.png 180×180
 //   public/favicon.ico          32×32 (a PNG inside an ICO)
@@ -23,23 +23,23 @@ const fonts = `
 
 const og = `<!doctype html><meta charset="utf-8"><style>${fonts}
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;overflow:hidden;background:#07080a;color:#eef0f3;font-family:Geist;-webkit-font-smoothing:antialiased;
- background-image:radial-gradient(700px 420px at 82% -10%,#5ee39a22,transparent 70%),radial-gradient(600px 400px at 0% 110%,#8fb0ff14,transparent 70%);
+body{width:1200px;height:630px;overflow:hidden;background:#e4eaf1;color:#162033;font-family:Geist;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(700px 420px at 82% -10%,#c7d5e688,transparent 70%),radial-gradient(600px 400px at 0% 110%,#d0dae6aa,transparent 70%);
  padding:64px 72px;display:flex;flex-direction:column}
-.badge{align-self:flex-start;display:flex;gap:12px;align-items:center;border:1px solid #232833;background:#0d1015;border-radius:999px;padding:9px 20px 9px 16px;font-size:22px;color:#c9ced6}
-.badge i{width:11px;height:11px;border-radius:50%;background:#5ee39a;box-shadow:0 0 14px #5ee39a}
-h1{font-size:76px;font-weight:600;letter-spacing:-.045em;line-height:1.02;margin-top:40px;max-width:17ch}
-h1 span{color:#7d8492}
+.role{font-size:28px;font-weight:500;color:#4a5668;letter-spacing:-.01em;margin-top:28px}
+h1{font-size:84px;font-weight:600;letter-spacing:-.045em;line-height:1.02;max-width:14ch}
+.lede{margin-top:22px;font-size:26px;color:#4a5668;max-width:28ch;line-height:1.35}
 .foot{margin-top:auto;display:flex;align-items:center;gap:20px}
 .foot svg{width:64px;height:64px}
 .foot b{font-size:30px;font-weight:600;letter-spacing:-.02em;display:block}
-.foot span{font:22px "Geist Mono";color:#a7adb8}
+.foot span{font:22px "Geist Mono";color:#6a7588}
 </style>
-<div class="badge"><i></i>${esc(site.status)}</div>
-<h1>Most of what I build started as <span>something I needed myself.</span></h1>
+<h1>${esc(site.name)}</h1>
+<p class="role">Systems developer student · Malmö</p>
+<p class="lede">Most of what I build started as something I needed myself.</p>
 <div class="foot">${mark}<div><b>${esc(site.name)}</b><span>${esc(new URL(site.url).host)}</span></div></div>`;
 
-const icon = (size) => `<!doctype html><style>*{margin:0}body{width:${size}px;height:${size}px;background:#0f1115;overflow:hidden}svg{width:${size}px;height:${size}px;display:block}</style>${mark}`;
+const icon = (size) => `<!doctype html><style>*{margin:0}body{width:${size}px;height:${size}px;background:#e4eaf1;overflow:hidden}svg{width:${size}px;height:${size}px;display:block}</style>${mark}`;
 
 /** An ICO file with a single PNG image inside (supported by every current browser). */
 function ico(png, size) {
