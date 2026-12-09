@@ -12,8 +12,10 @@ function syncTitle() {
   document.title = open?.dataset.title ? `${open.dataset.title} · ${siteName}` : homeTitle;
 }
 
+// The face, not the <details>: where the case opens under the row, the
+// <details> itself has no box to scroll to.
 function scrollToCard(card: HTMLElement) {
-  card.scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" });
+  (card.querySelector("summary") ?? card).scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" });
 }
 
 function openFromHash() {

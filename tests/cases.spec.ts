@@ -53,3 +53,23 @@ test("the tab title names the open case, and goes back when it closes", async ({
   await page.goto("/#hub");
   await expect(page).toHaveTitle("The Hub · Jonathan Jansson");
 });
+
+test("every {group.key} number in the cases is filled in", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
+  expect(await page.locator("main").innerText()).not.toMatch(/\{[a-z]+\.[a-zA-Z0-9]+\}/);
+});
+
+test("opening a case keeps every card face where it was", async ({ page }) => {
+  await page.goto("/");
+  const faces = () => page.locator("details.card > summary").evaluateAll((s) =>
+    s.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top + scrollY)]; }));
+  const before = await faces();
+  await page.locator("#jobagent > summary").click();
+  await expect(page.locator("#jobagent")).toHaveAttribute("open", "");
+  // Faces before the open one never move; the ones after may only move down (phone: below the case).
+  const after = await faces();
+  expect(after.slice(0, 2)).toEqual(before.slice(0, 2));
+  expect(after[2][1]).toBeGreaterThanOrEqual(before[2][1]);
+  if ((page.viewportSize()?.width ?? 0) > 860) expect(after[2]).toEqual(before[2]);
+});

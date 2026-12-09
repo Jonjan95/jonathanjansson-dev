@@ -109,7 +109,10 @@ status badge with ping, chip rows, or case media competing with the name.
 - Cards keep drop-open cases. The pointer torch (card light that follows the mouse) is **removed**.
   Cards are glass on the water: fog-white by day, deep blue at night, with the project’s colour as a
   soft wash across the top. Backdrop blur only on large screens with a mouse; phones get denser glass.
-  Case study panels (terminal, inbox, flow, rail) follow the theme; the media box (clip, placeholder art) stays dark in both. Media-first closed faces are a follow-on PR.
+  Case study panels (terminal, inbox, flow, rail) follow the theme; the media box (clip, placeholder art) stays dark in both.
+- Opening a case never moves the cards: the faces keep their places and the case study opens as a
+  full-width panel in the row below (on a phone, right under its card). Browsers without
+  `::details-content` keep the older full-row card. Media-first closed faces are a follow-on PR.
 - Closed faces should not look like product dashboard tiles.
 - AI-Powered-Test-Engineer stays a small part of the site.
 - JobAgent stays a personal-tool case with **made-up data only**; never portfolio chrome that
@@ -209,5 +212,6 @@ All resolved — see Decisions.
 | 2026-12-09 | **Status badge:** drop the green-ping “Open to junior…” badge from the first viewport. Openness stays in contact (or a quiet non-hero line). |
 | 2026-12-09 | **Work card chrome (v1 default):** keep drop-open cases; media-first faces as a follow-on. |
 | 2026-12-09 | **Cards (Jonathan):** remove the mouse-following light completely; restyle the cards as glass that fits the water in both themes. |
+| 2026-12-09 | **Opening a case (Jonathan):** opening JobAgent pushed it under Jumps and felt jumpy. The case now opens as a panel under the row and the faces stay put. |
 | 2026-12-09 | **Fonts (v1 default):** keep Geist; revisit expressive pairing only if the preview still feels product-generic. |
 | 2026-12-09 | Spec marked **Approved**. Visual redesign is a later PR — not started in the spec landing. |

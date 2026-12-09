@@ -157,3 +157,47 @@ summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .intro{padding-block:20px 24px;max-width:68ch}
 .intro h2{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.03em;margin-bottom:14px}
 .intro p{color:var(--soft);font-size:17px;line-height:1.6;margin:0 0 14px}
+
+/* Open case under the row.
+   Where the browser can style the <details> content (::details-content), a case
+   card steps out of the way (display:contents): its face stays a card in its own
+   grid cell, and the opened case study is a full-width panel in the row below.
+   Dense flow lets the next cards fill the row back in, so nothing moves sideways
+   when a case opens. Older browsers keep the card that grows to the full row. */
+@supports selector(::details-content){
+  .grid{grid-auto-flow:row dense}
+  details.card{display:contents}
+  details.card>.face{
+    position:relative;isolation:isolate;overflow:clip;border-radius:20px;scroll-margin-top:76px;
+    background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
+    transition:border-color .25s,box-shadow .25s;
+  }
+  details.card[open]>.face{border-color:color-mix(in srgb,var(--accent) 65%,var(--glass-line));box-shadow:var(--glass-shadow),0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
+  details.card::details-content{
+    grid-column:1/-1;border-radius:20px;
+    background:radial-gradient(90% 140px at var(--ax) 0%,color-mix(in srgb,var(--accent) var(--wash),transparent),transparent),var(--glass);
+    border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
+    transition:block-size .5s var(--ease),content-visibility .5s allow-discrete,display .5s allow-discrete;
+  }
+  details.card:not([open])::details-content{display:none}
+  details.card[open]::details-content{display:block}
+  @starting-style{details.card[open]::details-content{block-size:0}}
+  details.card .case{border-top:0}
+  @media(hover:hover) and (min-width:861px){
+    @supports (backdrop-filter:blur(1px)){
+      details.card>.face,details.card::details-content{background-color:transparent;backdrop-filter:blur(14px) saturate(1.15)}
+      details.card>.face{background:var(--glass-blur)}
+      details.card::details-content{background:radial-gradient(90% 140px at var(--ax) 0%,color-mix(in srgb,var(--accent) var(--wash),transparent),transparent),var(--glass-blur)}
+    }
+  }
+  @media(prefers-reduced-motion:no-preference){
+    @supports (animation-timeline:view()){
+      .grid>details.card{animation:none}
+      .grid>details.card>.face{animation:rise linear both}
+      .grid>details.card>.face{animation-timeline:view();animation-range:entry 0% entry 65%}
+    }
+  }
+  @media(prefers-reduced-motion:reduce){details.card::details-content{transition:none}}
+}
+/* a card that just opened never replays its rise */
+.grid>.card[open],.grid>details.card[open]>.face{animation:none}
