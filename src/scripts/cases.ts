@@ -12,8 +12,10 @@ function syncTitle() {
   document.title = open?.dataset.title ? `${open.dataset.title} · ${siteName}` : homeTitle;
 }
 
+// The face, not the <details>: where the case opens under the row, the
+// <details> itself has no box to scroll to.
 function scrollToCard(card: HTMLElement) {
-  card.scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" });
+  (card.querySelector("summary") ?? card).scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" });
 }
 
 function openFromHash() {
@@ -43,7 +45,7 @@ for (const card of cards) {
   }
 }
 
-// Links to #id on this page (e.g. the hero's "Read a case study").
+// Links to #id on this page (e.g. the hero's "See the work" or a link into a case).
 document.addEventListener("click", (e) => {
   const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
   const card = a && cards.find((c) => `#${c.id}` === a.getAttribute("href"));

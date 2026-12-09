@@ -23,7 +23,7 @@ const image = new URL("/og.png", site.url).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#07080a" />
+    <meta name="theme-color" id="theme-color" content="#d7e0ea" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -40,9 +40,11 @@ const image = new URL("/og.png", site.url).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${site.name}: ${site.description}`} />
     <meta name="twitter:card" content="summary_large_image" />
+    {/* Classic, blocking and external (the CSP allows it): sets the theme before the first paint. */}
+    <script is:inline src="/theme-init.js"></script>
   </head>
   <body>
-    <div class="glow" aria-hidden="true"></div>
+    <div class="sea" aria-hidden="true"></div>
     <Header />
     <slot />
     <Footer />

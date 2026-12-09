@@ -3,7 +3,9 @@ import { site } from "../data/site";
 ---
 <header id="hdr">
   <div class="w nav">
-    <a class="me" href="/"><i>JJ</i><span>{site.name}</span></a>
+    <a class="me" href="/" aria-label={`JJ, ${site.name}`}>
+      <i>JJ</i>
+    </a>
     <nav aria-label="Main">
       <a href="/#work">Work</a>
       <a class="hs" href="/#about">About</a>
@@ -11,5 +13,19 @@ import { site } from "../data/site";
       <a href="/#contact">Contact</a>
       {site.links.cv && <a class="cv" href={site.links.cv}>CV</a>}
     </nav>
+    <div class="nav-end">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Night — switch to dark mode"
+        data-light-label="Night — switch to dark mode"
+        data-dark-label="Fog — switch to light mode"
+      >
+        <span class="theme-toggle-label" data-when="light">Night</span>
+        <span class="theme-toggle-label" data-when="dark">Fog</span>
+      </button>
+      <a class="mail-link" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
   </div>
 </header>

@@ -15,7 +15,7 @@ test("no empty, # or javascript: links, and every outside link is https", async 
       expect(href, `a link on ${path}`).toBeTruthy();
       expect(href).not.toBe("#");
       expect(href).not.toMatch(/^javascript:/i);
-      if (/^[a-z]+:/i.test(href!)) expect(href, `outside link on ${path}`).toMatch(/^https:\/\//);
+      if (/^[a-z]+:/i.test(href!)) expect(href, `outside link on ${path}`).toMatch(/^(https:\/\/|mailto:)/i);
     }
   }
 });
