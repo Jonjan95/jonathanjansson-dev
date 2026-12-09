@@ -81,8 +81,8 @@ a{color:inherit}
 @supports(height:1svh){:root{--hh:max(100svh,56.25vw)}}
 body{
   position:relative;
-  /* short pages (the 404) still end on water, below the picture */
-  min-height:calc(var(--hh) + 160px);
+  /* a short page still reaches the bottom of the picture */
+  min-height:var(--hh);
   background-color:var(--bg);
   background-image:linear-gradient(var(--veil),var(--veil)),var(--water);
   background-repeat:no-repeat,repeat;
@@ -165,7 +165,7 @@ footer a{color:var(--soft)}
 }
 
 /* 404 page */
-.notfound{padding-block:clamp(80px,16vh,160px) 120px;max-width:640px}
+.notfound{padding-block:clamp(80px,16vh,160px) 120px;max-width:640px;min-height:calc(var(--hh) - 62px)}
 .notfound .code{font:13px "Geist Mono",ui-monospace,monospace;color:var(--dim);margin:0 0 10px}
 .notfound h1{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:0 0 12px}
 .notfound p{color:var(--soft);margin:0 0 24px}
