@@ -109,7 +109,7 @@ status badge with ping, chip rows, or case media competing with the name.
 - Cards keep drop-open cases. The pointer torch (card light that follows the mouse) is **removed**.
   Cards are glass on the water: fog-white by day, deep blue at night, with the project’s colour as a
   soft wash across the top. Backdrop blur only on large screens with a mouse; phones get denser glass.
-  Case study panels (terminal, inbox, flow, rail) follow the theme. Media-first closed faces are a follow-on PR.
+  Case study panels (terminal, inbox, flow, rail) follow the theme; the media box (clip, placeholder art) stays dark in both. Media-first closed faces are a follow-on PR.
 - Closed faces should not look like product dashboard tiles.
 - AI-Powered-Test-Engineer stays a small part of the site.
 - JobAgent stays a personal-tool case with **made-up data only**; never portfolio chrome that
@@ -203,7 +203,7 @@ All resolved — see Decisions.
 | --- | --- |
 | 2026-12-09 | Visual calm of direction 5 chosen; rename to **Daylight portfolio** (not “Malmö light”); personality in content, not chrome; spec before any redesign code. |
 | 2026-12-09 | **Hero location:** quiet `· Malmö` suffix on the role line (`Systems developer student · Malmö`). Not drop city entirely; Malmö is not the brand — the H1 stays the name. |
-| 2026-12-09 | **Atmosphere (v1, amended):** Öresund Bridge pictures — fog = light, night = dark — with Fog/Night toggle. Not a sunny flashbang. |
+| 2026-12-09 | **Atmosphere (v1, amended, Jonathan: his two pictures, “light version is in morning (dim) and night is the darkmode”):** Öresund Bridge pictures — fog = light, night = dark — with Fog/Night toggle. Not a sunny flashbang. |
 | 2026-12-09 | **Atmosphere (amended again, Jonathan):** the bridge scrolls up and away with the page; the water extends seamlessly behind the rest of the page in both themes. Nothing fixed, no parallax (smooth on phones, nothing to switch off for reduced motion). Full-size pictures, not 1100 px stills. |
 | 2026-12-09 | **Header chrome:** JJ mark only (no duplicate name); email + theme toggle on the right. |
 | 2026-12-09 | **Status badge:** drop the green-ping “Open to junior…” badge from the first viewport. Openness stays in contact (or a quiet non-hero line). |

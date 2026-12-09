@@ -26,9 +26,11 @@ test("Fog/Night toggle switches data-theme, the bridge picture and its water", a
 
 test("the theme is set before the page paints, from the saved choice", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("jj-theme", "dark"));
+  // Without the bundled module scripts only the blocking public/theme-init.js can set it.
+  await page.route(/\/_astro\/.+\.js$/, (r) => r.fulfill({ contentType: "text/javascript", body: "" }));
   await page.goto("/");
-  // theme-init.js is a blocking script in <head>, so the first frame is already night.
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe("dark");
+  await expect(page.locator("#theme-toggle")).toHaveAttribute("aria-label", /^Fog/);
 });
 
 test("the bridge scrolls away with the page and the water carries on behind it", async ({ page }) => {

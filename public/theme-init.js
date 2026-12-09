@@ -9,4 +9,10 @@
   document.documentElement.dataset.theme = t;
   var m = document.getElementById("theme-color");
   if (m) m.setAttribute("content", t === "dark" ? "#0b131e" : "#d7e0ea");
+  // The toggle is not parsed yet: give it the right label as soon as it is.
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = document.getElementById("theme-toggle");
+    var l = b && b.getAttribute(t === "dark" ? "data-dark-label" : "data-light-label");
+    if (l) b.setAttribute("aria-label", l);
+  });
 })();
