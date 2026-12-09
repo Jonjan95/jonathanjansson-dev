@@ -29,7 +29,7 @@ export const facts = {
 
 /** Replaces {jumps.release}-style tokens with the number. An unknown token is an error naming `where`. */
 export function fillFacts(text: string, where: string): string {
-  return text.replace(/\{([a-z]+)\.([a-zA-Z]+)\}/g, (token, group: string, key: string) => {
+  return text.replace(/\{([a-z]+)\.([a-zA-Z0-9]+)\}/g, (token, group: string, key: string) => {
     const value = (facts as unknown as Record<string, Record<string, unknown>>)[group]?.[key];
     if (typeof value !== "string" && typeof value !== "number") {
       throw new Error(`${where}: unknown number ${token} (see src/data/facts.ts)`);
