@@ -19,7 +19,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 const image = new URL("/og.png", site.url).href;
 ---
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,33 +40,11 @@ const image = new URL("/og.png", site.url).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${site.name}: ${site.description}`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script>
-      import "../scripts/theme-init";
-    </script>
+    {/* Classic, blocking and external (the CSP allows it): sets the theme before the first paint. */}
+    <script is:inline src="/theme-init.js"></script>
   </head>
   <body>
-    <div class="atmosphere" aria-hidden="true">
-      <img
-        class="atmosphere-img"
-        data-theme-img="light"
-        src="/media/oresund-bridge-fog-still.jpg"
-        alt=""
-        width="1100"
-        height="619"
-        decoding="async"
-        fetchpriority="high"
-      />
-      <img
-        class="atmosphere-img"
-        data-theme-img="dark"
-        src="/media/oresund-bridge-night-still.jpg"
-        alt=""
-        width="1100"
-        height="619"
-        decoding="async"
-      />
-      <div class="atmosphere-scrim"></div>
-    </div>
+    <div class="sea" aria-hidden="true"></div>
     <Header />
     <slot />
     <Footer />
