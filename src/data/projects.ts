@@ -1,5 +1,5 @@
 // The projects on the home page, in order. Featured projects get a card
-// (with the torch, and a case study that drops open when
+// (with a case study that drops open when
 // src/content/cases/<id>.mdx exists);
 // the rest are one-line rows under "More projects".
 // Each featured id needs a matching `.art-<id>` gradient in src/styles/art.css.

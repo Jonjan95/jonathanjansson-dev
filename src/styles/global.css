@@ -1,55 +1,67 @@
-/* Shared by every page: tokens, atmosphere, header, buttons, footer.
-   Daylight portfolio + Öresund Bridge: fog (light) / night (dark).
-   Project cards keep their own dark island tokens. */
+/* Shared by every page: tokens, the sea, header, buttons, footer.
+   Daylight portfolio over the Öresund Bridge: fog (light) / night (dark). */
 
-:root,
-html[data-theme="light"]{
+:root{
   color-scheme:light;
-  --bg:#d7e0ea;
-  --surface:#e8eef4;
-  --line:#b7c4d2;
-  --ink:#162033;
-  --soft:#3f4d60;
-  --dim:#556274;
-  --ok:#1a6b48;
+  --bg:#c3cfdb;
+  --surface:#e9eef3;
+  --line:#9fadbe;
+  --ink:#111a2a;
+  --soft:#273242;
+  --dim:#323d4c;
+  --ok:#0a3d25;
+  --on-ink:#f2f5f8;
   --ease:cubic-bezier(.2,.8,.2,1);
-  --header-stuck:#d7e0eaf5;
-  --scrim:#d7e0ea73;
+  --header-stuck:#dde4ecf2;
   --nav-hover:#1620330f;
-  --theme-color:#d7e0ea;
-  /* Project islands (cards / cases) stay dark so torch + art keep reading as content. */
-  --card:#0c0e12;
-  --card-ink:#eef0f3;
-  --card-soft:#a7adb8;
-  --card-dim:#7d8492;
-  --card-line:#1d2129;
-  --card-ok:#5ee39a;
-  --chip-bg:#eef2f7;
+  /* Glass for cards, tiles and the mail box: it sits on the water. */
+  --glass:#eef2f6e6;
+  --glass-blur:#eef2f6c7;
+  --glass-line:#ffffffa6;
+  --glass-shadow:0 1px 2px #1620330f,0 12px 32px -12px #16203338;
+  --panel:#ffffff8c;
+  --chip-bg:#ffffffa6;
   --chip-ink:var(--soft);
-  --chip-line:var(--line);
+  --chip-line:#9fadbe99;
+  --wash:30%;
+  /* The sea: the bridge picture on top, then its water carried on down the page.
+     --veil is mist laid over the water so text reads on it. */
+  --sea:url("/media/oresund-fog.webp");
+  --water:url("/media/oresund-fog-water.webp");
+  --veil:#dee5eda3;
+  --haze:#e2e8eeb3;
 }
 
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0b131e;
-  --surface:#121a28;
-  --line:#2a3548;
-  --ink:#eef0f3;
-  --soft:#b4becc;
-  --dim:#8a95a6;
+  --bg:#08111c;
+  --surface:#121c2b;
+  --line:#2b3a50;
+  --ink:#eef2f7;
+  --soft:#bac4d2;
+  --dim:#97a3b5;
   --ok:#5ee39a;
-  --header-stuck:#0b131ef5;
-  --scrim:#0b131ea6;
+  --on-ink:#0b1320;
+  --header-stuck:#08111cf0;
   --nav-hover:#ffffff12;
-  --theme-color:#0b131e;
-  --chip-bg:#0e1116cc;
-  --chip-ink:#c9ced6;
-  --chip-line:#262b34;
+  --glass:#0d1827eb;
+  --glass-blur:#0d1827c2;
+  --glass-line:#a8c4ec26;
+  --glass-shadow:0 1px 2px #0000004d,0 16px 40px -16px #000000a6;
+  --panel:#050b1499;
+  --chip-bg:#0a1320b3;
+  --chip-ink:#c9d1dc;
+  --chip-line:#2b3a50;
+  --wash:42%;
+  --sea:url("/media/oresund-night.webp");
+  --water:url("/media/oresund-night-water.webp");
+  --veil:#060d1780;
+  --haze:#060d1799;
 }
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 "Geist",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body{margin:0;color:var(--ink);font:16px/1.55 "Geist",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 h1,h2,h3,h4,p{margin:0}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
@@ -57,14 +69,45 @@ a{color:inherit}
 .w{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 [hidden]{display:none!important}
 
-/* Fixed Öresund still — one image, no stacked seam. Content scrolls over continuous water. */
-.atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
-.atmosphere-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
-.atmosphere-img[data-theme-img="light"]{display:block}
-.atmosphere-img[data-theme-img="dark"]{display:none}
-html[data-theme="dark"] .atmosphere-img[data-theme-img="light"]{display:none}
-html[data-theme="dark"] .atmosphere-img[data-theme-img="dark"]{display:block}
-.atmosphere-scrim{position:absolute;inset:0;background:var(--scrim)}
+/* The sea.
+   .sea is the bridge picture at the top of the page. It is not fixed: it scrolls
+   up and away with the page, so nothing moves on its own and phones scroll smoothly.
+   The page behind it is the same water, a tile cut from the bottom of the picture
+   (mirrored, so it repeats without a join). The picture's lower edge fades into
+   that tile, and one veil of mist covers both, so there is no edge to see.
+   --hh is the picture's height: at least one screen, and never wider than 16:9,
+   so the picture always fills the width and its own height. */
+:root{--hh:max(100svh,56.25vw);--sea-w:calc(var(--hh) * 1.7768)}
+body{
+  position:relative;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--veil),var(--veil)),var(--water);
+  background-repeat:no-repeat,repeat;
+  /* the tile is 1600 of the picture's 1672 px wide, at the picture's scale */
+  background-size:100% 100%,calc(var(--sea-w) * .9569) auto;
+  background-position:0 0,center var(--hh);
+}
+.sea{
+  position:absolute;top:0;left:0;right:0;height:var(--hh);z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(to bottom,transparent 52%,var(--veil) 100%),
+    linear-gradient(to bottom,var(--haze),transparent 140px),
+    linear-gradient(100deg,var(--haze) 0%,transparent 58%),
+    var(--sea);
+  background-size:100% 100%,100% 100%,100% 100%,cover;
+  background-position:0 0,0 0,0 0,72% 100%;
+  background-repeat:no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);
+  mask-image:linear-gradient(to bottom,#000 80%,transparent);
+}
+@media(max-width:720px){
+  /* text spans the width on a phone: mist from the top instead of the left */
+  .sea{background-image:
+    linear-gradient(to bottom,transparent 52%,var(--veil) 100%),
+    linear-gradient(to bottom,var(--haze) 0,var(--haze) 30%,transparent 62%),
+    linear-gradient(transparent,transparent),
+    var(--sea)}
+}
 main,header,footer{position:relative;z-index:1}
 
 /* nav — email + theme on the right; name lives in the hero H1 only */
@@ -102,18 +145,17 @@ html[data-theme="dark"] .theme-toggle-label[data-when="dark"]{display:inline}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:500;text-decoration:none;font-size:15px;border:1px solid var(--line);color:var(--ink);background:var(--surface);transition:transform .12s,background-color .15s,border-color .15s}
 .btn:hover{border-color:var(--dim);background:var(--header-stuck)}
 .btn:active{transform:scale(.97)}
-.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.p{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .btn.p:hover{opacity:.9}
 .btn .ar{transition:transform .2s var(--ease)}
 .btn:hover .ar{transform:translateX(3px)}
 
 /* footer */
-footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--dim);font-size:13px;background:var(--scrim)}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--dim);font-size:13px}
 footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
 footer a{color:var(--soft)}
 
-/* reduced motion: no entrance or hover movement.
-   The torch stays: it only follows the pointer. */
+/* reduced motion: no entrance or hover movement. */
 @media(prefers-reduced-motion:reduce){
  .btn,.btn .ar{transition:none}
  .btn:active,.btn:hover .ar{transform:none}

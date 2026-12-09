@@ -1,5 +1,5 @@
-// Theme preference: fog (light) / night (dark). Shared by the early head
-// bootstrap and the toggle in site.ts. No inline script — CSP keeps scripts self-only.
+// Theme preference: fog (light) / night (dark), used by the toggle in site.ts.
+// public/theme-init.js repeats the key and colours to set the theme before first paint.
 
 export const THEME_KEY = "jj-theme";
 

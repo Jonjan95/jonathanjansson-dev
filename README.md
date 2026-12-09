@@ -2,9 +2,9 @@
 
 My personal site, served by Cloudflare Pages at https://jonathanjansson.dev.
 Built with [Astro](https://astro.build) to plain static files: no server, and
-JavaScript only for the small extras (the card light, copy email, case study links).
-The chrome is the Daylight portfolio: Öresund Bridge fog/night atmosphere with a
-quiet cool shell, personality in the project and case content (see
+JavaScript only for the small extras (the theme toggle, copy email, case study links).
+The chrome is the Daylight portfolio: the Öresund Bridge in fog (light) or at night (dark),
+scrolling away into its own water, with personality in the project and case content (see
 `docs/specs/phase-7-daylight-portfolio.md`).
 
 ## Run it
@@ -37,7 +37,7 @@ Lighthouse on Windows, point it at that browser:
 | `tests/layout.spec.ts` | No sideways scroll at 320 and 390 px with any case open. |
 | `tests/motion.spec.ts` | With reduced motion nothing animates and the clip stays paused. |
 | `tests/email.spec.ts` | Copy puts the address on the clipboard; it's the site alias; the CV link serves a PDF (skipped until there is one). |
-| `tests/theme.spec.ts` | Fog/Night toggle flips `data-theme` and atmosphere stills; header JJ mark does not duplicate the hero name. |
+| `tests/theme.spec.ts` | Fog/Night toggle flips `data-theme`, the bridge picture and its water; the bridge scrolls away; cards have no pointer light; header JJ mark does not duplicate the hero name. |
 | `tests/meta.spec.ts` | Title, description, canonical, link preview tags and image, icons, sitemap, robots.txt, `noindex` on the 404 page. |
 | `tests/notfound.spec.ts` | Unknown addresses answer 404 with the 404 page. |
 | `tests/a11y.spec.ts` | axe finds no violations on the home page, the 404 page and each open case. |
@@ -84,7 +84,7 @@ Without internet, a local build uses `src/data/facts.cache.json` and says so;
 | `tests/`, `playwright.config.ts`, `lighthouserc.json` | The checks (see Tests). |
 | `.github/workflows/site.yml` | CI: build, check, test, deploy. |
 | `src/styles/` | CSS. `art.css` holds one colour per project. |
-| `src/scripts/` | The card light (`torch.ts`), case study links (`cases.ts`), header and copy email (`site.ts`). |
+| `src/scripts/` | Case study links (`cases.ts`), theme toggle, header and copy email (`site.ts`, `theme.ts`). `public/theme-init.js` sets the theme before first paint. |
 | `public/` | Copied as is: `_headers`, `favicon.svg`. |
 
 ## Add a project card

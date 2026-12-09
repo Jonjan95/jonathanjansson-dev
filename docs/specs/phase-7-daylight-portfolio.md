@@ -50,7 +50,7 @@ decisions. This document’s PR lands the approved spec only.
 - A Swedish locale, blog, multi-page work routes.
 - Direction 3 (one hero case) or 7 (guild maker) as the primary chrome — guild texture stays in About / Jumps content only.
 - Recreating JobAgent UI metaphors anywhere in the portfolio shell.
-- A bright midday / sunny “flashbang” hero photo (Öresund fog/night stills are the approved atmosphere).
+- A bright midday / sunny “flashbang” hero photo (the Öresund fog/night pictures are the approved atmosphere).
 
 ## Design
 
@@ -64,13 +64,14 @@ decisions. This document’s PR lands the approved spec only.
 
 ### Visual direction (intent for implementation)
 
-Cool northern light via **palette + type**, with a fixed Öresund Bridge atmosphere still
-(fog = light, night = dark). Name as the hero brand signal; role line with quiet `· Malmö`; one
+Cool northern light via **palette + type**, over Jonathan’s Öresund Bridge pictures
+(fog morning = light, night = dark). The bridge is the top of the page and scrolls up and away;
+its water carries on behind the rest of the page. Name as the hero brand signal; role line with quiet `· Malmö`; one
 supporting sentence; one CTA. Soft/dimmed chrome over the photo — no sunny flashbang.
 
 | Token intent | Direction | Avoid |
 | --- | --- | --- |
-| Background | Fixed Öresund fog/night still + light scrim; cool mist tokens for chrome | Bright midday / sunny flashbang photo; flat product-dark `#07080a`; purple-indigo SaaS gradients; warm cream + terracotta cliché |
+| Background | Öresund fog/night picture at the top, scrolling with the page; below it a water tile cut from the same picture, under a mist veil so text meets AA | Fixed or parallax backgrounds (janky on phones); bright midday / sunny flashbang photo; flat product-dark `#07080a`; purple-indigo SaaS gradients; warm cream + terracotta cliché |
 | Ink | Deep charcoal / navy for primary text | Soft grey on light that fails contrast |
 | Accent | Minimal; underline / text link for the single CTA | Glow orbs, neon, rounded-full status pills as hero ornaments |
 | Type | Self-hosted (CSP). v1 keeps Geist unless a later pass revisits. Name reads as brand; display weight for the H1 name | Default Inter / Roboto / system stacks; slogan-sized H1 that overpowers the name |
@@ -85,7 +86,10 @@ Brand-first, left- or naturally aligned (not centered SaaS stack). Budget:
 3. One short role / context line: `Systems developer student · Malmö` (quiet factual suffix; not the brand).
 4. One supporting sentence (keep the maker line: “Most of what I build started as something I needed myself.” unless copy round changes it).
 5. One primary CTA → work (`#work` or equivalent).
-6. Fixed Öresund Bridge still as the page atmosphere (fog light / night dark); one image via `object-fit: cover` — no tall scroll-join / water seam.
+6. The Öresund Bridge picture fills the first screen (fog light / night dark), sky on the left behind
+   the text, bridge on the right. It is not fixed: it scrolls up and away with the page. Its bottom
+   fades into a water tile cut from the picture’s own water (mirrored so it repeats without a join),
+   which runs behind the rest of the page. One mist veil lies over both, so there is no edge to see.
 
 Do **not** put in the first viewport: featured project cards, stats strips, dual competing CTAs,
 status badge with ping, chip rows, or case media competing with the name.
@@ -94,7 +98,7 @@ status badge with ping, chip rows, or case media competing with the name.
 
 | Today | Daylight portfolio |
 | --- | --- |
-| Centered dark hero; badge + slogan H1 + description + two buttons | Name as H1; `Systems developer student · Malmö`; one sentence; one CTA; Öresund fog/night atmosphere |
+| Centered dark hero; badge + slogan H1 + description + two buttons | Name as H1; `Systems developer student · Malmö`; one sentence; one CTA; over the Öresund fog/night picture |
 | Work grid immediately fights for equal attention after a short hero | Work starts clearly below the first viewport; still proof-heavy once you scroll |
 | `theme-color` / OG night look | Fog/night `theme-color`; `og.png` with the daylight system |
 
@@ -102,8 +106,10 @@ status badge with ping, chip rows, or case media competing with the name.
 
 - Remains the proof surface: featured cases (problem → built → proved → ships), facts with sources,
   screenshots/clips inside open cases.
-- v1 keeps pointer torch + drop-open cases; quiet the surrounding page chrome first. Media-first
-  closed faces are a follow-on PR.
+- Cards keep drop-open cases. The pointer torch (card light that follows the mouse) is **removed**.
+  Cards are glass on the water: fog-white by day, deep blue at night, with the project’s colour as a
+  soft wash across the top. Backdrop blur only on large screens with a mouse; phones get denser glass.
+  Case study panels (terminal, inbox, flow, rail) follow the theme. Media-first closed faces are a follow-on PR.
 - Closed faces should not look like product dashboard tiles.
 - AI-Powered-Test-Engineer stays a small part of the site.
 - JobAgent stays a personal-tool case with **made-up data only**; never portfolio chrome that
@@ -126,10 +132,11 @@ status badge with ping, chip rows, or case media competing with the name.
 
 | File | New or changed | Purpose |
 | --- | --- | --- |
-| `src/styles/global.css`, `home.css`, maybe `art.css` | Changed | Fog/night tokens; hero layout; quieter chrome over atmosphere |
+| `src/styles/global.css`, `home.css`, `art.css`, `case.css` | Changed | Fog/night tokens; the sea (picture + water tile + veil); hero layout; glass cards; themed case panels |
 | `src/pages/index.astro` | Changed | Hero markup IA; drop status badge and dual CTA |
-| `src/layouts/Base.astro` | Changed | Atmosphere stills; `theme-color`; theme bootstrap |
-| `public/media/oresund-bridge-*-still.jpg` | New | Fog + night fixed atmosphere stills |
+| `src/layouts/Base.astro` | Changed | `.sea` element; `theme-color`; blocking `public/theme-init.js` so the theme is set before first paint |
+| `public/media/oresund-{fog,night}.webp`, `oresund-{fog,night}-water.webp` | New | Jonathan’s two pictures at full size (1672×941), and the water tiles cut from them |
+| `src/scripts/torch.ts` | Removed | Pointer light on the cards |
 | `src/components/Header.astro`, `src/scripts/site.ts` | Changed | JJ-only home mark; Fog/Night toggle; email-only chrome |
 | `src/data/site.ts` | Changed | Title / description / status copy for daylight framing |
 | `src/styles/fonts.css` | Unchanged for v1 | Keep Geist; revisit only if preview still feels product-generic |
@@ -139,7 +146,8 @@ status badge with ping, chip rows, or case media competing with the name.
 
 ### Accessibility and CSP
 
-- Contrast: body and H1 text on soft/dimmed daylight surfaces must meet WCAG AA.
+- Contrast: body and H1 text on soft/dimmed daylight surfaces must meet WCAG AA, including text that sits
+  directly on the picture or the water (axe can’t judge text on images, so check by pixel sampling).
 - Focus rings stay visible on light surfaces.
 - `prefers-reduced-motion`: no required motion; clips stay paused as today.
 - CSP in `public/_headers` unchanged in spirit: no inline scripts/styles; fonts and images from this site only; Cloudflare Web Analytics only as outside host.
@@ -148,7 +156,7 @@ status badge with ping, chip rows, or case media competing with the name.
 ### What not to do
 
 - Do not brand the direction or UI copy as “Malmö light.”
-- Do not ship a bright midday / sunny “flashbang” hero photo (Öresund fog/night stills are approved).
+- Do not ship a bright midday / sunny “flashbang” hero photo (the Öresund fog/night pictures are approved).
 - Do not ship JobAgent product chrome (scores, dense tables, filter chips as primary UI, app shell).
 - Do not make the hero an esports / neon guild landing (guild story belongs in About / Jumps).
 - Do not default to purple SaaS, cream-terracotta editorial cliché, or a broadsheet dense-columns look.
@@ -160,7 +168,7 @@ status badge with ping, chip rows, or case media competing with the name.
 For the **implementation** PR (separate from this approved spec). Each is testable.
 
 - [ ] **AC1** First viewport shows Jonathan’s name as the dominant brand text, role line with quiet `· Malmö`, one short supporting sentence, and a single primary CTA to work — no status-ping badge and no dual equal CTAs. *Check:* desktop and phone preview; *Test:* keyboard / links still reach `#work`.
-- [ ] **AC2** Palette and type match the fog/night daylight tokens (cool chrome over Öresund stills, deep ink, Geist for v1). No purple-indigo marketing gradient and no sunny flashbang. *Check:* visual review on branch preview.
+- [ ] **AC2** Palette and type match the fog/night daylight tokens (cool chrome over the Öresund pictures, deep ink, Geist for v1). No purple-indigo marketing gradient and no sunny flashbang. *Check:* visual review on branch preview.
 - [ ] **AC3** Location is not the product name: no “Malmö light” labeling in UI; hero uses quiet `· Malmö` suffix only; About / contact / experience keep factual Malmö / Lund / remote copy. *Check:* grep / copy review.
 - [ ] **AC4** Work section below the fold remains proof-heavy: featured cases open with four sections and sourced facts; JobAgent screenshots stay made-up data only. *Test:* `cases.spec`, `facts` rules; privacy check on media.
 - [ ] **AC5** Contact still exposes only the public alias, CV, and approved links; availability line covers Malmö, Lund or remote. *Test:* `email.spec`.
@@ -181,7 +189,7 @@ Always (from CLAUDE.md):
 
 **After implementation (later)**
 
-1. Branch preview at desktop and phone width looks like one calm composition over the Öresund atmosphere — fog/night toggle works; no water seam; no sunny flashbang.
+1. Branch preview at desktop and phone width looks like one calm composition over the Öresund picture — fog/night toggle works; the bridge scrolls away and the water carries on with no visible seam; no sunny flashbang.
 2. Work and a case study still prove shipped tools within one scroll past the hero.
 3. Green CI; merge via PR with required check — never bypass.
 
@@ -195,9 +203,11 @@ All resolved — see Decisions.
 | --- | --- |
 | 2026-12-09 | Visual calm of direction 5 chosen; rename to **Daylight portfolio** (not “Malmö light”); personality in content, not chrome; spec before any redesign code. |
 | 2026-12-09 | **Hero location:** quiet `· Malmö` suffix on the role line (`Systems developer student · Malmö`). Not drop city entirely; Malmö is not the brand — the H1 stays the name. |
-| 2026-12-09 | **Atmosphere (v1, amended):** fixed Öresund Bridge stills — fog = light, night = dark — with Fog/Night toggle. Not a sunny flashbang; continuous cover (no scroll-join seam). Soft chrome tokens + light scrim over the photo. |
+| 2026-12-09 | **Atmosphere (v1, amended):** Öresund Bridge pictures — fog = light, night = dark — with Fog/Night toggle. Not a sunny flashbang. |
+| 2026-12-09 | **Atmosphere (amended again, Jonathan):** the bridge scrolls up and away with the page; the water extends seamlessly behind the rest of the page in both themes. Nothing fixed, no parallax (smooth on phones, nothing to switch off for reduced motion). Full-size pictures, not 1100 px stills. |
 | 2026-12-09 | **Header chrome:** JJ mark only (no duplicate name); email + theme toggle on the right. |
 | 2026-12-09 | **Status badge:** drop the green-ping “Open to junior…” badge from the first viewport. Openness stays in contact (or a quiet non-hero line). |
-| 2026-12-09 | **Work card chrome (v1 default):** keep torch + drop-open cases; media-first faces as a follow-on. |
+| 2026-12-09 | **Work card chrome (v1 default):** keep drop-open cases; media-first faces as a follow-on. |
+| 2026-12-09 | **Cards (Jonathan):** remove the mouse-following light completely; restyle the cards as glass that fits the water in both themes. |
 | 2026-12-09 | **Fonts (v1 default):** keep Geist; revisit expressive pairing only if the preview still feels product-generic. |
 | 2026-12-09 | Spec marked **Approved**. Visual redesign is a later PR — not started in the spec landing. |
