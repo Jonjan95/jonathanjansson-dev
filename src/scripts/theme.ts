@@ -23,12 +23,7 @@ export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   const meta = document.getElementById("theme-color");
   if (meta) meta.setAttribute("content", theme === "dark" ? "#0b131e" : "#d7e0ea");
-  const toggle = document.getElementById("theme-toggle");
-  if (toggle instanceof HTMLButtonElement) {
-    const label =
-      theme === "dark"
-        ? toggle.dataset.darkLabel
-        : toggle.dataset.lightLabel;
-    if (label) toggle.setAttribute("aria-label", label);
-  }
+  document.querySelectorAll<HTMLButtonElement>("[data-theme-set]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.themeSet === theme));
+  });
 }

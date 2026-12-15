@@ -2,8 +2,8 @@
 // once it is near the screen, so a closed case study downloads nothing.
 // Then plays it while at least half of it is on screen and pauses it when it
 // leaves. With reduced motion it never plays by itself: the poster stays and
-// the native controls are there. A clip the visitor paused stays paused until
-// they press play again.
+// the native controls are there. Otherwise the controls are removed, so it
+// looks like part of the page, not a video player.
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const clips = document.querySelectorAll<HTMLVideoElement>("video[data-clip]");
 
@@ -44,6 +44,8 @@ if (!reduce.matches && "IntersectionObserver" in window) {
   );
 
   for (const v of clips) {
+    // It autoplays and loops like a picture that moves, so no player controls.
+    v.controls = false;
     v.addEventListener("pause", () => {
       if (ours.has(v)) ours.delete(v);
       else held.add(v);

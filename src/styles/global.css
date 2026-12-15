@@ -127,14 +127,14 @@ header.stuck{background:var(--header-stuck);backdrop-filter:blur(12px) saturate(
 .mail-link{color:var(--soft);text-decoration:none;font-size:13px;white-space:nowrap}
 .mail-link:hover{color:var(--ink)}
 .theme-toggle{
-  appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
-  border-radius:8px;padding:6px 10px;font:500 12px "Geist",system-ui,sans-serif;cursor:pointer;
-  transition:background-color .15s,border-color .15s,color .15s;
+  display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);background:var(--surface);border-radius:8px;
 }
-.theme-toggle:hover{border-color:var(--dim)}
-.theme-toggle-label[data-when="dark"]{display:none}
-html[data-theme="dark"] .theme-toggle-label[data-when="light"]{display:none}
-html[data-theme="dark"] .theme-toggle-label[data-when="dark"]{display:inline}
+.theme-opt{
+  appearance:none;border:0;background:transparent;color:var(--soft);border-radius:6px;padding:4px 10px;
+  font:500 12px "Geist",system-ui,sans-serif;cursor:pointer;transition:background-color .15s,color .15s;
+}
+.theme-opt:hover{color:var(--ink)}
+.theme-opt[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 @media(max-width:720px){
   .mail-link{display:none}
   .nav nav .hs{display:none}

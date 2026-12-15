@@ -14,17 +14,10 @@ import { site } from "../data/site";
       {site.links.cv && <a class="cv" href={site.links.cv}>CV</a>}
     </nav>
     <div class="nav-end">
-      <button
-        type="button"
-        id="theme-toggle"
-        class="theme-toggle"
-        aria-label="Night — switch to dark mode"
-        data-light-label="Night — switch to dark mode"
-        data-dark-label="Fog — switch to light mode"
-      >
-        <span class="theme-toggle-label" data-when="light">Night</span>
-        <span class="theme-toggle-label" data-when="dark">Fog</span>
-      </button>
+      <div class="theme-toggle" id="theme-toggle" role="group" aria-label="Colour mode">
+        <button type="button" class="theme-opt" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" class="theme-opt" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
       <a class="mail-link" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
   </div>
