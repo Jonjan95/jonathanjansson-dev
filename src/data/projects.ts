@@ -55,7 +55,7 @@ export const projects: Project[] = [
     kicker: "Full-stack app",
     title: "AI-Powered Test Engineer",
     blurb: "Turns user stories into structured test cases and runnable Playwright code. Runs free locally with a built-in mock AI.",
-    stack: ["Spring Boot", "React", "Playwright"],
+    stack: ["Java", "Spring Boot", "TypeScript", "React", "Playwright"],
     featured: false,
   },
   {

@@ -4,11 +4,9 @@ import { THEME_KEY, applyTheme, preferredTheme, type Theme } from "./theme";
 
 applyTheme(preferredTheme());
 
-const toggle = document.getElementById("theme-toggle");
-if (toggle instanceof HTMLButtonElement) {
-  toggle.addEventListener("click", () => {
-    const next: Theme =
-      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+document.querySelectorAll<HTMLButtonElement>("[data-theme-set]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const next = btn.dataset.themeSet as Theme;
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch {
@@ -16,7 +14,7 @@ if (toggle instanceof HTMLButtonElement) {
     }
     applyTheme(next);
   });
-}
+});
 
 // Header gets a background once the page scrolls.
 const hdr = document.getElementById("hdr");

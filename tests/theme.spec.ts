@@ -1,6 +1,6 @@
 import { test, expect } from "./fixtures";
 
-test("Fog/Night toggle switches data-theme, the bridge picture and its water", async ({ page }) => {
+test("Light/Dark buttons switches data-theme, the bridge picture and its water", async ({ page }) => {
   // Force a known starting theme so the click assertion is stable.
   await page.addInitScript(() => localStorage.setItem("jj-theme", "light"));
   await page.goto("/");
@@ -11,15 +11,14 @@ test("Fog/Night toggle switches data-theme, the bridge picture and its water", a
   expect(await sea()).toContain("/media/oresund-fog.webp");
   expect(await water()).toContain("/media/oresund-fog-water.webp");
 
-  const toggle = page.locator("#theme-toggle");
-  await toggle.click();
+  await page.locator('[data-theme-set="dark"]').click();
   await expect(html).toHaveAttribute("data-theme", "dark");
   await expect(page.locator("#theme-color")).toHaveAttribute("content", "#0b131e");
   expect(await page.evaluate(() => localStorage.getItem("jj-theme"))).toBe("dark");
   expect(await sea()).toContain("/media/oresund-night.webp");
   expect(await water()).toContain("/media/oresund-night-water.webp");
 
-  await toggle.click();
+  await page.locator('[data-theme-set="light"]').click();
   await expect(html).toHaveAttribute("data-theme", "light");
   await expect(page.locator("#theme-color")).toHaveAttribute("content", "#d7e0ea");
 });
@@ -30,7 +29,7 @@ test("the theme is set before the page paints, from the saved choice", async ({ 
   await page.route(/\/_astro\/.+\.js$/, (r) => r.fulfill({ contentType: "text/javascript", body: "" }));
   await page.goto("/");
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe("dark");
-  await expect(page.locator("#theme-toggle")).toHaveAttribute("aria-label", /^Fog/);
+  await expect(page.locator('[data-theme-set="dark"]')).toHaveAttribute("aria-pressed", "true");
 });
 
 test("the bridge scrolls away with the page and the water carries on behind it", async ({ page }) => {
