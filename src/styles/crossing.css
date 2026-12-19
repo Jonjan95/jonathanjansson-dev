@@ -1,0 +1,101 @@
+/* The crossing at the top of the home page (components/Crossing.astro).
+   Plain version first: the forest with the name and the first words, then the
+   bridge with the last ones. With scripts and motion allowed, .view sticks to the screen and
+   scripts/crossing.ts turns the scroll into the flight. It only touches opacity
+   and transform, so scrolling stays smooth. */
+.crossing{
+  --mist:#d3e5f3;--bank:#f4f9fd;--shade:#e2effad9;--sun:#fff6e0;
+  --horizon:47cqh; /* forest and lakes are placed with their horizon here */
+  margin-top:-63px; /* the sky runs up behind the header */
+}
+html[data-theme="dark"] .crossing{
+  --mist:#263c5d;--bank:#45628c;--shade:#08111ce0;--sun:#ffb464;
+}
+/* The water of the page starts where the bridge picture ends. */
+#home{--foot:300vh}
+body:has(.crossing){background-position:0 0,center 300vh}
+
+.view{position:relative;height:300vh;overflow:hidden;container-type:inline-size}
+.layer{position:absolute;top:0;left:0;right:0;height:100vh;container-type:size;pointer-events:none}
+.layer i{position:absolute;width:var(--w);height:calc(var(--w)*var(--ratio));left:calc((100cqw - var(--w))*var(--fx));top:calc(var(--horizon) - var(--w)*var(--ratio)*var(--hy))}
+.layer i::before{content:"";position:absolute;inset:0;background:var(--photo) 0 0/100% 100%}
+.forest i{--w:max(100cqw,146cqh);--ratio:.75;--hy:.515;--fx:.93;--photo:var(--forest)}
+.lakes i{--w:max(100cqw,206cqh);--ratio:.5625;--hy:.535;--fx:.45;--photo:var(--lakes)}
+
+/* The bridge: --low is where its horizon lies, in hundredths of the screen
+   height (scripts/crossing.ts reads it too). The wide picture stands at the right
+   edge; its lowest part, below 828 of 1600 px, is never on screen. */
+.crossing{--low:69}
+.crossing .sea{top:200vh;height:100vh;background:none;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.sea i{--horizon:calc(var(--low)*1cqh);--w:max(100cqw,193.4cqh);--ratio:.5175;--hy:.6896;--fx:1;--photo:var(--sea)}
+/* Upright screens: the towers, below the words. These files are a part of the
+   photo: 45-100 % of the forest, 20-70 % of the lakes. */
+@media(max-aspect-ratio:3/4){
+  .crossing{--low:78}
+  .sea i{--w:max(100cqw,79.2cqh);--ratio:1.32632;--hy:.745;--fx:.5}
+  .forest i::before{left:45%}
+  .lakes i::before{left:20%;right:30%}
+}
+.sea::after{content:"";position:absolute;inset:78% 0 0;background:linear-gradient(transparent,var(--veil))}
+.forest{overflow:hidden}
+.sky1,.lakes,.mist,.glow,.haze,.cloud,.cue{display:none}
+.forest.land::after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,var(--mist))}
+.crossing .sea::before{content:"";position:absolute;z-index:1;inset:0 0 70%;background:linear-gradient(var(--mist),transparent)}
+
+/* The name and the link keep their looks from home.css. --top is where the name
+   stands; the place label sits just above it. */
+.crossing{--top:clamp(112px,17vh,180px)}
+.crossing .hero{position:relative;z-index:2;min-height:0;padding-top:var(--top);padding-bottom:0}
+/* A soft patch of light behind the words. */
+.crossing .hero::before,.scene:not(:first-child)::before{content:"";position:absolute;z-index:-1;left:-30vw;width:calc(30vw + 760px);top:-60px;bottom:-110px;background:radial-gradient(closest-side,var(--shade) 25%,transparent);pointer-events:none}
+.scene p{margin:0;overflow-wrap:break-word}
+.scene .place{font-size:16px;font-weight:600;line-height:1.35;color:var(--ink);margin-bottom:8px}
+.scene .line{font-size:clamp(24px,3vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.18;color:var(--ink);max-width:22ch;text-wrap:balance}
+.scene .small{font-size:clamp(16px,1.5vw,18px);line-height:1.55;color:var(--soft);max-width:42ch;margin-top:12px}
+.scene:first-child .place{position:absolute;bottom:calc(100% - var(--top))}
+/* Plain version: the last words stand on the second picture. */
+.scene:not(:first-child){position:absolute;top:calc(100vh + var(--top));max-width:calc(100cqw - 2*clamp(16px,4vw,40px))}
+
+.lakes.land{display:block;top:100vh;overflow:hidden}
+.scene:last-child{top:calc(200vh + var(--top))}
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference){
+  .crossing{height:320vh}
+  #home{--foot:320vh}
+  body:has(.crossing){background-position:0 0,center 320vh}
+  .view{position:sticky;top:0;height:100vh}
+  .mist{background:var(--mist)} /* behind everything until the sea is there */
+  .crossing .sea{top:0;transform-origin:70% calc(var(--low)*1%)!important}
+  .forest,.lakes.land{overflow:visible;top:0}
+  .layer{display:block!important;transform-origin:50% 47%;will-change:transform,opacity}
+  .forest.land::after,.crossing .sea::before{display:none}
+  /* Sky and land are the same photo, cut softly along the horizon: the land
+     passes under you while the sky stays ahead. */
+  .sky i{-webkit-mask-image:linear-gradient(#000 calc(var(--hy)*100% - 4cqh),transparent calc(var(--hy)*100% + 1.5cqh));mask-image:linear-gradient(#000 calc(var(--hy)*100% - 4cqh),transparent calc(var(--hy)*100% + 1.5cqh))}
+  .land i{-webkit-mask-image:linear-gradient(transparent calc(var(--hy)*100% - 2.5cqh),#0006 calc(var(--hy)*100%),#000c calc(var(--hy)*100% + 4cqh),#000 calc(var(--hy)*100% + 9cqh));mask-image:linear-gradient(transparent calc(var(--hy)*100% - 2.5cqh),#0006 calc(var(--hy)*100%),#000c calc(var(--hy)*100% + 4cqh),#000 calc(var(--hy)*100% + 9cqh))}
+  /* Solid down to the horizon of the sea (--low), thin over the water. */
+  .haze{top:-40vh;height:190vh;background:linear-gradient(var(--mist) 60%,color-mix(in srgb,var(--mist) 45%,transparent) 66%,transparent 80%)}
+  /* City light behind the haze: wide and flat along the horizon, never a spot. */
+  .glow{background:radial-gradient(70% 13% at 60% 72%,color-mix(in srgb,var(--sun) 30%,transparent),color-mix(in srgb,var(--sun) 12%,transparent) 45%,transparent),radial-gradient(90% 40% at 60% 70%,color-mix(in srgb,var(--sun) 12%,transparent),transparent)}
+  .cloud{left:-50%;right:-50%;background:var(--bank);-webkit-mask:url("/media/journey/cloud.webp") center/50% 100% repeat-x;mask:url("/media/journey/cloud.webp") center/50% 100% repeat-x;opacity:0}
+
+  /* Both sets of words share one place, so the link below never moves: the
+     taller one decides the height. Hidden words stay readable for screen readers,
+     which get the whole story once, in order. */
+  .story{display:grid;animation-name:story!important}
+  .scene,.scene:not(:first-child){grid-area:1/1;position:static;top:auto;opacity:0;transition:opacity .25s}
+  .scene.on{opacity:1;transition:opacity .45s .2s}
+  .scene:not(.on){pointer-events:none;user-select:none}
+  .scene .place{position:absolute;bottom:calc(100% - var(--top))}
+  .scene::before{display:none}
+  @keyframes story{from{opacity:0}}
+  .cue{display:block;position:absolute;z-index:2;left:50%;bottom:30px;bottom:calc(30px + 100vh - 100svh);transform:translateX(-50%);padding:9px 20px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500}
+  .cue span{display:inline-block;animation:nudge 1.5s ease-in-out 5}
+  @keyframes nudge{50%{transform:translateY(5px)}}
+}
+
+@media(max-width:760px){
+  .crossing{--top:112px}
+  .crossing .hero::before{left:-60px;width:calc(100% + 120px);top:0}
+}
+/* A phone on its side: the link stands low, over the trees. */
+@media(max-height:480px){.crossing .hero::before{left:-30vw;width:calc(30vw + 760px);top:-60px;bottom:-200px;background:radial-gradient(closest-side,var(--shade) 50%,transparent)}}

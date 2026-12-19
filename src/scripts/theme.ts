@@ -1,4 +1,4 @@
-// Theme preference: fog (light) / night (dark), used by the toggle in site.ts.
+// Theme preference: clear day (light) / night (dark), used by the toggle in site.ts.
 // public/theme-init.js repeats the key and colours to set the theme before first paint.
 
 export const THEME_KEY = "jj-theme";
@@ -22,7 +22,7 @@ export function preferredTheme(): Theme {
 export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   const meta = document.getElementById("theme-color");
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#0b131e" : "#d7e0ea");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#0b131e" : "#cfe3f3");
   document.querySelectorAll<HTMLButtonElement>("[data-theme-set]").forEach((b) => {
     b.setAttribute("aria-pressed", String(b.dataset.themeSet === theme));
   });

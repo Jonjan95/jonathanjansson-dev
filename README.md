@@ -3,7 +3,7 @@
 My personal site, served by Cloudflare Pages at https://jonathanjansson.dev.
 Built with [Astro](https://astro.build) to plain static files: no server, and
 JavaScript only for the small extras (the theme toggle, copy email, case study links).
-The chrome is the Daylight portfolio: the Öresund Bridge in fog (light) or at night (dark),
+The chrome is the Daylight portfolio: the Öresund Bridge on a clear day (light) or at night (dark),
 scrolling away into its own water, with personality in the project and case content (see
 `docs/specs/phase-7-daylight-portfolio.md`).
 
@@ -37,7 +37,8 @@ Lighthouse on Windows, point it at that browser:
 | `tests/layout.spec.ts` | No sideways scroll at 320 and 390 px with any case open. |
 | `tests/motion.spec.ts` | With reduced motion nothing animates and the clip stays paused. |
 | `tests/email.spec.ts` | Copy puts the address on the clipboard; it's the site alias; the CV link serves a PDF (skipped until there is one). |
-| `tests/theme.spec.ts` | Fog/Night toggle flips `data-theme`, the bridge picture and its water; the bridge scrolls away; cards have no pointer light; header JJ mark does not duplicate the hero name. |
+| `tests/theme.spec.ts` | Light/Dark toggle flips `data-theme`, the bridge picture and its water; the bridge scrolls away; cards have no pointer light; header JJ mark does not duplicate the hero name. |
+| `tests/crossing.spec.ts` | The home page opening: scroll cue, the flight from the forest to the bridge, the words that change on the way, section links and Back land right, contrast, reduced motion, no scripts. |
 | `tests/meta.spec.ts` | Title, description, canonical, link preview tags and image, icons, sitemap, robots.txt, `noindex` on the 404 page. |
 | `tests/notfound.spec.ts` | Unknown addresses answer 404 with the 404 page. |
 | `tests/a11y.spec.ts` | axe finds no violations on the home page, the 404 page and each open case. |
@@ -87,6 +88,11 @@ Without internet, a local build uses `src/data/facts.cache.json` and says so;
 | `src/scripts/` | Case study links (`cases.ts`), theme toggle, header and copy email (`site.ts`, `theme.ts`). `public/theme-init.js` sets the theme before first paint. |
 | `public/` | Copied as is: `_headers`, `favicon.svg`. |
 
+## Change the words at the top of the home page
+
+Every word of the opening, and where in the scroll it appears and disappears, is in
+`src/data/opening.ts`, with notes in the file. Save it and the dev server shows the change.
+
 ## Add a project card
 
 1. Add an entry to `src/data/projects.ts`, with `stack` (the chips) and an
@@ -116,6 +122,12 @@ show it, and `/#<id>` links straight to it open. Copy `jumps.mdx` to start.
   them at the top like `jumps.mdx` does.
 
 ## Add a screenshot or clip
+
+The forest and lake pictures in `public/media/journey/` are Jonathan's own photos,
+graded by `scripts/make-journey-media.mjs`. The originals hold GPS positions: never
+add them to the repo. The script writes no metadata and fails if a file has any.
+
+The bridge uses [Thijs’s Malmö photograph](https://unsplash.com/photos/yrocTpGaFhY) under the [Unsplash License](https://unsplash.com/license). Run `node scripts/make-oresund-water.mjs <original.jpg>` to generate both responsive sizes and the water. Night lighting is applied separately. Keep the original and unused previews outside public/.
 
 Screenshots only appear inside an opened case study, never on the closed
 cards. Save a PNG as `src/assets/work/<name>.png`, cropped to what matters but

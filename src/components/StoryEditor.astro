@@ -1,0 +1,74 @@
+---
+import { opening as o } from "../data/opening";
+const values = [o.forest.place,o.forest.line,o.forest.small,o.lakes.place,o.lakes.line,o.lakes.small,o.bridge.place,o.bridge.line,o.bridge.small,o.link,o.scroll];
+---
+<div id="story-tools" data-copy={JSON.stringify(values)}>
+  <button id="edit-story" type="button" aria-expanded="false">✎ Edit story</button>
+  <form hidden>
+    <strong>Storyboard</strong>
+    <nav aria-label="Story scenes">
+      <button type="button">Forest</button><button type="button">Lakes</button><button type="button">Bridge</button><button type="button">Links</button>
+    </nav>
+    {["Place","Headline","Supporting text","Place","Headline","Supporting text","Place","Headline","Supporting text","Work link","Scroll hint"].map((label,i)=>
+      <label>{label}<textarea maxlength="1000" rows={i%3===2?4:i%3===1?2:1}>{values[i]}</textarea></label>
+    )}
+    <footer><button type="reset">Cancel</button><button type="submit">Save changes</button></footer>
+    <output role="status"></output>
+  </form>
+</div>
+<style is:inline>
+#story-tools{position:fixed;bottom:16px;right:16px;z-index:99999;color:#173732;font:14px/1.4 system-ui;text-align:left}
+#story-tools :is(form,button){border:1px solid #cddcd8;background:#fafdfb;color:inherit;border-radius:20px;padding:9px 10px;font:inherit;cursor:pointer}
+#story-tools form,#edit-story{box-shadow:0 6px 30px #001c2440}
+#story-tools form{width:min(330px,calc(100vw - 32px));max-height:70dvh;overflow:auto;cursor:auto;padding:18px}
+#story-tools [hidden]{display:none!important}
+#story-tools nav,#story-tools footer{display:flex;justify-content:space-between;margin:12px 0 0;gap:4px}
+#story-tools :is(button[aria-pressed=true],button[type=submit],#edit-story){background:#164b44;color:white}
+#story-tools label{display:block;margin-top:12px;font-weight:600}
+#story-tools textarea{display:block;box-sizing:border-box;width:100%;margin-top:4px;border:1px solid #bdceca;border-radius:8px;padding:7px;background:white;color:#16332f;font:400 16px/1.35 system-ui;resize:vertical}
+#story-tools output{display:block;margin-top:6px}
+</style>
+<script is:inline>
+(()=>{
+ const root=document.querySelector('#story-tools'), form=root.querySelector('form'), toggle=root.querySelector('#edit-story');
+ const fields=[...form.querySelectorAll('textarea')], tabs=[...form.querySelectorAll('nav button')], status=form.querySelector('output');
+ let before=JSON.parse(root.dataset.copy);
+ const values=()=>fields.map(f=>f.value);
+ function paint(copy){
+   document.querySelectorAll('#crossing .scene').forEach((scene,i)=>{
+     ['place','line','small'].forEach((key,j)=>{
+       let p=scene.querySelector('.'+key);
+       if(!p){p=document.createElement('p');p.className=key}
+       p.textContent=copy[i*3+j]; p.hidden=!p.textContent; scene.append(p);
+     });
+   });
+   ['.cta-link','#cue'].forEach((selector,i)=>{
+     const el=document.querySelector('#crossing '+selector);
+     if(el){el.firstChild.textContent=copy[9+i]+' ';el.hidden=!copy[9+i]}
+   });
+ }
+ function select(n){
+   tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
+   fields.forEach((f,i)=>f.parentElement.hidden=Math.floor(i/3)!==n);
+   const crossing=document.querySelector('#crossing');
+   window.scrollTo({top:n<3?n*(crossing.offsetHeight-innerHeight)/2:0,behavior:'instant'});
+ }
+ tabs.forEach((b,i)=>b.onclick=()=>select(i));
+ function show(open){form.hidden=!open;toggle.hidden=open;toggle.setAttribute('aria-expanded',String(open))}
+ toggle.onclick=()=>{show(true);status.textContent='';select(Math.min(2,Math.round(2*scrollY/(document.querySelector("#crossing").offsetHeight-innerHeight))))};
+ form.oninput=()=>{paint(values());status.textContent='Unsaved changes'};
+ form.onreset=()=>{paint(before);show(false)};
+ form.onsubmit=async e=>{
+   e.preventDefault();
+   const after=values();
+   if(!after[9].trim()){select(3);status.textContent='Enter a work link label.';return}
+   form.inert=true;
+   try{
+     const r=await fetch('/__story',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({before,after})});
+     if(r.status!==204)throw Error(r.status===409?'Text changed elsewhere. Reload before saving.':'Save failed. Check the preview server.');
+     before=after; fields.forEach((f,i)=>f.defaultValue=after[i]);show(false);
+     toggle.textContent='✓ Saved';setTimeout(()=>toggle.textContent='✎ Edit story',2200);
+   }catch(err){status.textContent=err.message}finally{form.inert=false}
+ };
+})();
+</script>

@@ -4,15 +4,18 @@ import Footer from "../components/Footer.astro";
 import { site } from "../data/site";
 import "../styles/fonts.css";
 import "../styles/global.css";
+import "../styles/media.css";
 
 interface Props {
   title: string;
   description: string;
   /** Keep this page out of search engines (the 404 page). */
   noindex?: boolean;
+  /** The bridge picture at the top. The home page draws its own (Crossing.astro). */
+  sea?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, sea = true } = Astro.props;
 // Link previews need absolute addresses. Every link shares one image: cases
 // live inside cards, and a preview can't see the #id of a link.
 const canonical = new URL(Astro.url.pathname, site.url).href;
@@ -23,7 +26,7 @@ const image = new URL("/og.png", site.url).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" id="theme-color" content="#d7e0ea" />
+    <meta name="theme-color" id="theme-color" content="#cfe3f3" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -44,7 +47,7 @@ const image = new URL("/og.png", site.url).href;
     <script is:inline src="/theme-init.js"></script>
   </head>
   <body>
-    <div class="sea" aria-hidden="true"></div>
+    {sea && <div class="sea" aria-hidden="true"></div>}
     <Header />
     <slot />
     <Footer />

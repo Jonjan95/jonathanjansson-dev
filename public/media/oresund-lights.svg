@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1800">
+  <!-- Lamp coordinates follow the 2:3 photograph, including during the scroll zoom. -->
+  <defs>
+    <!-- Small horizontal luminaires with a faint spill underneath. -->
+    <radialGradient id="warm">
+      <stop stop-color="#ffe4ba" stop-opacity=".34"/>
+      <stop offset=".36" stop-color="#ffd79f" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#ffc082" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="red">
+      <stop stop-color="#ff8573" stop-opacity=".85"/>
+      <stop offset=".22" stop-color="#ff5742" stop-opacity=".65"/>
+      <stop offset=".44" stop-color="#ff422f" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#ff3020" stop-opacity="0"/>
+    </radialGradient>
+    <g id="lamp">
+      <ellipse cy=".45" rx="5" ry="3.5" fill="url(#warm)"/>
+      <ellipse rx="1.55" ry=".58" fill="#ffebce" opacity=".8"/>
+    </g>
+    <circle id="tip" r="4" fill="url(#red)"/>
+  </defs>
+  <g transform="translate(0 750)">
+    <use href="#tip" x="369.9" y="34.2"/><use href="#tip" x="437.6" y="34.2"/>
+    <use href="#tip" opacity=".78" x="694.5" y="81.2"/><use href="#tip" opacity=".78" x="755.8" y="81.2"/>
+    <!-- Two positions over the rear pylons are inferred from adjacent lamp spacing. -->
+    <g opacity="1">
+      <use href="#lamp" x="26.4" y="307.8"/>
+      <use href="#lamp" x="67.5" y="309.3"/>
+      <use href="#lamp" x="108.3" y="310.2"/>
+      <use href="#lamp" x="148.5" y="312.0"/>
+      <use href="#lamp" x="188.1" y="313.2"/>
+      <use href="#lamp" x="227.4" y="315.3"/>
+      <use href="#lamp" x="265.5" y="316.5"/>
+      <use href="#lamp" x="299.7" y="317.7"/>
+      <use href="#lamp" x="336.6" y="319.5"/>
+    </g>
+    <use href="#lamp" opacity=".90" x="373.0" y="321.1"/>
+    <g opacity="0.85">
+      <use href="#lamp" x="408.6" y="322.8"/>
+    </g>
+    <g opacity="0.78">
+      <use href="#lamp" x="474.0" y="325.8"/>
+      <use href="#lamp" x="507.3" y="327.3"/>
+      <use href="#lamp" x="539.7" y="328.8"/>
+      <use href="#lamp" x="570.6" y="330.9"/>
+      <use href="#lamp" x="602.7" y="333.0"/>
+      <use href="#lamp" x="633.0" y="335.1"/>
+      <use href="#lamp" x="663.0" y="337.2"/>
+    </g>
+    <use href="#lamp" opacity=".72" x="691.0" y="339.3"/>
+    <g opacity="0.68">
+      <use href="#lamp" x="718.5" y="341.4"/>
+      <use href="#lamp" x="775.8" y="345.6"/>
+      <use href="#lamp" x="802.8" y="348.0"/>
+      <use href="#lamp" x="827.4" y="349.5"/>
+      <use href="#lamp" x="853.8" y="351.3"/>
+    </g>
+    <g opacity="0.6">
+      <use href="#lamp" x="879.6" y="353.4"/>
+      <use href="#lamp" x="904.8" y="355.8"/>
+      <use href="#lamp" x="929.4" y="358.2"/>
+      <use href="#lamp" x="953.4" y="360.0"/>
+      <use href="#lamp" x="976.8" y="362.1"/>
+      <use href="#lamp" x="1000.2" y="364.2"/>
+      <use href="#lamp" x="1023.6" y="366.3"/>
+      <use href="#lamp" x="1046.4" y="368.1"/>
+      <use href="#lamp" x="1069.8" y="370.5"/>
+      <use href="#lamp" x="1092.6" y="372.6"/>
+      <use href="#lamp" x="1115.1" y="374.4"/>
+      <use href="#lamp" x="1137.9" y="376.8"/>
+      <use href="#lamp" x="1160.7" y="378.9"/>
+      <use href="#lamp" x="1183.2" y="381.3"/>
+    </g>
+  </g>
+</svg>

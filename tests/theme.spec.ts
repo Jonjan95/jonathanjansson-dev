@@ -1,26 +1,28 @@
 import { test, expect } from "./fixtures";
 
-test("Light/Dark buttons switches data-theme, the bridge picture and its water", async ({ page }) => {
+test("Light/Dark buttons change the lighting on the same bridge", async ({ page }) => {
   // Force a known starting theme so the click assertion is stable.
   await page.addInitScript(() => localStorage.setItem("jj-theme", "light"));
   await page.goto("/");
   const html = page.locator("html");
-  const sea = () => page.locator(".sea").evaluate((e) => getComputedStyle(e).backgroundImage);
+  const sea = () => page.locator(".sea i").evaluate((e) => getComputedStyle(e, "::before").backgroundImage);
   const water = () => page.evaluate(() => getComputedStyle(document.body).backgroundImage);
   await expect(html).toHaveAttribute("data-theme", "light");
-  expect(await sea()).toContain("/media/oresund-fog.webp");
-  expect(await water()).toContain("/media/oresund-fog-water.webp");
+  const photo = await sea();
+  expect(photo).toMatch(/oresund-(1200|2200)\.avif/);
+  expect(await water()).toContain("/media/oresund-water.webp");
 
   await page.locator('[data-theme-set="dark"]').click();
   await expect(html).toHaveAttribute("data-theme", "dark");
   await expect(page.locator("#theme-color")).toHaveAttribute("content", "#0b131e");
   expect(await page.evaluate(() => localStorage.getItem("jj-theme"))).toBe("dark");
-  expect(await sea()).toContain("/media/oresund-night.webp");
-  expect(await water()).toContain("/media/oresund-night-water.webp");
+  expect(await sea()).toContain(photo);
+  expect(await page.locator(".sea i").evaluate(e => getComputedStyle(e, "::after").backgroundImage)).toContain("oresund-lights.svg");
+  expect(await water()).toContain("/media/oresund-water.webp");
 
   await page.locator('[data-theme-set="light"]').click();
   await expect(html).toHaveAttribute("data-theme", "light");
-  await expect(page.locator("#theme-color")).toHaveAttribute("content", "#d7e0ea");
+  await expect(page.locator("#theme-color")).toHaveAttribute("content", "#cfe3f3");
 });
 
 test("the theme is set before the page paints, from the saved choice", async ({ page }) => {
@@ -35,13 +37,12 @@ test("the theme is set before the page paints, from the saved choice", async ({ 
 test("the bridge scrolls away with the page and the water carries on behind it", async ({ page }) => {
   await page.goto("/");
   const sea = page.locator(".sea");
-  expect(await sea.evaluate((e) => getComputedStyle(e).position)).toBe("absolute");
-  const height = await sea.evaluate((e) => e.getBoundingClientRect().height);
-  expect(height, "the picture fills at least the first screen").toBeGreaterThanOrEqual(page.viewportSize()!.height);
-  await page.evaluate((y) => scrollTo(0, y), height + 200);
-  expect(await sea.evaluate((e) => e.getBoundingClientRect().bottom), "picture scrolled off the top").toBeLessThanOrEqual(0);
+  await expect(sea).toHaveCount(1);
+  const end = await page.locator("#crossing").evaluate((e) => e.getBoundingClientRect().bottom + scrollY);
+  await page.evaluate((y) => scrollTo(0, y), end + 50);
+  await expect.poll(() => sea.evaluate((e) => e.getBoundingClientRect().bottom), { message: "picture scrolled off the top" }).toBeLessThanOrEqual(0);
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundImage);
-  expect(bg, "water behind the rest of the page").toMatch(/oresund-(fog|night)-water.webp/);
+  expect(bg, "water behind the rest of the page").toMatch(/oresund-water.webp/);
 });
 
 test("the cards have no pointer light", async ({ page }) => {

@@ -1,0 +1,70 @@
+/* The photos of the page, by theme, screen and pixel density. All are made by
+   scripts/make-journey-media.mjs. m is 2200 px wide, l 3600, xl 5120. Upright
+   screens get their own cuts: phone, and phone-l for sharp tablets and, for the
+   forest and the lakes, phones with a 3x screen (on the bridge it makes no
+   visible difference). On a phone the whole page stays under 600 KB. */
+:root{
+  --forest:image-set(url("/media/journey/forest-day-m.avif") type("image/avif") 1x,url("/media/journey/forest-day-l.avif") type("image/avif") 2x);
+  --lakes:image-set(url("/media/journey/lakes-day-m.avif") type("image/avif") 1x,url("/media/journey/lakes-day-l.avif") type("image/avif") 2x);
+}
+html[data-theme="dark"]{
+  --forest:image-set(url("/media/journey/forest-night-m.avif") type("image/avif") 1x,url("/media/journey/forest-night-l.avif") type("image/avif") 2x);
+  --lakes:image-set(url("/media/journey/lakes-night-m.avif") type("image/avif") 1x,url("/media/journey/lakes-night-l.avif") type("image/avif") 2x);
+}
+
+@media(min-width:1921px),(min-height:1141px){
+  :root{
+    --forest:image-set(url("/media/journey/forest-day-l.avif") type("image/avif") 1x);
+    --lakes:image-set(url("/media/journey/lakes-day-l.avif") type("image/avif") 1x);
+  }
+  html[data-theme="dark"]{
+    --forest:image-set(url("/media/journey/forest-night-l.avif") type("image/avif") 1x);
+    --lakes:image-set(url("/media/journey/lakes-night-l.avif") type("image/avif") 1x);
+  }
+}
+@media(max-aspect-ratio:3/4){
+  :root{
+    --forest:image-set(url("/media/journey/forest-day-phone.avif") type("image/avif") 2x,url("/media/journey/forest-day-phone-l.avif") type("image/avif") 3x);
+    --lakes:image-set(url("/media/journey/lakes-day-phone.avif") type("image/avif") 2x,url("/media/journey/lakes-day-phone-l.avif") type("image/avif") 3x);
+  }
+  html[data-theme="dark"]{
+    --forest:image-set(url("/media/journey/forest-night-phone.avif") type("image/avif") 2x,url("/media/journey/forest-night-phone-l.avif") type("image/avif") 3x);
+    --lakes:image-set(url("/media/journey/lakes-night-phone.avif") type("image/avif") 2x,url("/media/journey/lakes-night-phone-l.avif") type("image/avif") 3x);
+  }
+}
+/* An upright tablet needs the large cut at 2x already. */
+@media(max-aspect-ratio:3/4) and (min-height:1000px){
+  :root{
+    --forest:image-set(url("/media/journey/forest-day-phone.avif") type("image/avif") 1x,url("/media/journey/forest-day-phone-l.avif") type("image/avif") 2x);
+    --lakes:image-set(url("/media/journey/lakes-day-phone.avif") type("image/avif") 1x,url("/media/journey/lakes-day-phone-l.avif") type("image/avif") 2x);
+  }
+  html[data-theme="dark"]{
+    --forest:image-set(url("/media/journey/forest-night-phone.avif") type("image/avif") 1x,url("/media/journey/forest-night-phone-l.avif") type("image/avif") 2x);
+    --lakes:image-set(url("/media/journey/lakes-night-phone.avif") type("image/avif") 1x,url("/media/journey/lakes-night-phone-l.avif") type("image/avif") 2x);
+  }
+}
+
+/* Browsers without AVIF in image-set(): one webp each. */
+@supports not (background-image:image-set(url("/x.avif") type("image/avif") 1x)){
+  :root{
+    --forest:url("/media/journey/forest-day.webp");
+    --lakes:url("/media/journey/lakes-day.webp");
+  }
+  html[data-theme="dark"]{
+    --forest:url("/media/journey/forest-night.webp");
+    --lakes:url("/media/journey/lakes-night.webp");
+  }
+  @media(max-aspect-ratio:3/4){
+    :root{
+      --forest:url("/media/journey/forest-day-phone.webp");
+      --lakes:url("/media/journey/lakes-day-phone.webp");
+    }
+    html[data-theme="dark"]{
+      --forest:url("/media/journey/forest-night-phone.webp");
+      --lakes:url("/media/journey/lakes-night-phone.webp");
+    }
+  }
+}
+
+:root{--sea:url("/media/oresund-2200.avif");--water:url("/media/oresund-water.webp")}
+@media(max-width:900px){:root{--sea:url("/media/oresund-1200.avif")}}

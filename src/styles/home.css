@@ -12,8 +12,6 @@
   padding-block:clamp(40px,17svh,190px) 48px;
 }
 .hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:600;letter-spacing:-.045em;line-height:1.02;margin:0 0 14px;max-width:14ch}
-.hero .role{font-size:clamp(17px,1.8vw,20px);font-weight:500;color:var(--soft);letter-spacing:-.01em;margin:0 0 18px}
-.hero p.l{color:var(--soft);max-width:42ch;margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.55}
 .cta{margin-top:28px}
 .cta-link{
   display:inline-flex;
@@ -34,7 +32,6 @@
  .hero>*{animation:up .85s var(--ease) both}
  .hero>*:nth-child(2){animation-delay:.07s}
  .hero>*:nth-child(3){animation-delay:.14s}
- .hero>*:nth-child(4){animation-delay:.22s}
  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
 
@@ -46,7 +43,7 @@
 /* cards
    A card is an <article>, or a <details> when it has a case study: the face is
    its <summary>, and the case study drops open inside the card, on this page.
-   Cards are glass on the water: fog-white by day, deep blue at night, with the
+   Cards are glass on the water: white by day, deep blue at night, with the
    project's colour as a wash across the top. */
 .work{padding-block:clamp(16px,3vw,32px) 56px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
