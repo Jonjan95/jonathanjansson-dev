@@ -56,7 +56,7 @@
 }
 .card{position:relative;border-radius:20px;isolation:isolate;color:var(--ink);overflow:clip;scroll-margin-top:76px}
 .card[open]{grid-column:1/-1}
-.face{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:270px;padding:76px 22px 22px;border-radius:20px}
+.face{position:relative;display:flex;flex-direction:column;min-height:270px;padding:76px 22px 22px;border-radius:20px}
 summary.face{cursor:pointer;list-style:none}
 summary.face::-webkit-details-marker{display:none}
 summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
@@ -195,6 +195,21 @@ summary.face:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
     }
   }
   @media(prefers-reduced-motion:reduce){details.card::details-content{transition:none}}
+}
+/* Share the text rows across desktop cards so wrapping in one card reserves
+   the same space in its neighbors. The open case still gets its own row. */
+@supports (grid-template-rows:subgrid) and selector(::details-content){
+  @media(min-width:861px){
+    .grid>article.card,.grid>details.card>.face{grid-row:span 5}
+    .grid>article.card{display:grid;grid-template-rows:subgrid}
+    .grid>article.card>.face{grid-row:span 5}
+    .grid .face{display:grid;grid-template-rows:subgrid;row-gap:0;align-items:start}
+    .face>.k{grid-row:1}
+    .face>h3{grid-row:2}
+    .face>p{grid-row:3}
+    .face>.stack{grid-row:4}
+    .face>.pr{grid-row:5}
+  }
 }
 /* a card that just opened never replays its rise */
 .grid>.card[open],.grid>details.card[open]>.face{animation:none}

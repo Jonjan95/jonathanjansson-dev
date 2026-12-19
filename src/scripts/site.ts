@@ -17,12 +17,21 @@ document.querySelectorAll<HTMLButtonElement>("[data-theme-set]").forEach((btn) =
   });
 });
 
-// Header gets a background once the page scrolls.
-const hdr = document.getElementById("hdr");
-if (hdr) {
-  const update = () => hdr.classList.toggle("stuck", scrollY > 10);
-  addEventListener("scroll", update, { passive: true });
-  update();
+// The sticky view starts moving up when the bridge leaves the screen.
+const header = document.getElementById("hdr");
+if (header) {
+  const view = document.getElementById("view");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const updateGlass = () => {
+    const distance = view ? -view.getBoundingClientRect().top : scrollY;
+    const progress = Math.max(0, Math.min(1, distance / header.offsetHeight));
+    const opacity = calm.matches ? Number(distance > 10) : progress * progress * (3 - 2 * progress);
+    header.style.setProperty("--nav-glass", String(opacity));
+  };
+  addEventListener("scroll", updateGlass, { passive: true });
+  addEventListener("resize", updateGlass);
+  calm.addEventListener("change", updateGlass);
+  updateGlass();
 }
 
 // Copy-email button. Hidden in the HTML, so it only shows when it can work.
