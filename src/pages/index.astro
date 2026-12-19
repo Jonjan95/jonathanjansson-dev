@@ -2,6 +2,9 @@
 import Base from "../layouts/Base.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ProjectRow from "../components/ProjectRow.astro";
+import BridgeStudy from "../components/BridgeStudy.astro";
+import StoryEditor from "../components/StoryEditor.astro";
+import Crossing from "../components/Crossing.astro";
 import Chips from "../components/Chips.astro";
 import { featured, more } from "../data/projects";
 import { experience } from "../data/experience";
@@ -22,16 +25,10 @@ const contactLinks = [
   { label: "CV (PDF)", href: site.links.cv },
 ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 ---
-<Base title={site.title} description={site.description}>
+<Base title={site.title} description={site.description} sea={false}>
   <main id="home">
-    <section class="w hero">
-      <h1>{site.name}</h1>
-      <p class="role">Systems developer student · Malmö</p>
-      <p class="l">Most of what I build started as something I needed myself.</p>
-      <p class="cta">
-        <a class="cta-link" href="#work">See the work <span class="ar" aria-hidden="true">→</span></a>
-      </p>
-    </section>
+    <Crossing />
+    {import.meta.env.DEV && <StoryEditor />}
 
     <section class="w work" id="work" aria-labelledby="work-h">
       <div class="sh"><h2 id="work-h">Selected work</h2></div>
@@ -81,6 +78,7 @@ const contactLinks = [
     </section>
   </main>
   <script>
+    import "../scripts/crossing";
     import "../scripts/cases";
     import "../scripts/clips";
   </script>

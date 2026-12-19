@@ -9,3 +9,7 @@ playwright-report/
 .claude/private-terms.txt
 # Personal Claude settings.
 .claude/settings.local.json
+
+# The bridge pictures are made from watermarked previews. Never commit those.
+# Remove this line once they are made from the clean downloads (see README).
+public/media/bridge/

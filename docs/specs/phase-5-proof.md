@@ -90,7 +90,19 @@ account id as GitHub secrets, and switching off Cloudflare's own Git builds. See
 | `a11y.spec.ts` | axe finds no violations on the home page and on each opened case. |
 
 Lighthouse budgets, phone profile (proposal): Performance ≥ 90, Accessibility 100, Best practices ≥ 95; at most
-20 KB of JavaScript and 400 KB in total for the first load with every card closed.
+20 KB of JavaScript and 600 KB in total for the first load with every card closed (raised from 400 KB on
+2026-12-17, to keep the photos on the home page sharp).
+
+The check measures a phone. Larger screens get larger photos on purpose and may go over 600 KB. Measured on
+2026-12-17, scrolled past the opening, in KB:
+
+| Screen | Light | Dark |
+|---|---|---|
+| Phone, 390 px at 3x | 537 | 388 |
+| Upright tablet, 820 px at 2x | 609 | 420 |
+| 1920 px at 1x | 691 | 423 |
+| 1440 px at 2x | 929 | 606 |
+| 2560 px at 2x | 969 | 623 |
 
 ### What N counts
 
@@ -154,7 +166,7 @@ Each with a proposed default, so you can just say yes.
   the count linking to the run. Alternative: only the count, no date.
 - [x] **3. Browsers.** Default: Chromium at desktop and phone size, to keep runs short (about 2 minutes).
   Alternative: add WebKit (Safari's engine) too, which doubles the run time.
-- [x] **4. Lighthouse thresholds.** Default: as in the design (90 / 100 / 95, 20 KB JS, 400 KB first load).
+- [x] **4. Lighthouse thresholds.** Default: as in the design (90 / 100 / 95, 20 KB JS, 400 KB first load; now 600 KB).
   Alternative: stricter Performance ≥ 95.
 
 ## Decisions

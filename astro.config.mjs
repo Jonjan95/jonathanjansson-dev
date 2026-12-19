@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import storyEditor from "./scripts/story-editor.mjs";
 import mdx from "@astrojs/mdx";
 
 // Static site. Nothing may be inlined: the CSP in public/_headers allows
@@ -15,6 +16,7 @@ export default defineConfig({
     inlineStylesheets: "never",
   },
   vite: {
+    plugins: [storyEditor],
     build: {
       // 0 = never inline scripts or assets as data: URLs or inline code.
       assetsInlineLimit: 0,

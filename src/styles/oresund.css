@@ -1,0 +1,73 @@
+/* Thijs, Malmö https://unsplash.com/photos/yrocTpGaFhY
+   One unmodified photo for both themes. */
+html #crossing{--low:85}
+html #sea i{
+  --photo:var(--sea);--ratio:1.5;--hy:.7;
+  --w:max(100cqw,82cqh);--fx:.46;
+}
+html[data-theme=dark] #sea i::before{
+  background:linear-gradient(#0a1031 15%,#18274b 36%,#324d7c 50%,#746e91 61%,#ac8292 69.8%,#405884 70.5%,#1d3560 81%),var(--photo) 0 0/100% 100%;
+  background-blend-mode:multiply,normal;
+}
+html[data-theme=dark] #sea i::after{
+  content:"";position:absolute;inset:0;background:url("/media/oresund-lights.svg") center/100% 100% no-repeat;
+}
+
+html #crossing h1{max-width:none;font-size:min(9vw,76px);white-space:nowrap}
+/* Leave the towers clear by fitting the caption in the sky to their left. */
+@media(min-aspect-ratio:6/5){
+  html #crossing .hero{width:93%;max-width:none}
+  html #crossing h1{font-size:min(3vw,64px)}
+  html #crossing .scene{max-width:22vw}
+  html #crossing .scene .line{font-size:clamp(20px,1.9vw,34px)}
+  html #crossing .scene .small{font-size:clamp(15px,1.1vw,18px)}
+}
+@media(min-aspect-ratio:3/4) and (max-aspect-ratio:6/5){
+  html #crossing h1{font-size:6.5vw}
+  html #crossing .scene .line{font-size:clamp(22px,3vw,30px)}
+}
+
+/* The photograph and its foreground share #sea's zoom and translation.
+   Align the repeat on both sides of the sticky view's bottom edge. */
+body:has(#crossing){
+  --shore:300vh;
+  --tint:#fff;
+  --sea-fade:linear-gradient(transparent calc(var(--shore) - 11vh),#a6d4efa3 calc(var(--shore) + 3rem),#abd6efa3 calc(var(--shore) + 13rem),#c3e1f3a8 calc(var(--shore) + 26rem));
+
+  --waves:linear-gradient(var(--tint),var(--tint)),url("/media/oresund-water.webp");
+  --wave-size:max(100vw,82vh) auto;
+  background-image:var(--sea-fade),var(--waves);
+  background-position:0 0,0 0,center calc(var(--shore) - 15vh);
+  background-repeat:no-repeat,no-repeat,repeat-y;
+  background-size:100% 100%,100% 100%,var(--wave-size);
+  background-blend-mode:normal,multiply,normal;
+}
+html[data-theme=dark] body:has(#crossing){--tint:#3d537f;--wash:#060d1799;--sea-fade:linear-gradient(transparent calc(var(--shore) - 6vh),var(--wash) calc(var(--shore) + 4rem))}
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference){
+  body:has(#crossing){--shore:320vh}
+}
+html #crossing #sea{mask-image:none}
+html #crossing #sea::after{
+  content:"";position:absolute;inset:85% 0 -45vh;
+  background-image:var(--sea-fade),var(--waves);
+  background-repeat:no-repeat,no-repeat,repeat-y;
+  background-size:100% 100%,100% 100%,var(--wave-size);
+  background-blend-mode:normal,multiply,normal;
+  /* Blend before the rocks at left. Keep the original open water down
+     to the bottom of the screen everywhere else. */
+  mask-image:linear-gradient(transparent,#000 min(12vh,max(4.4vw,3.6vh))),
+    linear-gradient(to right,#000 28%,transparent 38%),
+    linear-gradient(transparent 11vh,#000 15vh);
+  mask-composite:intersect,add;
+}
+@media(max-aspect-ratio:82/100){
+  html #crossing #sea::after{background-position:0 0,0 0,center top}
+}
+/* The pinned foreground ends exactly where the work section begins. */
+html:not([data-theme=dark]) #crossing #sea::after{
+  background-image:linear-gradient(transparent 4vh,#a6d4efa3 calc(15vh + 3rem)),var(--waves);
+}
+html[data-theme=dark] #crossing #sea::after{
+  background-image:linear-gradient(transparent 9vh,var(--wash) calc(15vh + 4rem)),var(--waves);
+}
+html:not([data-theme=dark]) body:has(#crossing){--dim:#1a3043}

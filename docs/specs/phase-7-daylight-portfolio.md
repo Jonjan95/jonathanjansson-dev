@@ -83,8 +83,10 @@ Brand-first, left- or naturally aligned (not centered SaaS stack). Budget:
 
 1. Header: JJ mark + nav; email and Fog/Night theme toggle on the right (name is not duplicated in the header).
 2. **H1 = brand:** Jonathan Jansson (not a product tagline as the biggest text).
-3. One short role / context line: `Systems developer student · Malmö` (quiet factual suffix; not the brand).
-4. One supporting sentence (keep the maker line: “Most of what I build started as something I needed myself.” unless copy round changes it).
+3. One line under the name that changes with the scroll: the forest where he grew up, then nothing but the
+   view, then the south. A small place label above the name (Kopparberg, Malmö) follows it.
+4. At the bridge, one smaller line with what he does and the maker line. All words and their scroll points
+   are in `src/data/opening.ts`. (2026-12-17; before that a fixed role line and sentence.)
 5. One primary CTA → work (`#work` or equivalent).
 6. The Öresund Bridge picture fills the first screen (fog light / night dark), sky on the left behind
    the text, bridge on the right. It is not fixed: it scrolls up and away with the page. Its bottom
@@ -214,4 +216,5 @@ All resolved — see Decisions.
 | 2026-12-09 | **Cards (Jonathan):** remove the mouse-following light completely; restyle the cards as glass that fits the water in both themes. |
 | 2026-12-09 | **Opening a case (Jonathan):** opening JobAgent pushed it under Jumps and felt jumpy. The case now opens as a panel under the row and the faces stay put. |
 | 2026-12-09 | **Fonts (v1 default):** keep Geist; revisit expressive pairing only if the preview still feels product-generic. |
+| 2026-12-17 | **Opening words (Jonathan):** no route line from Kopparberg to Malmö at the bottom. The words under the name change with the scroll instead, replacing the fixed role line and sentence; the name and the link stay still. Easy to change in one file, `src/data/opening.ts`. |
 | 2026-12-09 | Spec marked **Approved**. Visual redesign is a later PR — not started in the spec landing. |

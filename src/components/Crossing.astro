@@ -1,0 +1,43 @@
+---
+// The top of the home page: scrolling flies from the forest around Kopparberg,
+// over the lakes, out over the water to the Öresund Bridge. The name and the link
+// stay put the whole way; the words between them change. Every word, and when it
+// shows, is in data/opening.ts. Layers from back to front; scripts/crossing.ts
+// moves them, styles/crossing.css also holds the plain version (three still
+// pictures, each with its words) for reduced motion and for no scripts.
+import { opening } from "../data/opening";
+import "../styles/crossing.css";
+import "../styles/oresund.css";
+const scenes = [opening.forest, opening.lakes, opening.bridge];
+---
+<div class="crossing" id="crossing">
+  <div class="view" id="view">
+    <div class="layer mist" id="mist" aria-hidden="true"></div>
+    <div class="sea layer" id="sea" aria-hidden="true"><i></i></div>
+    <div class="layer glow" id="glow" aria-hidden="true"></div>
+    <div class="layer haze" id="haze" aria-hidden="true"></div>
+    <div class="layer lakes sky" id="sky2" aria-hidden="true"><i></i></div>
+    <div class="layer lakes land" id="land2" aria-hidden="true"><i></i></div>
+    <div class="layer cloud" id="cloud2" aria-hidden="true"></div>
+    <div class="layer forest sky" id="sky1" aria-hidden="true"><i></i></div>
+    <div class="layer forest land" id="land1" aria-hidden="true"><i></i></div>
+    <div class="layer cloud" id="cloud1" aria-hidden="true"></div>
+
+    <section class="w hero">
+      <h1>{opening.name}</h1>
+      <div class="story">
+        {scenes.map((s, i) => (
+          <div class:list={["scene", { on: i === 0 }]} data-from={s.from} data-to={s.to}>
+            {s.place && <p class="place">{s.place}</p>}
+            {s.line && <p class="line">{s.line}</p>}
+            {s.small && <p class="small">{s.small}</p>}
+          </div>
+        ))}
+      </div>
+      <p class="cta">
+        <a class="cta-link" href="#work">{opening.link} <span class="ar" aria-hidden="true">→</span></a>
+      </p>
+    </section>
+    {opening.scroll && <p class="cue" id="cue" aria-hidden="true">{opening.scroll} <span>↓</span></p>}
+  </div>
+</div>

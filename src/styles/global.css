@@ -1,35 +1,33 @@
 /* Shared by every page: tokens, the sea, header, buttons, footer.
-   Daylight portfolio over the Öresund Bridge: fog (light) / night (dark). */
+   Daylight portfolio over the Öresund Bridge: a clear day (light) / night (dark). */
 
 :root{
   color-scheme:light;
-  --bg:#c3cfdb;
-  --surface:#e9eef3;
-  --line:#9fadbe;
+  --bg:#b5d3ea;
+  --surface:#f2f7fb;
+  --line:#93b0c7;
   --ink:#111a2a;
-  --soft:#273242;
-  --dim:#323d4c;
+  --soft:#1f2f42;
+  --dim:#2d3d50;
   --ok:#0a3d25;
   --on-ink:#f2f5f8;
   --ease:cubic-bezier(.2,.8,.2,1);
-  --header-stuck:#dde4ecf2;
+  --header-stuck:#e8f2faf2;
   --nav-hover:#1620330f;
   /* Glass for cards, tiles and the mail box: it sits on the water. */
-  --glass:#eef2f6e6;
-  --glass-blur:#eef2f6c7;
+  --glass:#f5f9fde6;
+  --glass-blur:#f5f9fdcc;
   --glass-line:#ffffffa6;
   --glass-shadow:0 1px 2px #1620330f,0 12px 32px -12px #16203338;
   --panel:#ffffff8c;
   --chip-bg:#ffffffa6;
   --chip-ink:var(--soft);
-  --chip-line:#9fadbe99;
+  --chip-line:#93b0c799;
   --wash:30%;
   /* The sea: the bridge picture on top, then its water carried on down the page.
-     --veil is mist laid over the water so text reads on it. */
-  --sea:url("/media/oresund-fog.webp");
-  --water:url("/media/oresund-fog-water.webp");
-  --veil:#dee5eda3;
-  --haze:#e2e8eeb3;
+     --veil is light laid over the water so text reads on it. */
+  --veil:#e2f0fa99;
+  --haze:#e4f1fbb3;
 }
 
 html[data-theme="dark"]{
@@ -53,8 +51,6 @@ html[data-theme="dark"]{
   --chip-ink:#c9d1dc;
   --chip-line:#2b3a50;
   --wash:42%;
-  --sea:url("/media/oresund-night.webp");
-  --water:url("/media/oresund-night-water.webp");
   --veil:#060d1780;
   --haze:#060d1799;
 }
@@ -74,10 +70,10 @@ a{color:inherit}
    up and away with the page, so nothing moves on its own and phones scroll smoothly.
    The page behind it is the same water, a tile cut from the bottom of the picture
    (mirrored, so it repeats without a join). The picture's lower edge fades into
-   that tile, and one veil of mist covers both, so there is no edge to see.
+   that tile, and one veil covers both, so there is no edge to see.
    --hh is the picture's height: at least one screen, and never wider than 16:9,
    so the picture always fills the width and its own height. */
-:root{--hh:max(100vh,56.25vw);--sea-w:calc(var(--hh) * 1.7768)}
+:root{--hh:max(100vh,56.25vw)}
 @supports(height:1svh){:root{--hh:max(100svh,56.25vw)}}
 body{
   position:relative;
@@ -86,8 +82,8 @@ body{
   background-color:var(--bg);
   background-image:linear-gradient(var(--veil),var(--veil)),var(--water);
   background-repeat:no-repeat,repeat;
-  /* the tile is 1600 of the picture's 1672 px wide, at the picture's scale */
-  background-size:100% 100%,calc(var(--sea-w) * .9569) auto;
+  /* the tile is made from this photo's water, at about its scale */
+  background-size:100% 100%,max(75vw,145vh) auto;
   background-position:0 0,center var(--hh);
 }
 .sea{
@@ -98,13 +94,13 @@ body{
     linear-gradient(100deg,var(--haze) 0%,transparent 58%),
     var(--sea);
   background-size:100% 100%,100% 100%,100% 100%,cover;
-  background-position:0 0,0 0,0 0,72% 100%;
+  background-position:0 0,0 0,0 0,60% 100%;
   background-repeat:no-repeat;
   -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);
   mask-image:linear-gradient(to bottom,#000 80%,transparent);
 }
 @media(max-width:720px){
-  /* text spans the width on a phone: mist from the top instead of the left */
+  /* text spans the width on a phone: the light comes from the top instead of the left */
   .sea{background-image:
     linear-gradient(to bottom,transparent 52%,var(--veil) 100%),
     linear-gradient(to bottom,var(--haze) 0,var(--haze) 30%,transparent 62%),
@@ -165,7 +161,7 @@ footer a{color:var(--soft)}
 }
 
 /* 404 page */
-.notfound{padding-block:clamp(80px,16vh,160px) 120px;max-width:640px;min-height:calc(var(--hh) - 62px)}
+.notfound{padding-block:clamp(16px,3vh,40px) 120px;max-width:640px;min-height:calc(var(--hh) - 62px)}
 .notfound .code{font:13px "Geist Mono",ui-monospace,monospace;color:var(--dim);margin:0 0 10px}
 .notfound h1{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:0 0 12px}
 .notfound p{color:var(--soft);margin:0 0 24px}

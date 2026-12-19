@@ -2,7 +2,8 @@
 
 import { THEME_KEY, applyTheme, preferredTheme, type Theme } from "./theme";
 
-applyTheme(preferredTheme());
+const previewTheme = import.meta.env.DEV ? new URLSearchParams(location.search).get("previewTheme") : null;
+applyTheme(previewTheme === "light" || previewTheme === "dark" ? previewTheme : preferredTheme());
 
 document.querySelectorAll<HTMLButtonElement>("[data-theme-set]").forEach((btn) => {
   btn.addEventListener("click", () => {
