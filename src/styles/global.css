@@ -110,8 +110,14 @@ body{
 main,header,footer{position:relative;z-index:1}
 
 /* nav — email + theme on the right; name lives in the hero H1 only */
-header{position:sticky;top:0;z-index:10;transition:background-color .25s,border-color .25s;border-bottom:1px solid transparent}
-header.stuck{background:var(--header-stuck);backdrop-filter:blur(12px) saturate(1.1);border-bottom-color:var(--line)}
+header{position:sticky;top:0;z-index:10;height:63px}
+header::before{
+  content:"";position:absolute;inset:0 0 -6px;z-index:-1;pointer-events:none;
+  background:color-mix(in srgb,var(--header-stuck) 44%,transparent);
+  backdrop-filter:blur(10px) saturate(1.1);
+  mask-image:linear-gradient(#000 60%,transparent);
+  opacity:var(--nav-glass,0);
+}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;height:62px}
 .nav .me{font-weight:600;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
 .nav .me i{width:26px;height:26px;border-radius:7px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font:500 11px "Geist Mono",ui-monospace,monospace;font-style:normal;color:var(--ink)}
