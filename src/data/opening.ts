@@ -17,15 +17,15 @@ export const opening = {
   forest: {
     place: "Kopparberg", // small label above the name
     line: "", // big line under the name
-    small: "I grew up in Kopparberg, a small town in Sweden, surrounded by forests.", // smaller line under the big one
+    small: "I grew up in Kopparberg, a small town in Sweden surrounded by forests.", // smaller line under the big one
     from: 0, // there from the start
     to: 26, // gone here
   },
 
   lakes: {
     place: "",
-    line: "I've always been curious about how things work.",
-    small: "Especially what goes on behind the scenes.",
+    line: "",
+    small: "I've always been curious about how things work, especially what happens behind the scenes.",
     from: 36,
     to: 65,
   },
@@ -33,9 +33,9 @@ export const opening = {
   // The last words. They stay when the flight is over.
   bridge: {
     place: "Malmö",
-    line: "Now I study systems development in Malmö.",
+    line: "",
     small:
-      "Most of what I build started as something I needed myself.",
+      "Today, I study systems development in Malmö. Most of what I build starts with something I need myself.",
     from: 76, // appears here
     to: 100, // 100 = stays
   },
