@@ -30,11 +30,15 @@ if (!reduce.matches && "IntersectionObserver" in window) {
 
   const io = new IntersectionObserver(
     (entries) => {
-      for (const { target, isIntersecting } of entries) {
+      for (const { target, intersectionRatio } of entries) {
         const v = target as HTMLVideoElement;
-        if (isIntersecting && !held.has(v)) {
-          v.play().catch(() => {});
-        } else if (!isIntersecting && !v.paused) {
+        const visible = intersectionRatio >= 0.5;
+        if (visible && !held.has(v)) {
+          v.play().catch((error) => {
+            // Leaving the slide can interrupt play before the first frame.
+            if (error.name === "NotAllowedError" && v.paused) v.controls = true;
+          });
+        } else if (!visible && !v.paused) {
           ours.add(v);
           v.pause();
         }
@@ -50,7 +54,10 @@ if (!reduce.matches && "IntersectionObserver" in window) {
       if (ours.has(v)) ours.delete(v);
       else held.add(v);
     });
-    v.addEventListener("play", () => held.delete(v));
+    v.addEventListener("play", () => {
+      held.delete(v);
+      v.controls = false;
+    });
     io.observe(v);
   }
 }

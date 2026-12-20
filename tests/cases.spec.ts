@@ -9,6 +9,44 @@ test("no case study picture or clip loads before a case is opened", async ({ pag
   expect(media).toEqual([]);
 });
 
+test("Jumps gallery cycles through the clip and screenshots and restores focus after zoom", async ({ page }) => {
+  await page.goto("/#jumps");
+  const gallery = page.locator("#jumps .gallery");
+  const next = gallery.getByRole("button", { name: "Next slide" });
+  const video = gallery.locator("video");
+  const playing = () => video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0);
+  await video.scrollIntoViewIfNeeded();
+  await expect.poll(playing).toBe(true);
+  await expect(video).toHaveJSProperty("controls", false);
+  await next.click();
+  await expect.poll(playing).toBe(false);
+  await expect(gallery.locator("img:visible")).toHaveAttribute("src", /jumps-overview/);
+  const enlarge = gallery.getByRole("button", { name: "Enlarge" });
+  await enlarge.click();
+  await expect(page.getByRole("dialog").locator("img")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(enlarge).toBeFocused();
+  await next.click();
+  await expect(gallery.locator("img:visible")).toHaveAttribute("alt", /leaderboard/);
+  await next.click();
+  await video.scrollIntoViewIfNeeded();
+  await expect.poll(playing).toBe(true);
+  await expect(video).toHaveJSProperty("controls", false);
+});
+
+test("the open JobAgent screenshot follows the theme toggle", async ({ page }) => {
+  await page.goto("/#jobagent");
+  const image = page.locator("#jobagent .shot img:visible");
+  for (const theme of ["dark", "light"]) {
+    await page.locator(`[data-theme-set="${theme}"]`).click();
+    await expect(image).toHaveCount(1);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.currentSrc))
+      .toContain(theme === "dark" ? "jobagent-ads-dark." : "jobagent-ads.");
+    await image.evaluate((img: HTMLImageElement) => img.decode());
+  }
+});
+
 for (const id of CASES) {
   test(`${id}: opens by click, reads as a case study, and Close goes back to the card`, async ({ page }) => {
     await page.goto("/");
@@ -21,7 +59,7 @@ for (const id of CASES) {
     await expect(body.locator("h4")).toHaveText(["The problem", "What I built", "How I proved it", "How it ships"]);
     await expect(card.locator(".rail dt").first()).toBeVisible();
 
-    for (const img of await card.locator(".case img").all()) {
+    for (const img of await card.locator(".case img:visible").all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { message: "picture loaded" }).toBe(true);
     }

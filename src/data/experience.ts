@@ -1,26 +1,24 @@
-// "Experience and education" on the home page, newest first.
-// Only what Jonathan has chosen to make public: programme, school, city,
-// end date, and where he works now.
+// When a role ends, mark it previous, update its dates and put the new role first.
 export interface Entry {
-  when: string;
+  kind: "current" | "education" | "previous";
+  dates: string;
   title: string;
   where: string;
   text?: string;
-  /** Marks the entry that is happening now. */
-  now?: boolean;
 }
 
 export const experience: Entry[] = [
   {
-    when: "Oct 2026 – now",
-    title: "Test automation and CI/CD",
+    kind: "current",
+    dates: "Oct 2026 – Present",
+    title: "Test automation intern",
     where: "VertiGIS",
-    text: "Bringing in Playwright E2E tests and building the frontend CI/CD pipeline.",
-    now: true,
+    text: "I’m introducing end-to-end tests with Playwright and building the frontend CI/CD pipeline.",
   },
   {
-    when: "Graduates May 2027",
-    title: "Systems developer student",
+    kind: "education",
+    dates: "Graduating May 2027",
+    title: "Software development with a focus on testing",
     where: "Jensen YH, Malmö",
   },
 ];

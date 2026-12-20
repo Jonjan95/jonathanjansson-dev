@@ -22,6 +22,13 @@ html #crossing h1{max-width:none;font-size:min(9vw,76px);white-space:nowrap}
   html #crossing .scene .line{font-size:clamp(20px,1.9vw,34px)}
   html #crossing .scene .small{font-size:clamp(15px,1.1vw,18px)}
 }
+@media(min-aspect-ratio:6/5) and (max-height:480px){
+  html #crossing{--top:96px}
+  html #crossing h1{font-size:max(22px,3vw);margin-bottom:4px}
+  html #crossing .scene{max-width:max(212px,22vw)}
+  html #crossing .scene .small{line-height:1.35;margin-top:8px}
+  html #crossing .cta{margin-top:14px}
+}
 @media(min-aspect-ratio:3/4) and (max-aspect-ratio:6/5){
   html #crossing h1{font-size:6.5vw}
   html #crossing .scene .line{font-size:clamp(22px,3vw,30px)}
@@ -42,7 +49,7 @@ body:has(#crossing){
   background-size:100% 100%,100% 100%,var(--wave-size);
   background-blend-mode:normal,multiply,normal;
 }
-html[data-theme=dark] body:has(#crossing){--tint:#3d537f;--wash:#060d1799;--sea-fade:linear-gradient(transparent calc(var(--shore) - 6vh),var(--wash) calc(var(--shore) + 4rem))}
+html[data-theme=dark] body:has(#crossing){--tint:#3d537f;--water-wash:#060d1799;--sea-fade:linear-gradient(transparent calc(var(--shore) - 6vh),var(--water-wash) calc(var(--shore) + 4rem))}
 @media(scripting:enabled) and (prefers-reduced-motion:no-preference){
   body:has(#crossing){--shore:320vh}
 }
@@ -68,6 +75,6 @@ html:not([data-theme=dark]) #crossing #sea::after{
   background-image:linear-gradient(transparent 4vh,#a6d4efa3 calc(15vh + 3rem)),var(--waves);
 }
 html[data-theme=dark] #crossing #sea::after{
-  background-image:linear-gradient(transparent 9vh,var(--wash) calc(15vh + 4rem)),var(--waves);
+  background-image:linear-gradient(transparent 9vh,var(--water-wash) calc(15vh + 4rem)),var(--waves);
 }
 html:not([data-theme=dark]) body:has(#crossing){--dim:#1a3043}

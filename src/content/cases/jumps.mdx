@@ -1,66 +1,75 @@
 ---
-lede: It syncs jumps between players.
+lede: My friends wanted to know who jumped the most. Keeping the scores in sync during a duel turned out to be the interesting part.
 media:
   clip: jumps-duel
-  label: "Simulated jump duel: two simulated players, each running the real addon, with their duel windows as recorded in the game client side by side and the addon messages passing between them, from the invite to a 28 to 29 result"
+  label: "A simulated jump duel at triple speed. The two players briefly see different scores before both windows confirm a 29 to 28 win for the player on the right."
+shots:
+  - name: "jumps-overview"
+    caption: "The Overview tab shows jump history, records and progress towards the next rank."
+    alt: "The Jumps window in game: 72,066 total jumps, sixth of twelve on the leaderboard, jumps per day for the last week, records, and progress toward the next rank and challenges."
+  - name: "jumps-leaderboard"
+    caption: "The leaderboard sorted by jumps this hour. Player names are fictional."
+    alt: "The Jumps leaderboard in game with twelve players: rank, jump level, title, total jumps, jumps this hour, deaths, duel rank, wins and best combo. Player names are made up."
 facts:
   - label: Role
-    value: "Solo: idea, code, tests, releases"
+    value: Solo developer
   - label: Stack
-    value: Lua 5.1, Python test harness, GitHub Actions
-    source: "Jumps: JumpCounter.lua, tools/runsim.py, .github/workflows/curseforge.yml (6aebfcf)"
-  - label: Client
-    value: World of Warcraft, Forever
-    source: "Jumps: JumpCounter.toc, ## Interface: 16001 (6aebfcf)"
-  - label: Proof
-    value: "{jumps.scenarios} scenarios · Lua 5.1 + LuaJIT compile · load test"
-    source: "Jumps: tools/check.sh runs 50 scenarios, all pass on 2026-12-07 (6aebfcf). scenario_savedload needs local saved data and is skipped in a fresh clone."
+    value: Lua, Python, GitHub Actions
+  - label: Testing
+    value: "{jumps.scenarios} simulator scenarios"
+    source: "Jumps tools/check.sh, counted at build time. The saved-data scenario requires local files."
+  - label: Release
+    value: "{jumps.release}"
+    source: "Latest public GitHub release of Jonjan95/Jumps"
 links:
   - label: GitHub
     href: https://github.com/Jonjan95/Jumps
+  - label: CurseForge
+    href: https://www.curseforge.com/wow/addons/jumps
 ---
 import { facts } from "../../data/facts";
-import CaseShot from "../../components/CaseShot.astro";
-import Term from "../../components/case/Term.astro";
-import Tags from "../../components/case/Tags.astro";
-import Flow from "../../components/case/Flow.astro";
 
-{/* Sources for the numbers below, all in the Jumps repo at 6aebfcf:
-    100+ challenges: CHALLENGES in JumpCounter.lua has 108.
-    30-second duels: DUEL_LENGTH = 30 in JumpCounter.lua.
-    255 bytes: tools/scenario_msgsize.lua checks every message fits in 255.
-    Release and scenario count: src/data/facts.ts, fetched from GitHub at build. */}
+{/* Jumps e7bc3b7: README, CHANGELOG, JumpCounter.lua (SendPriority, Enqueue),
+    tools/scenario_duelcrowd.lua, tools/scenario_restore.lua and curseforge.yml. */}
+
+<div class="case-pair">
+<section>
 
 ## The problem
 
-Friends wanted to know how much their friends jumped, on both factions. Guild support came after that. A WoW addon can't call a web server, so a shared leaderboard has to live entirely inside the game: every player's addon talks to the others through the game's own addon channels, with small messages and strict limits.
+My friends play on both factions in World of Warcraft. I wanted us to share a leaderboard without anyone having to set up an account or run a server.
+
+During a duel, my opponent's score could look frozen and then jump ahead all at once. It happened when lots of friends were online and their addons were all sending updates.
+
+</section>
+<section>
 
 ## What I built
 
-<CaseShot name="jumps-overview" caption="The Overview tab in game."
-  alt="The Jumps window in game: 72,066 total jumps, sixth of twelve on the leaderboard, jumps per day for the last week, records, and progress toward the next rank and challenges." />
+Jumps counts jumps across characters and shares totals through the game's own messaging channels. Friends and guildmates can race for the hourly crown, challenge each other to a duel or work towards a weekly goal together.
 
-- A jump counter across all characters, with jump levels, prestige stars and combos.
-- A leaderboard that fills itself from guild, friends and Battle.net friends. No setup, no accounts, and strangers from a dungeon never end up on it.
-- Over 100 challenges, daily challenges, an hourly crown race and a weekly goal everyone works on together.
-- Rated 30-second jump duels between players who happen to be jumping at the same time.
-- Fair-play rules: hopping against a wall or pressing jump while stunned doesn't count.
+I gave duel messages priority over routine leaderboard updates. If a score is still waiting to go out when a newer one arrives, I replace the queued score. That leaves more room for the messages players need right away.
 
-<CaseShot name="jumps-leaderboard" caption="The leaderboard, filled from friends on both factions and the guild. Player names are made up."
-  alt="The Jumps leaderboard in game with twelve players: rank, jump level, title, total jumps, jumps this hour, deaths, duel rank, wins and best combo. Player names are made up." />
+</section>
+</div>
+
+<div class="case-pair">
+<section>
 
 ## How I proved it
 
-You can't gather a guild of real players for every change, so I built a multi-client simulator. It loads the addon against a stub of the WoW API, lets several clients talk to each other, and runs each scenario as a script with pass and fail checks. Recorded jump traces from the real game are replayed through it.
+I built a simulator that runs the real addon for several players at once. I recorded both duel windows in the game client. Watch the last jump. The player on the right sees the winning point while the player on the left still sees a tie.
 
-<Term label="What one check run prints" cmd="sh tools/check.sh" lines={["lua5.1: **OK** · luajit: **OK** · load **OK**", "scenario_duelrank: **15 passed**, 0 failed", "scenario_crown_catchup: **7 passed**, 0 failed", "scenario_msgsize: **3 passed**, 0 failed", `… ${facts.jumps.scenarios} scenarios, 0 failed`]} />
+In a test with {facts.jumps.crowdPlayers} players jumping under the game's message limits, the biggest delay I saw was {facts.jumps.maxLagInRun} jump. Both players saw the duel start on time.
 
-Some scenarios run against older release tags to check that upgrades keep players' data. One checks that every message fits the game's 255-byte limit.
-
-<Tags label="Some of the scenarios" items={["duelrank", "crown_catchup", "upgrade", "bnet_offline", "msgsize", "tracereplay", "weekly", "prestige", "throttle", "mesh"]} />
+</section>
+<section>
 
 ## How it ships
 
-<Flow steps={[["Check", "All scenarios pass"], ["Version", "Bump and changelog"], ["Tag", "Release on GitHub"], ["Publish", "Actions uploads to CurseForge"]]} />
+I check that the addon loads and run the simulator before releasing. I also test what happens after a reinstall. A friend's saved copy can restore lost progress while keeping the jumps made since the reinstall.
 
-Players get it through the CurseForge app. Latest release: {facts.jumps.release}.
+When I publish a release on GitHub, GitHub Actions uploads it to CurseForge. Players can update through the CurseForge app.
+
+</section>
+</div>

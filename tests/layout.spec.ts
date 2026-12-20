@@ -4,6 +4,13 @@ for (const width of [320, 390]) {
   test(`no sideways scroll at ${width} px, closed or with any case open`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    const lines = await page.locator("#addr").evaluate((address) => {
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      return range.getClientRects().length;
+    });
+    expect(lines, "contact address stays on one line").toBe(1);
     const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(await overflow(), "all cards closed").toBeLessThanOrEqual(0);
     for (const id of CASES) {
@@ -16,3 +23,9 @@ for (const width of [320, 390]) {
     }
   });
 }
+
+test("the project link fits on a small landscape phone", async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.goto("/");
+  await expect(page.locator(".hero .cta-link")).toBeInViewport({ ratio: 1 });
+});

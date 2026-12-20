@@ -14,6 +14,12 @@ const cases = defineCollection({
       lede: z.string().min(1),
       /** Optional clip at the top, from src/assets/work + public/media. */
       media: z.object({ clip: z.string().min(1), label: z.string().min(1) }).strict().optional(),
+      shots: z.array(z.object({
+        name: z.string().min(1),
+        darkName: z.string().min(1).optional(),
+        caption: z.string(),
+        alt: z.string().min(1),
+      }).strict()).default([]),
       /** The facts panel. A number needs a `source`: repo, file or command, and commit. Not shown on the page. */
       facts: z
         .array(z.object({ label: z.string().min(1), value: z.string().min(1), source: z.string().min(1).optional() }).strict())

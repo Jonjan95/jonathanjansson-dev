@@ -34,8 +34,7 @@ for (const card of cards) {
     else if (!card.open && here) history.replaceState(null, "", location.pathname);
   });
 
-  const close = card.querySelector<HTMLButtonElement>("[data-close]");
-  if (close) {
+  for (const close of card.querySelectorAll<HTMLButtonElement>("[data-close], .dismiss")) {
     close.hidden = false;
     close.addEventListener("click", () => {
       card.open = false;
@@ -58,3 +57,57 @@ document.addEventListener("click", (e) => {
 
 addEventListener("hashchange", openFromHash);
 openFromHash();
+
+// Without scripts the media stays in reading order, with every slide visible.
+for (const gallery of document.querySelectorAll<HTMLElement>(".gallery")) {
+  const nav = gallery.querySelector<HTMLElement>(".gallery-nav");
+  if (!nav) continue;
+  const slides = [...gallery.querySelectorAll<HTMLElement>(".slides > *")];
+  const [previous, next] = nav.querySelectorAll("button");
+  const label = nav.querySelector("span")!;
+  let index = 0;
+  function show(position: number) {
+    index = (position + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== index;
+      // Autoplay clips manage their own pauses through the visibility observer.
+      if (slide.hidden && reduce.matches) slide.querySelector("video")?.pause();
+    });
+    label.textContent = `${index + 1} of ${slides.length}`;
+  }
+  previous.addEventListener("click", () => show(index - 1));
+  next.addEventListener("click", () => show(index + 1));
+  show(0);
+  nav.hidden = false;
+}
+
+for (const shot of document.querySelectorAll<HTMLElement>(".shot")) {
+  const button = shot.querySelector<HTMLButtonElement>(".enlarge");
+  if (!button || !window.HTMLDialogElement) continue;
+  button.hidden = false;
+  for (const image of shot.querySelectorAll("img")) {
+    image.addEventListener("click", () => {
+      button.focus({ preventScroll: true });
+      button.click();
+    });
+  }
+  button.addEventListener("click", () => {
+    const dialog = document.createElement("dialog");
+    dialog.className = "shot-viewer";
+    dialog.setAttribute("aria-label", "Enlarged screenshot");
+    const close = document.createElement("button");
+    close.className = "btn";
+    close.textContent = "Close image ×";
+    close.onclick = () => dialog.close();
+    dialog.append(close);
+    for (const picture of shot.querySelectorAll("picture")) {
+      if (!picture.getClientRects().length) continue;
+      const copy = picture.cloneNode(true) as HTMLPictureElement;
+      copy.querySelectorAll("[sizes]").forEach((el) => el.setAttribute("sizes", "1400px"));
+      dialog.append(copy);
+    }
+    dialog.addEventListener("close", () => dialog.remove());
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
