@@ -5,27 +5,29 @@ import { render, type CollectionEntry } from "astro:content";
 import { clipFor } from "../data/media";
 import { fillFacts } from "../data/facts";
 import Clip from "./Clip.astro";
+import CaseShot from "./CaseShot.astro";
 import Heading from "./case/Heading.astro";
 
 interface Props {
   entry: CollectionEntry<"cases">;
+  title: string;
 }
-const { entry } = Astro.props;
+const { entry, title } = Astro.props;
 const where = `src/content/cases/${entry.id}.mdx`;
 const lede = fillFacts(entry.data.lede, where);
-const { media, links } = entry.data;
+const { media, links, shots } = entry.data;
+const slideCount = shots.length + Number(Boolean(media));
 const facts = entry.data.facts.map((f) => ({ ...f, value: fillFacts(f.value, where) }));
 const { Content } = await render(entry);
 
 const clip = media ? clipFor(media.clip) : undefined;
 if (media && !clip) throw new Error(`Case "${entry.id}": no clip named "${media.clip}" (needs src/assets/work/${media.clip}-poster.* and public/media/${media.clip}.mp4)`);
 ---
+<div class="case-head">
+  <h3>{title}</h3>
+  <button type="button" class="btn dismiss" aria-label={`Close ${title} case study`} hidden>×</button>
+</div>
 <p class="lede">{lede}</p>
-{clip && media && <Clip clip={clip} label={media.label} />}
-<div class="cg">
-  <div class="body">
-    <Content components={{ h2: Heading }} />
-  </div>
   <aside class="rail" aria-label="Facts">
     <dl>
       {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
@@ -34,5 +36,22 @@ if (media && !clip) throw new Error(`Case "${entry.id}": no clip named "${media.
       )}
     </dl>
   </aside>
+{slideCount > 0 && (
+  <div class="gallery">
+    {slideCount > 1 && (
+      <div class="gallery-nav" hidden>
+        <button class="btn" type="button" aria-label="Previous slide">←</button>
+        <span aria-live="polite" aria-atomic="true"></span>
+        <button class="btn" type="button" aria-label="Next slide">→</button>
+      </div>
+    )}
+    <div class="slides">
+      {clip && media && <Clip clip={clip} label={media.label} />}
+      {shots.map((shot) => <CaseShot {...shot} />)}
+    </div>
+  </div>
+)}
+<div class="body">
+  <Content components={{ h2: Heading }} />
 </div>
-<div class="close"><button class="btn" type="button" data-close hidden>Close <span aria-hidden="true">↑</span></button></div>
+<div class="close"><button class="btn" type="button" data-close hidden>Close case study <span aria-hidden="true">↑</span></button></div>

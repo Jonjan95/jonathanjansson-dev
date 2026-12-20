@@ -3,59 +3,47 @@
 // src/content/cases/<id>.mdx exists);
 // the rest are one-line rows under "More projects".
 // Each featured id needs a matching `.art-<id>` gradient in src/styles/art.css.
-// Copy is from the v0.3 prototype; stacks from earlier drafts. Both wait for
-// Jonathan's approval in phase 1.
-import { facts } from "./facts";
-
 export interface Project {
   id: string;
   kicker: string;
   title: string;
   blurb: string;
-  /** Two to four technologies, shown as chips. */
+  addons?: string[];
   stack: string[];
-  /** Your part in it, e.g. "Solo". Shown only when set. */
-  role?: string;
-  /** The green status line on a featured card. */
-  proof?: string;
   featured: boolean;
 }
 
 export const projects: Project[] = [
   {
     id: "jumps",
-    kicker: "WoW addon · Forever",
+    kicker: "WoW addon",
     title: "Jumps",
-    blurb: "A jump leaderboard for friends on both factions and the guild, with duels, 100+ challenges and a weekly goal. Syncs between players with no server.",
-    stack: ["Lua 5.1", "Python test harness", "GitHub Actions"],
-    role: "Solo",
-    proof: `${facts.jumps.scenarios} / ${facts.jumps.scenarios} scenarios pass before every release`,
+    blurb: "I turned jumping in World of Warcraft into a competition with friends, live duels and a shared guild leaderboard.",
+    stack: ["Lua", "Python", "GitHub Actions"],
     featured: true,
   },
   {
     id: "jobagent",
-    kicker: "Side project · Java 21",
+    kicker: "Job search",
     title: "JobAgent",
-    blurb: "Fetches new job ads every morning, scores them against my profile with AI and emails me the best matches.",
+    blurb: "I compare job listings against my skills, check which roles are still open and track my applications.",
     stack: ["Java 21", "Spring AI", "htmx"],
-    proof: `${facts.jobagent.tests} tests, ${facts.jobagent.e2eTests} of them Playwright E2E`,
     featured: true,
   },
   {
     id: "hub",
-    kicker: "Workflow · Side project",
+    kicker: "Dev workflow",
     title: "The Hub",
-    blurb: "A control room for running many projects: one place that plans each phase, hands it to its own session and checks the result before it ships.",
-    stack: ["Specs", "Git worktrees", "Shared reviewer"],
-    role: "Solo",
+    blurb: "I use one place to check my projects, start a task in the right folder and verify that a release is live.",
+    stack: ["PowerShell", "Git", "GitHub CLI"],
     featured: true,
   },
   {
     id: "aitest",
     kicker: "Full-stack app",
     title: "AI-Powered Test Engineer",
-    blurb: "Turns user stories into structured test cases and runnable Playwright code. Runs free locally with a built-in mock AI.",
-    stack: ["Java", "Spring Boot", "TypeScript", "React", "Playwright"],
+    blurb: "Turns user stories into test cases and runnable Playwright tests.",
+    stack: ["Java", "Spring Boot", "React"],
     featured: false,
   },
   {
@@ -77,8 +65,9 @@ export const projects: Project[] = [
   {
     id: "addons",
     kicker: "WoW addons",
-    title: "Windfall, SealTracker, NogSkeleton, SmartFavoriteMount",
-    blurb: "Small addons for the Forever and Retail clients, tried in game before every release.",
+    title: "Other WoW addons",
+    blurb: "Four smaller addons for Forever and Retail.",
+    addons: ["Windfall", "SealTracker", "SmartFavoriteMount", "NogSkeleton"],
     stack: ["Lua"],
     featured: false,
   },

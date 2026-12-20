@@ -12,16 +12,13 @@ export const facts = {
     release: github.jumpsRelease,
     /** Scenarios in the Jumps tools/check.sh loop, main branch. Fetched at build. */
     scenarios: github.jumpsScenarios,
+    /** Jumps e7bc3b7, tools/scenario_duelcrowd.lua, local run on 2026-12-20. */
+    crowdPlayers: 11,
+    maxLagInRun: 1,
   },
   aitest: {
     /** Source: AI-Powered-Test-Engineer backend `./mvnw test`, 58 run, 0 failed on 2026-12-07 (a6c485a). */
     backendTests: 58,
-  },
-  jobagent: {
-    /** Source: JobAgent `./mvnw test`, 523 run, 0 failed on 2026-12-07 (221cf6a), without the JOBAGENT_* settings. */
-    tests: 523,
-    /** Source: the tests in JobAgent's 10 *E2ETest classes, same run. */
-    e2eTests: 12,
   },
   /** True when GitHub couldn't be reached and the cached numbers were used. */
   fromCache: github.fromCache,

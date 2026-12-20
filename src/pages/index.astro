@@ -13,9 +13,11 @@ import "../styles/art.css";
 import "../styles/home.css";
 import "../styles/case.css";
 
+const current = experience.filter((entry) => entry.kind !== "previous");
+const previous = experience.filter((entry) => entry.kind === "previous");
+
 const tools = [
-  "Java 21", "Spring Boot", "Playwright", "TypeScript", "React", "Next.js",
-  "PostgreSQL", "Docker", "GitHub Actions", "Azure DevOps", "Lua",
+  "Java", "Spring Boot", "TypeScript", "React", "Playwright", "PostgreSQL", "Docker", "GitHub Actions",
 ];
 
 const contactLinks = [
@@ -36,41 +38,53 @@ const contactLinks = [
         {featured.map((p) => <ProjectCard project={p} />)}
       </div>
       <div class="more">
-        <div class="more-h"><h3>More projects</h3><a href={site.links.github}>All on GitHub ↗</a></div>
+        <div class="more-h"><h3>More projects</h3><a href={site.links.github}>GitHub profile ↗</a></div>
         {more.map((p) => <ProjectRow project={p} />)}
       </div>
     </section>
 
-    {/* DRAFT: Jonathan rewrites this in his own words. No photo yet. */}
     <section class="w intro" id="about" aria-labelledby="about-h">
       <h2 id="about-h">About</h2>
-      <p>I'm Jonathan, a systems developer student in Malmö. I've always been interested in technology and how it evolves, and most of all in what goes on behind the scenes, how things actually work.</p>
-      <p>Most of my projects start because I needed something myself, like a job agent for my own job search, a control room for running all my projects and addons for my friends.</p>
+      <p>I enjoy having something to work on, whether it's learning a new skill, improving an existing project or trying out an idea I've had for a while.</p>
+      <p>Before moving into software development, I spent several years working in industrial production and technical service.</p>
+      <p>I'm looking forward to working alongside experienced developers, learning from their decisions and contributing to projects beyond my own.</p>
     </section>
 
     <section class="w about" id="now" aria-labelledby="exp-h">
       <div>
-        <h2 id="exp-h">Experience and education</h2>
-        <ol class="tl">
-          {experience.map((e) => (
-            <li class:list={{ now: e.now }}>
-              <span class="when">{e.when}</span>
-              <div><h3>{e.title}</h3><span class="where">{e.where}</span>{e.text && <p>{e.text}</p>}</div>
+        <h2 id="exp-h">Currently</h2>
+        <ul class="current">
+          {current.map((e) => (
+            <li>
+              <h3>{e.where}</h3>
+              <span class="dates">{e.dates}</span>
+              <div class="role">{e.title}</div>
+              {e.text && <p>{e.text}</p>}
             </li>
           ))}
-        </ol>
+        </ul>
+        {previous.length > 0 && (
+          <div class="previous">
+            <h3>Previously</h3>
+            {previous.map((e) => (
+              <p>{e.title} at {e.where} <span class="dates">· {e.dates}</span></p>
+            ))}
+          </div>
+        )}
+        {site.links.cv && <a class="cta-link" href={site.links.cv}>View full CV (PDF) <span class="ar" aria-hidden="true">→</span></a>}
       </div>
-      <div class="tile">
-        <span class="k">How I work</span>
-        <h3>Ideas into tools</h3>
-        <p>I like building the tools I'm missing. I use agentic development and set up guardrails around it, like specs, reviews and tests, so the work gets done with more accuracy.</p>
-        <Chips items={tools} label="Toolbox" />
+      <div class="workflow">
+        <h2>How I work</h2>
+        <p>I enjoy figuring out how to approach a project almost as much as building it. I'm always learning new ways to do things and often find myself rethinking how I originally planned to implement something.</p>
+        <p>I use agentic development and enjoy fine-tuning the workflow itself, setting up guidelines, hooks and tests that fit each project.</p>
+        <h3>Tools I work with</h3>
+        <Chips items={tools} label="Tools I work with" />
       </div>
     </section>
 
     <section class="w contact" id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Give me an idea.</h2>
-      <p>Something you wish existed, a tool your team is missing, or a junior role to fill. Malmö, Lund or remote.</p>
+      <h2 id="contact-h">What are you working on?</h2>
+      <p>I'm always curious about what other people are building. If you have a project, an opportunity or just something interesting to share, I'd love to hear about it.</p>
       <div class="mail"><span id="addr">{site.email}</span><button id="copy" type="button" hidden>Copy</button></div>
       <div class="links">
         {contactLinks.map((l) => <a href={l.href}>{l.label}</a>)}

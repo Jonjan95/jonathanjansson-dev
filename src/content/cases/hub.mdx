@@ -1,29 +1,57 @@
 ---
-lede: How I keep many projects moving at once without losing track of any of them.
+lede: When I switch from a game addon to this portfolio, I want to pick up where I left off without explaining the project all over again.
 facts:
   - label: Role
-    value: "Solo: idea, setup, rules"
+    value: Solo developer
+  - label: Stack
+    value: PowerShell, Git, GitHub CLI
   - label: Status
-    value: In daily use, write-up coming
+    value: In daily use
+  - label: Access
+    value: Private workspace
+links: []
 ---
 import Flow from "../../components/case/Flow.astro";
 
-{/* Placeholder until the full case study. Tool-neutral on purpose: don't name the AI tool. */}
+{/* Local Hub routing, status and deployment checks verified against the current
+    PowerShell script and project instructions. Examples use the public portfolio. */}
+
+<Flow steps={[["Project", "Find the right working folder"], ["Task", "Choose a quick check or a development session"], ["Handoff", "Pass along the task and project rules"], ["Verify", "Check the result in the project"]]} />
+
+<div class="case-pair">
+<section>
 
 ## The problem
 
-I work on many projects at once: addons, games, a job agent, this site. Jumping between them, it was easy to lose track of what was planned, what was half done and what was actually checked.
+I move between WoW addons, a job search tool and this site. Each project has its own setup, tests and release process. Even a small change meant remembering which copy to open and which instructions to give a new session.
+
+</section>
+<section>
 
 ## What I built
 
-The Hub is the one place they all run from. Every piece of work gets a short written spec first and runs in its own session, on its own branch.
+I made a local project directory and a PowerShell script that uses it. I can check the branch and number of local changes across my projects, then start a session in the folder I want to work in.
 
-<Flow steps={[["Spec", "Each phase is planned in a short spec before any code"], ["Session", "One session per phase, on its own branch"], ["Review", "A shared reviewer checks the diff against the spec"], ["Route", "Everything is started and followed from one place"]]} />
+The Hub picks a model based on the task. A quick status check gets read-only access. For a larger change, the new session gets my brief and reads the project's own instructions before it starts.
+
+</section>
+</div>
+
+<div class="case-pair">
+<section>
 
 ## How I proved it
 
-The same reviewer runs on every project: it reads the spec, runs the tests and reports what is missing. Nothing is called done until it passes.
+I added a dry run so I can check where a request will go before starting a session. I tried “check status” and “redesign the project cards” for this portfolio. Both picked the same folder and each selected a different model.
+
+</section>
+<section>
 
 ## How it ships
 
-Each project keeps its own pipeline. The Hub decides what runs next; the project's CI decides whether it ships. A longer write-up comes later.
+I run The Hub locally. Each project handles its own releases. For this site, I added a check that follows the latest commit on the main branch through GitHub Actions and Cloudflare Pages.
+
+It then opens the public homepage and checks that the footer links to that exact run. That catches the gap between a successful build and the new version actually reaching visitors.
+
+</section>
+</div>

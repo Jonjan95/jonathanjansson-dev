@@ -18,27 +18,21 @@ const classes = ["card", `art-${p.id}`];
 {entry ? (
   <details class:list={classes} id={p.id} name="work" data-title={p.title}>
     <summary class="face">
-      <div class="art"></div>
-      <span class="go" aria-hidden="true"><span class="o">Open case study</span><span class="c">Close</span> <i>↓</i></span>
-      <span class="k">{p.kicker}</span>
-      <h3>{p.title}</h3>
+      <div class="card-title"><h3>{p.title}</h3><span class="k">{p.kicker}</span></div>
       <p>{p.blurb}</p>
       <Chips items={p.stack} />
-      {(p.proof || p.role) && <span class="pr">{p.role && <b>{p.role}</b>}{p.role && p.proof && <i> · </i>}{p.proof}</span>}
+      <span class="go" aria-hidden="true"><span class="o">View case study</span><span class="c">Close case study</span> <i>↓</i></span>
     </summary>
     <div class:list={["case", `art-${p.id}`]} role="region" aria-label={`${p.title} case study`}>
-      <CaseStudy entry={entry} />
+      <CaseStudy entry={entry} title={p.title} />
     </div>
   </details>
 ) : (
   <article class:list={classes}>
     <div class="face">
-      <div class="art"></div>
-      <span class="k">{p.kicker}</span>
-      <h3>{p.title}</h3>
+      <div class="card-title"><h3>{p.title}</h3><span class="k">{p.kicker}</span></div>
       <p>{p.blurb}</p>
       <Chips items={p.stack} />
-      {(p.proof || p.role) && <span class="pr">{p.role && <b>{p.role}</b>}{p.role && p.proof && <i> · </i>}{p.proof}</span>}
     </div>
   </article>
 )}
