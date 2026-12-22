@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import { cv, groups, skills } from "../data/cv";
+import "../styles/cv.css";
+---
+<Base title={site.name + " · CV"} description={cv.profile} sea={false}>
+  <main class="resume">
+    <div class="identity">
+      <div>
+        <h1>{site.name}</h1>
+        <p>{cv.role} <span>/</span> {cv.location}</p>
+      </div>
+      {site.links.cv && <a class="download" href={site.links.cv} download>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        Download PDF
+      </a>}
+    </div>
+    <div class="contacts">
+      {cv.contacts.filter(c => c.href !== site.url).map(c => <a href={c.href}>{c.label}</a>)}
+    </div>
+    {cv.availability && <aside aria-label="Internship availability">
+      <strong>{cv.availability.title}</strong>
+      <span>{cv.availability.dates}</span>
+      <p>{cv.availability.text}</p>
+    </aside>}
+    <p class="profile">{cv.profile}</p>
+    {groups.map((group,i) => <>
+      {i === 3 && <section>
+        <h2>{cv.skillsTitle}</h2>
+        <dl>{skills.map(([label,items]) => <div><dt>{label}</dt><dd>{items}</dd></div>)}</dl>
+      </section>}
+      <section>
+        <div class="section-title">
+          <h2>{group.title}</h2>
+          {i === 0 && <button type="button" id="expand-cv" hidden>Expand all</button>}
+        </div>
+        {group.rows.map(row => {
+          const label = <><span><strong>{row.title}</strong><small>{row.subtitle}</small></span>{row.date && <span class="date">{row.date}</span>}</>;
+          return row.text ? <details open={row.open}>
+            <summary>{label}</summary>
+            <div class="description">
+              <p>{row.text}</p>
+              {row.link && <a href={row.link}>View {row.title} {row.link.startsWith("/") ? "case study" : "on GitHub"} <span aria-hidden="true">↗</span></a>}
+            </div>
+          </details> : <div class="plain-row">{label}</div>;
+        })}
+      </section>
+    </>)}
+    <section><h2>{cv.languagesTitle}</h2><p>{cv.languages}</p></section>
+  </main>
+</Base>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("#expand-cv")!;
+  const rows = [...document.querySelectorAll<HTMLDetailsElement>(".resume details")];
+  const expanded = () => rows.every(row => row.open);
+  const update = () => { toggle.textContent = expanded() ? "Collapse all" : "Expand all"; };
+  rows.forEach(row => row.addEventListener("toggle", update));
+  toggle.addEventListener("click", () => {
+    const open = !expanded();
+    rows.forEach(row => { row.open = open; });
+    update();
+  });
+  toggle.hidden = false;
+  update();
+</script>

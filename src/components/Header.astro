@@ -11,7 +11,7 @@ import { site } from "../data/site";
       <a class="hs" href="/#about">About</a>
       <a class="hs" href={site.links.github}>GitHub</a>
       <a href="/#contact">Contact</a>
-      {site.links.cv && <a class="cv" href={site.links.cv}>CV</a>}
+      {site.links.cv && <a class="cv" href="/cv/" aria-current={Astro.url.pathname.replace(/\/$/, "") === "/cv" ? "page" : undefined}>CV</a>}
     </nav>
     <div class="nav-end">
       <div class="theme-toggle" id="theme-toggle" role="group" aria-label="Colour mode">

@@ -7,7 +7,7 @@ import StoryEditor from "../components/StoryEditor.astro";
 import Crossing from "../components/Crossing.astro";
 import Chips from "../components/Chips.astro";
 import { featured, more } from "../data/projects";
-import { experience } from "../data/experience";
+import { experience } from "../data/cv";
 import { site } from "../data/site";
 import "../styles/art.css";
 import "../styles/home.css";
@@ -71,7 +71,7 @@ const contactLinks = [
             ))}
           </div>
         )}
-        {site.links.cv && <a class="cta-link" href={site.links.cv}>View full CV (PDF) <span class="ar" aria-hidden="true">→</span></a>}
+        {site.links.cv && <a class="cta-link" href="/cv/">View full CV <span class="ar" aria-hidden="true">→</span></a>}
       </div>
       <div class="workflow">
         <h2>How I work</h2>

@@ -17,6 +17,28 @@ test("axe: no violations on the home page", async ({ page }) => {
   expect(summary((await scan(page)).violations)).toEqual([]);
 });
 
+test("CV disclosures and PDF download work in both themes", async ({ page }) => {
+  await page.goto("/cv/");
+  const rows = page.locator("main details");
+  const opened = page.locator("main details[open]");
+  await expect(opened).toHaveCount(2);
+  const link = page.getByRole("link", { name: "Download PDF" });
+  const download = page.waitForEvent("download");
+  await link.click();
+  expect((await download).suggestedFilename()).toBe("jonathan-jansson-cv.pdf");
+  await page.locator("summary").first().press("Enter");
+  await expect(opened).toHaveCount(1);
+  await page.getByRole("button", { name: "Expand all" }).click();
+  await expect(opened).toHaveCount(await rows.count());
+  for (const name of ["Light", "Dark"]) {
+    await page.getByRole("button", { name }).click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(summary((await scan(page)).violations)).toEqual([]);
+  }
+  await page.getByRole("button", { name: "Collapse all" }).click();
+  await expect(opened).toHaveCount(0);
+});
+
 test("axe: no violations on the 404 page", async ({ page }) => {
   await page.goto("/no-such-page");
   expect(summary((await scan(page)).violations)).toEqual([]);
