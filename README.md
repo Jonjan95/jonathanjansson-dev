@@ -21,8 +21,15 @@ Astro builds the site into static HTML. I write the case studies in MDX and use 
 | [src/pages/index.astro](src/pages/index.astro) | Homepage layout |
 | [src/data/opening.ts](src/data/opening.ts) | The three opening scenes and when their text appears |
 | [src/data/projects.ts](src/data/projects.ts) | Project summaries, technologies and display order |
+| [src/data/cv.ts](src/data/cv.ts) | Shared CV content, work history and current studies |
 | [src/content/cases/](src/content/cases/) | Full case studies |
 | [tests/](tests/) | Browser and unit tests |
+
+## Updating the CV
+
+Edit `src/data/cv.ts` once for both the interactive page and the download. For a new internship, mark the old entry as `previous`, update its end date and put the new `current` entry first. The homepage uses the short `text`. Both CVs use `detail` when supplied and fall back to `text`. Contact details come from `src/data/site.ts`.
+
+Open `/cv/` locally and use Download PDF to review the two pages. Astro generates `/cv/jonathan-jansson-cv.pdf` on demand in development and as a static file during the build. Keep that path clear in `public/`. If the content no longer fits two A4 pages the build reports which page needs shortening.
 
 ## Run locally
 

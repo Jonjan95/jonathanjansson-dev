@@ -18,8 +18,8 @@ test("the email is the site's own alias, never the old placeholder", async ({ pa
 
 test("the CV link serves a PDF", async ({ page, request }) => {
   await page.goto("/");
-  const links = page.getByRole("link", { name: /^CV/ });
-  test.skip((await links.count()) === 0, "No CV on the site yet");
+  const links = page.locator('a[href$=".pdf"]');
+  await expect(links.first()).toBeAttached();
   for (const href of new Set(await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")!)))) {
     const res = await request.get(href);
     expect(res.status(), href).toBe(200);

@@ -19,8 +19,8 @@ export default defineConfig({
     ? undefined
     : { command: `node scripts/serve-dist.mjs ${PORT}`, url: `http://localhost:${PORT}/`, reuseExistingServer: !process.env.CI },
   projects: [
-    { name: "unit", testMatch: /facts\.spec\.ts/ },
-    { name: "desktop", testIgnore: /facts\.spec\.ts/, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "phone", testIgnore: /facts\.spec\.ts/, use: { ...devices["Pixel 7"] } },
+    { name: "unit", testMatch: /(facts|cv-pdf)\.spec\.ts/ },
+    { name: "desktop", testIgnore: /(facts|cv-pdf)\.spec\.ts/, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    { name: "phone", testIgnore: /(facts|cv-pdf)\.spec\.ts/, use: { ...devices["Pixel 7"] } },
   ],
 });
