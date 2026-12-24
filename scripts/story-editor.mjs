@@ -10,9 +10,9 @@ export default {
     server.middlewares.use("/__story", async (req, res) => {
       const finish = code => { res.statusCode = code; res.end(); };
       const host = req.headers.host;
-      if (req.method !== "POST" || !/^127\.0\.0\.1:\d+$/.test(host)
+      if (req.method !== "POST" || !/^(127\.0\.0\.1|localhost|\[::1\]):\d+$/.test(host)
         || req.headers.origin !== "http://" + host || req.headers["content-type"] !== "application/json"
-        || !["127.0.0.1","::ffff:127.0.0.1"].includes(req.socket.remoteAddress)) return finish(403);
+        || !["127.0.0.1","::ffff:127.0.0.1","::1"].includes(req.socket.remoteAddress)) return finish(403);
       try {
         let body = "";
         req.setEncoding("utf8");
