@@ -1,6 +1,6 @@
 # Phase 7: Daylight portfolio
 
-Status: Approved
+Status: Done
 Plan reference: Portfolio redesign — calm daylight chrome (chosen from design direction 5; renamed).
 Builds on: [phase 2](phase-2-astro-foundation.md) (site shell, CSP, fonts), [phase 4](phase-4-case-studies.md)
 (cases inside cards), [phase 5](phase-5-proof.md) (tests, axe, budgets), [phase 6](phase-6-launch.md) (live site).
@@ -218,3 +218,4 @@ All resolved — see Decisions.
 | 2026-12-09 | **Fonts (v1 default):** keep Geist; revisit expressive pairing only if the preview still feels product-generic. |
 | 2026-12-17 | **Opening words (Jonathan):** no route line from Kopparberg to Malmö at the bottom. The words under the name change with the scroll instead, replacing the fixed role line and sentence; the name and the link stay still. Easy to change in one file, `src/data/opening.ts`. |
 | 2026-12-09 | Spec marked **Approved**. Visual redesign is a later PR — not started in the spec landing. |
+| 2026-12-24 | Spec marked **Done**. The redesign went live with PR #9 on 2026-12-09 and the scrolling opening with PR #11 on 2026-12-19. The criteria above were not ticked one by one. |
