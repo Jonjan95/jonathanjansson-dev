@@ -36,13 +36,13 @@ export interface Entry {
 
 export const experience: Entry[] = [
   {
-    kind: "current",
-    dates: "Oct 2026 – Present",
+    kind: "previous",
+    dates: "Oct 2026 – Dec 2026",
     title: "Test automation intern",
     where: "VertiGIS",
     city: "Staffanstorp",
-    detail: "I’m introducing end-to-end testing with Playwright and TypeScript for a new web application that will replace an older system. I work with another tester in Azure DevOps and I’m building the frontend CI/CD pipeline.",
-    text: "I’m introducing end-to-end tests with Playwright and building the frontend CI/CD pipeline.",
+    detail: "I introduced end-to-end testing with Playwright and TypeScript for a new web application that will replace an older system. I worked with another tester in Azure DevOps and on the frontend CI/CD pipeline.",
+    text: "I introduced end-to-end tests with Playwright and worked on the frontend CI/CD pipeline.",
   },
   {
     kind: "education",
@@ -62,8 +62,8 @@ export interface Row {
   link?: string;
 }
 export const groups: { title: string; rows: Row[] }[] = [
-  { title: "Work Experience", rows: experience.filter(e => e.kind !== "education").map(e => ({
-    title: e.title, subtitle: [e.where, e.city].filter(Boolean).join(", "), date: e.dates, open: e.kind === "current",
+  { title: "Work Experience", rows: experience.filter(e => e.kind !== "education").map((e, i) => ({
+    title: e.title, subtitle: [e.where, e.city].filter(Boolean).join(", "), date: e.dates, open: i === 0,
     text: e.detail ?? e.text ?? ""
   })) },
   { title: "Education", rows: experience.filter(e => e.kind === "education").map(e => ({

@@ -26,7 +26,7 @@ export const projects: Project[] = [
     id: "jobagent",
     kicker: "Job search",
     title: "JobAgent",
-    blurb: "I compare job listings against my skills, check which roles are still open and track my applications.",
+    blurb: "I compare job listings against my skills and check which roles are still open and which have expired.",
     stack: ["Java 21", "Spring AI", "htmx"],
     featured: true,
   },
