@@ -67,7 +67,10 @@ const contactLinks = [
           <div class="previous">
             <h3>Previously</h3>
             {previous.map((e) => (
-              <p>{e.title} at {e.where} <span class="dates">· {e.dates}</span></p>
+              <>
+                <p>{e.title} at {e.where} <span class="dates">· {e.dates}</span></p>
+                {e.text && <p>{e.text}</p>}
+              </>
             ))}
           </div>
         )}
