@@ -41,8 +41,8 @@ export const experience: Entry[] = [
     title: "Test automation intern",
     where: "VertiGIS",
     city: "Staffanstorp",
-    detail: "I introduced end-to-end testing with Playwright and TypeScript for a new web application that will replace an older system. I worked with another tester in Azure DevOps and on the frontend CI/CD pipeline.",
-    text: "I introduced end-to-end tests with Playwright and worked on the frontend CI/CD pipeline.",
+    detail: "I introduced end-to-end testing with Playwright and TypeScript for a new web application that will replace an older system. I worked with another tester in Azure DevOps and built the frontend CI/CD pipeline.",
+    text: "I introduced end-to-end tests with Playwright and built the frontend CI/CD pipeline.",
   },
   {
     kind: "education",
