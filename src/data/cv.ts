@@ -71,7 +71,7 @@ export const groups: { title: string; rows: Row[] }[] = [
     text: e.detail ?? ""
   })) },
   { title: "Projects", rows: [
-    { title: "JobAgent", subtitle: "Java 21, Spring Boot, Spring AI, htmx", text: "I use JobAgent to compare job listings with my skills, check which roles are still open and track my applications.", link: "/#jobagent" },
+    { title: "JobAgent", subtitle: "Java 21, Spring Boot, Spring AI, htmx", text: "I use JobAgent to compare job listings against my skills and check which roles are still open and which have expired.", link: "/#jobagent" },
     { title: "Jumps", subtitle: "Lua, Python, GitHub Actions", text: "My World of Warcraft addon syncs a leaderboard between players without a dedicated server. I simulate duels to test how quickly scores update.", link: "/#jumps" },
     { title: "AI-Powered Test Engineer", subtitle: "Java, Spring Boot, Next.js, PostgreSQL", text: "I built a tool that turns user stories into runnable Playwright tests. It also suggests edge cases and analyses failed runs.", link: site.links.github + "/AI-Powered-Test-Engineer" }
   ] },
