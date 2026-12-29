@@ -31,9 +31,9 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: "wander",
+    id: "onday",
     kicker: "Food and training",
-    title: "Wander",
+    title: "Onday",
     blurb: "I take a picture of my food to get the macros, plan the week with groceries and keep track of my training, all in one app.",
     stack: ["React", "TypeScript", "Claude API"],
     featured: true,
