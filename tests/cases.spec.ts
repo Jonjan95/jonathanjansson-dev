@@ -39,15 +39,15 @@ test("Jumps gallery cycles through the clip and screenshots and restores focus a
   await expect(video).toHaveJSProperty("controls", false);
 });
 
-test("the open JobAgent screenshot follows the theme toggle", async ({ page }) => {
-  await page.goto("/#jobagent");
-  const image = page.locator("#jobagent .shot img:visible");
+for (const [id, shot] of [["jobagent", "jobagent-ads"], ["onday", "onday-food"]]) test(`the open ${id} screenshot follows the theme toggle`, async ({ page }) => {
+  await page.goto(`/#${id}`);
+  const image = page.locator(`#${id} .shot img:visible`);
   for (const theme of ["dark", "light"]) {
     await page.locator(`[data-theme-set="${theme}"]`).click();
     await expect(image).toHaveCount(1);
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.currentSrc))
-      .toContain(theme === "dark" ? "jobagent-ads-dark." : "jobagent-ads.");
+      .toContain(theme === "dark" ? `${shot}-dark.` : `${shot}.`);
     await image.evaluate((img: HTMLImageElement) => img.decode());
   }
 });
