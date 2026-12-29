@@ -1,9 +1,9 @@
 body:has(.resume){
-  --paper:#fcfcf8;--green:#305d55;--tint:#eaf2ee;--ink:#192d2a;--soft:#364844;--dim:#51625f;--line:#cbd9d3;
+  --paper:#fcfcf8;--green:#305d55;--ink:#192d2a;--soft:#364844;--dim:#51625f;--line:#cbd9d3;
   background:var(--paper);color:var(--ink);
 }
 html[data-theme=dark] body:has(.resume){
-  --paper:#101b1e;--green:#9ad5bf;--tint:#1b3432;--ink:#eef5f1;--soft:#d1dfd9;--dim:#a7beb6;--line:#354d49;
+  --paper:#101b1e;--green:#9ad5bf;--ink:#eef5f1;--soft:#d1dfd9;--dim:#a7beb6;--line:#354d49;
 }
 body:has(.resume) header{background:var(--paper);border-bottom:1px solid var(--line)}
 body:has(.resume) header::before{display:none}
@@ -20,9 +20,6 @@ body:has(.resume) .nav [aria-current]{color:var(--green);text-decoration:underli
 .resume .download{display:inline-flex;align-items:center;gap:10px;padding:12px 19px;border-radius:9px;background:var(--green);color:var(--paper);text-decoration:none}
 .resume .download:hover{filter:brightness(.93);text-decoration:none}
 .resume .contacts{display:flex;gap:6px 24px;flex-wrap:wrap;margin:15px 0 28px}
-.resume aside{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;background:var(--tint);padding:19px 22px;border-radius:8px}
-.resume aside span{color:var(--green);font-weight:500}
-.resume aside p{width:100%;font-size:15px}
 .resume .profile{margin-top:24px;max-width:74ch;line-height:1.7}
 .resume section{margin-top:36px}
 .resume section>p{margin-top:12px}
@@ -48,7 +45,6 @@ body:has(.resume) .nav [aria-current]{color:var(--green);text-decoration:underli
   .resume .identity{display:contents}
   .resume .download{margin-top:18px}
   .resume .contacts{gap:6px 14px;margin-bottom:20px}
-  .resume aside{padding:16px}
   .resume summary,.resume .plain-row{grid-template-columns:1fr 18px;column-gap:12px}
   .resume .date{grid-column:1}
   .resume summary::after{grid-column:2;grid-row:1/3}
@@ -58,7 +54,6 @@ body:has(.resume) .nav [aria-current]{color:var(--green);text-decoration:underli
 @media(max-width:440px){
   .resume .identity span{display:block;font-size:0}
   .resume .contacts{flex-direction:column;align-items:flex-start}
-  .resume aside strong{text-wrap:balance}
 }
 @media print{
   body:has(.resume) header,body:has(.resume) footer,.resume .download,.resume button,.resume summary::after{display:none}

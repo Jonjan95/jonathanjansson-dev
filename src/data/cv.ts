@@ -7,11 +7,6 @@ export const cv = {
   role: "Software development student",
   location: "Malmö, Sweden",
   profile: "I’m studying software development in Malmö, with a focus on Java and test automation. Many of my projects start with something I find myself needing or a fun idea my friends and I come up with together.",
-  availability: {
-    title: "Seeking a second internship (LIA 2)",
-    dates: "25 January – 16 April 2027",
-    text: "Software development or test automation in Skåne. Open to hybrid work.",
-  },
   skillsTitle: "Technical Skills",
   languagesTitle: "Languages and Licence",
   languages: "Swedish (native) · English (fluent) · Category B driving licence",
@@ -71,9 +66,9 @@ export const groups: { title: string; rows: Row[] }[] = [
     text: e.detail ?? ""
   })) },
   { title: "Projects", rows: [
-    { title: "JobAgent", subtitle: "Java 21, Spring Boot, Spring AI, htmx", text: "I use JobAgent to compare job listings against my skills and check which roles are still open and which have expired.", link: "/#jobagent" },
+    { title: "JobAgent", subtitle: "Java 21, Spring Boot, Spring AI, React", text: "I use JobAgent to compare job listings against my skills and check which roles are still open and which have expired.", link: "/#jobagent" },
     { title: "Jumps", subtitle: "Lua, Python, GitHub Actions", text: "My World of Warcraft addon syncs a leaderboard between players without a dedicated server. I simulate duels to test how quickly scores update.", link: "/#jumps" },
-    { title: "AI-Powered Test Engineer", subtitle: "Java, Spring Boot, Next.js, PostgreSQL", text: "I built a tool that turns user stories into runnable Playwright tests. It also suggests edge cases and analyses failed runs.", link: site.links.github + "/AI-Powered-Test-Engineer" }
+    { title: "AI-Powered Test Engineer", subtitle: "Java, Spring Boot, Next.js, PostgreSQL", text: "I built a tool that turns user stories into test cases, including edge cases, and Playwright tests you can export.", link: site.links.github + "/AI-Powered-Test-Engineer" }
   ] },
   { title: "Additional Work Experience", rows: [
     { title: "Service technician", subtitle: "Saps", date: "Summer 2026", text: "Diagnosed faults in ticket machines, parcel lockers and network equipment. Replaced routers on site." },

@@ -27,7 +27,7 @@ export const projects: Project[] = [
     kicker: "Job search",
     title: "JobAgent",
     blurb: "I compare job listings against my skills and check which roles are still open and which have expired.",
-    stack: ["Java 21", "Spring AI", "htmx"],
+    stack: ["Java 21", "Spring AI", "React"],
     featured: true,
   },
   {
@@ -44,6 +44,14 @@ export const projects: Project[] = [
     title: "AI-Powered Test Engineer",
     blurb: "Turns user stories into test cases and runnable Playwright tests.",
     stack: ["Java", "Spring Boot", "React"],
+    featured: false,
+  },
+  {
+    id: "wander",
+    kicker: "Web app",
+    title: "Wander",
+    blurb: "A training and meal planner I made for myself. It keeps working offline once the week is planned.",
+    stack: ["React", "TypeScript", "Cloudflare Workers"],
     featured: false,
   },
   {
