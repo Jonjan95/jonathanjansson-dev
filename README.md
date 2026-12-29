@@ -10,7 +10,7 @@ Each project opens as a case study on the same page. You can also link directly 
 
 - [Jumps](https://jonathanjansson.dev/#jumps) started as a way for my friends and me to count our jumps in World of Warcraft. The addon now syncs a leaderboard between players without a server.
 - [JobAgent](https://jonathanjansson.dev/#jobagent) is a Java application that checks new job ads against my profile each morning and emails me the closest matches.
-- [The Hub](https://jonathanjansson.dev/#hub) is the workflow I use to plan changes across projects, keep work separate with Git worktrees and review the results before shipping.
+- [Onday](https://jonathanjansson.dev/#onday) is my food and training app. It reads the macros from a picture of my food, plans the week with a grocery list and keeps track of my sessions.
 
 ## How the site works
 

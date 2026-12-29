@@ -31,11 +31,11 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: "hub",
-    kicker: "Dev workflow",
-    title: "The Hub",
-    blurb: "I use one place to check my projects, start a task in the right folder and verify that a release is live.",
-    stack: ["PowerShell", "Git", "GitHub CLI"],
+    id: "onday",
+    kicker: "Food and training",
+    title: "Onday",
+    blurb: "I take a picture of my food to get the macros, plan the week with groceries and keep track of my training, all in one app.",
+    stack: ["React", "TypeScript", "Claude API"],
     featured: true,
   },
   {
@@ -47,11 +47,11 @@ export const projects: Project[] = [
     featured: false,
   },
   {
-    id: "wander",
-    kicker: "Web app",
-    title: "Wander",
-    blurb: "A training and meal planner I made for myself. It keeps working offline once the week is planned.",
-    stack: ["React", "TypeScript", "Cloudflare Workers"],
+    id: "hub",
+    kicker: "Dev workflow",
+    title: "The Hub",
+    blurb: "One place to check my projects and start a task in the right folder.",
+    stack: ["PowerShell", "Git", "GitHub CLI"],
     featured: false,
   },
   {
