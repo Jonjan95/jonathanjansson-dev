@@ -4,23 +4,23 @@ shots:
   - name: "jobagent-ads"
     darkName: "jobagent-ads-dark"
     caption: "In this example, Java and Spring Boot match the profile, but Kafka is missing. The listings, employers and profile are fictional."
-    alt: "JobAgent Discover shows four jobs beside a selected Java role in Lund. A breakdown shows how skills, seniority, role, location, timing and interests affect the score."
+    alt: "A panel in JobAgent shows a Java developer role in Lund with a score of 93, open over the dimmed Jobs page. It lists Java, Spring Boot and SQL as skills the profile has and Kafka as missing. Bars show how technical fit, seniority, role, location, timing and interests add up to the score."
 facts:
   - label: Role
     value: "Solo: idea, code, tests"
   - label: Stack
-    value: Java 21, Spring Boot 4, Spring AI, Thymeleaf and htmx, H2
-    source: "JobAgent: pom.xml, application.yml"
+    value: Java 21, Spring Boot 4, Spring AI, React, TypeScript, H2
+    source: "JobAgent: pom.xml, application.yml, frontend/package.json (151a4e7)"
   - label: Proof
-    value: Matching and deadline tests, plus Playwright tests for the application board
-    source: "JobAgent: MatchPolicyTest, ListingAvailabilityTest, BoardE2ETest (e2e9258)"
+    value: Matching and deadline tests, plus Playwright tests for the job and application pages
+    source: "JobAgent: MatchPolicyTest, ListingAvailabilityTest, JobsE2ETest, ApplicationsE2ETest (151a4e7)"
   - label: Code
     value: Private repo, a tool for my own use
 links: []
 ---
 
-{/* JobAgent e2e9258: README, discover.html, board.html, MatchPolicy and MatchScore.
-    Offline render of the Discover template with synthetic listings and scores. */}
+{/* JobAgent 151a4e7: README, frontend/src, MatchPolicy and ApplicationsE2ETest.
+    The screenshots are the real Jobs page run offline with made-up listings and scores. */}
 
 <div class="case-pair">
 <section>
@@ -34,11 +34,13 @@ A Java job in Lund might look promising until I read the experience requirements
 
 ## What I built
 
-JobAgent brings listings from Platsbanken, other job boards and company career pages into one place. I can filter by location or workplace, save a job and watch a company for new openings.
+JobAgent brings listings from Platsbanken, other job boards and company career pages into one place. I can filter by location or workplace, save a job and follow a company to see its open jobs.
 
-In Discover, I can read an ad alongside the search results. I use AI to pick out requirements from the ad. My Java code then scores the match against my preferences and shows how much each factor contributed.
+I first built the pages with server-rendered templates. I later rebuilt them in React and TypeScript, with Java and Spring Boot behind a JSON API. A job now opens in a panel over the list, so I keep my place.
 
-I can correct a role classification and see how it changes the score. JobAgent moves expired and withdrawn listings to the archive. Once I apply, I use the board to track replies, interviews and follow-up dates.
+I use AI to pick out requirements from the ad. My Java code then scores the match against my preferences and shows how much each factor contributed.
+
+I can correct a role classification and see how it changes the score. JobAgent moves expired and withdrawn listings to a closed list. Under Applications, I track replies, interviews and follow-up dates.
 
 </section>
 </div>

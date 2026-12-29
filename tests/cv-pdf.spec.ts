@@ -54,7 +54,6 @@ test("CV has two readable A4 pages in the intended order, with working link targ
     ] : [];
     order(pages[0], [
       site.name, cv.role, cv.location, ...cv.contacts.map(c => c.label),
-      ...(cv.availability ? [cv.availability.title, cv.availability.dates, cv.availability.text] : []),
       cv.profile, ...groups.slice(0, 3).flatMap(entries)
     ]);
     order(pages[1], [

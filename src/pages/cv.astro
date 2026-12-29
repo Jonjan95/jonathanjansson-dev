@@ -19,11 +19,6 @@ import "../styles/cv.css";
     <div class="contacts">
       {cv.contacts.filter(c => c.href !== site.url).map(c => <a href={c.href}>{c.label}</a>)}
     </div>
-    {cv.availability && <aside aria-label="Internship availability">
-      <strong>{cv.availability.title}</strong>
-      <span>{cv.availability.dates}</span>
-      <p>{cv.availability.text}</p>
-    </aside>}
     <p class="profile">{cv.profile}</p>
     {groups.map((group,i) => <>
       {i === 3 && <section>

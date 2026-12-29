@@ -4,7 +4,7 @@ facts:
   - label: Role
     value: Solo developer
   - label: Stack
-    value: PowerShell, Git, GitHub CLI
+    value: PowerShell, Git, GitHub CLI, Claude Code, Codex
   - label: Status
     value: In daily use
   - label: Access
@@ -14,7 +14,8 @@ links: []
 import Flow from "../../components/case/Flow.astro";
 
 {/* Local Hub routing, status and deployment checks verified against the current
-    PowerShell script and project instructions. Examples use the public portfolio. */}
+    PowerShell script and project instructions. The shared rules and helpers are Hub
+    kit/ at 69d3b1e. Examples use the public portfolio. */}
 
 <Flow steps={[["Project", "Find the right working folder"], ["Task", "Choose a quick check or a development session"], ["Handoff", "Pass along the task and project rules"], ["Verify", "Check the result in the project"]]} />
 
@@ -33,6 +34,8 @@ I move between WoW addons, a job search tool and this site. Each project has its
 I made a local project directory and a PowerShell script that uses it. I can check the branch and number of local changes across my projects, then start a session in the folder I want to work in.
 
 The Hub picks a model based on the task. A quick status check gets read-only access. For a larger change, the new session gets my brief and reads the project's own instructions before it starts.
+
+My projects also share a set of rules and helpers, so I only write them once. One helper reviews a change against the project's rules and spec without editing anything. Others run tests or search through files. The shared settings block force pushes and keep files with secrets off limits. A project's own rules always come first.
 
 </section>
 </div>

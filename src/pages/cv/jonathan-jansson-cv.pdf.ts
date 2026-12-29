@@ -74,18 +74,6 @@ export async function GET() {
           x += length + 15;
         }
         y += 16 + gap;
-        if (cv.availability) {
-          const { title, dates, text } = cv.availability;
-          const height = 22 + Math.max(
-            doc.font("bold").fontSize(12).heightOfString(title, { width: 290 }),
-            doc.fontSize(11).heightOfString(dates, { width: width - 323 })
-          ) + doc.font("regular").fontSize(11).heightOfString(text, { width: width - 26 });
-          if (draw) doc.rect(left, y, width, height).fill("#EDF4F1");
-          y += 9;
-          y += Math.max(line(title, 12, "bold", ink, left + 13, 290),
-            line(dates, 11, "bold", green, left + 310, width - 323, undefined, "right")) + 3;
-          y += line(text, 11, "regular", body, left + 13, width - 26) + 10 + gap;
-        }
         y += line(cv.profile, size + .4, "regular", body, left, width - 38);
       } else {
         section(cv.skillsTitle);
