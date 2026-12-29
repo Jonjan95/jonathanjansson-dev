@@ -3,7 +3,7 @@
 // so builds don't need this script. Run it after changing the mark, the hero
 // text or the daylight chrome: `npm run icons`.
 //   public/og.png               1200×630 link preview
-//   public/apple-touch-icon.png 180×180
+//   public/apple-touch-icon.png 180×180, square corners (the phone rounds them)
 //   public/favicon.ico          32×32 (a PNG inside an ICO)
 import { chromium } from "@playwright/test";
 import { readFile, writeFile } from "node:fs/promises";
@@ -39,7 +39,8 @@ h1{font-size:84px;font-weight:600;letter-spacing:-.045em;line-height:1.02;max-wi
 <p class="lede">Most of what I build started as something I needed myself.</p>
 <div class="foot">${mark}<div><b>${esc(site.name)}</b><span>${esc(new URL(site.url).host)}</span></div></div>`;
 
-const icon = (size) => `<!doctype html><style>*{margin:0}body{width:${size}px;height:${size}px;background:#e4eaf1;overflow:hidden}svg{width:${size}px;height:${size}px;display:block}</style>${mark}`;
+const icon = (size, svg) => `<!doctype html><style>*{margin:0}body{width:${size}px;height:${size}px;overflow:hidden}svg{width:${size}px;height:${size}px;display:block}</style>${svg}`;
+const square = mark.replace(/ rx="[^"]+"/, "");
 
 /** An ICO file with a single PNG image inside (supported by every current browser). */
 function ico(png, size) {
@@ -64,13 +65,13 @@ try {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     await page.setContent(html, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
-    const png = await page.screenshot({ type: "png" });
+    const png = await page.screenshot({ type: "png", omitBackground: true });
     await page.close();
     return png;
   };
   await writeFile(out("og.png"), await shot(og, 1200, 630));
-  await writeFile(out("apple-touch-icon.png"), await shot(icon(180), 180, 180));
-  await writeFile(out("favicon.ico"), ico(await shot(icon(32), 32, 32), 32));
+  await writeFile(out("apple-touch-icon.png"), await shot(icon(180, square), 180, 180));
+  await writeFile(out("favicon.ico"), ico(await shot(icon(32, mark), 32, 32), 32));
   console.log("Wrote public/og.png, public/apple-touch-icon.png, public/favicon.ico");
 } finally {
   await browser.close();
