@@ -1,0 +1,69 @@
+---
+lede: I didn't want to pay for one app to count my food and another to keep track of my training, so I built one that does both.
+shots:
+  - name: "wander-food"
+    caption: "Checking a photo before it counts, and the day so far. The plate is a drawing, and the food and goals are made up."
+    alt: "Two phone screens from Wander. The first, titled Looks right?, lists chicken, rice, cream sauce and salad with grams that can be changed, and says it is not sure about the sauce. The second shows 1,627 of 2,400 kcal and 112 of 130 g protein for the day, with the meals eaten below."
+  - name: "wander-week"
+    caption: "The week's dishes with what to buy for each, and a training session between sets. The data is made up."
+    alt: "Two phone screens from Wander. The first shows 16 grocery items left to buy, about 374 kr, and lists the week's dishes with the food each one needs. The second shows a goblet squat session with set 1 done, 12 kg for 8 reps on set 2 and a rest timer at 1:30."
+facts:
+  - label: Role
+    value: Solo developer
+  - label: Stack
+    value: React, TypeScript, IndexedDB, Cloudflare Workers, Claude API
+    source: "Wander: package.json, src/db.ts, worker/ (4213557)"
+  - label: Proof
+    value: Playwright tests for photos, planning, backup and offline use
+    source: "Wander: photo, plan, taste, backup and update specs (4213557)"
+  - label: Code
+    value: Private repo, an app for my own use
+links: []
+---
+
+{/* Wander 4213557: README, src/photo.ts, worker/photo.ts, src/closeness.ts, src/taste.ts,
+    src/shop.ts, src/daily.ts, src/daygoal.ts and the specs named above. The screenshots are
+    the real app run locally with a made-up profile, a drawn plate and its built-in test
+    answer instead of a real photo reading. */}
+
+<div class="case-pair">
+<section>
+
+## The problem
+
+I wanted to take a picture of my food and get the calories and protein, plan my week, get a grocery list and keep track of my training. That usually means paying for two apps, and neither knows what the other one is doing.
+
+</section>
+<section>
+
+## What I built
+
+Wander is a web app I keep on my phone. I photograph a meal, and AI suggests the foods and how many grams there are of each. My code does the adding up, and nothing counts until I have checked the list. I can also scan a barcode or type it in.
+
+The app learns from what I eat and how I rate it. It uses that to suggest dishes and plan the week, then turns the plan into a grocery list without the food I already have at home. This part is ordinary code, so it needs no AI.
+
+Training is in the same place. Wander suggests a session each day, remembers my last weights and times the rest between sets. If I miss a day, the plan moves along with me. The calorie goal goes up on a training day and down on a rest day.
+
+</section>
+</div>
+
+<div class="case-pair">
+<section>
+
+## How I proved it
+
+A photo is only a guess, so I keep the AI's answer next to my correction. When I have weighed or corrected a meal, the app shows how far off the photo was.
+
+Playwright tests take a photo through to a saved meal and check that the place it was taken never leaves the phone. Others check that allergies always win over ratings, and that my data comes back from a backup after the phone has been emptied.
+
+</section>
+<section>
+
+## How it ships
+
+Wander runs on Cloudflare Workers behind a login. The data lives on my phone, so the app opens and logs without a connection, and a photo waits until I am back online. A copy is backed up about once a day.
+
+When there is a new version, the app offers a reload.
+
+</section>
+</div>

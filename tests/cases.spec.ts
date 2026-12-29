@@ -93,8 +93,8 @@ test("the tab title names the open case, and goes back when it closes", async ({
   await page.locator("#jobagent summary").click();
   await expect(page).toHaveTitle(home);
 
-  await page.goto("/#hub");
-  await expect(page).toHaveTitle("The Hub · Jonathan Jansson");
+  await page.goto("/#wander");
+  await expect(page).toHaveTitle("Wander · Jonathan Jansson");
 });
 
 test("every {group.key} number in the cases is filled in", async ({ page }) => {
