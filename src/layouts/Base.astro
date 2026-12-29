@@ -20,6 +20,8 @@ const { title, description, noindex = false, sea = true } = Astro.props;
 // live inside cards, and a preview can't see the #id of a link.
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const image = new URL("/og.png", site.url).href;
+// Browsers keep icons for hours. Raise the number when the icon changes, so they fetch the new one.
+const iconVersion = "?v=2";
 ---
 <!doctype html>
 <html lang="en">
@@ -30,9 +32,9 @@ const image = new URL("/og.png", site.url).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={`/favicon.ico${iconVersion}`} sizes="32x32" />
+    <link rel="icon" href={`/favicon.svg${iconVersion}`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`/apple-touch-icon.png${iconVersion}`} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
