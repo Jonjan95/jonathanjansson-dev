@@ -21,11 +21,16 @@ test("Jumps gallery cycles through the clip and screenshots and restores focus a
   await next.click();
   await expect.poll(playing).toBe(false);
   await expect(gallery.locator("img:visible")).toHaveAttribute("src", /jumps-overview/);
-  const enlarge = gallery.getByRole("button", { name: "Enlarge" });
-  await enlarge.click();
-  await expect(page.getByRole("dialog").locator("img")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(enlarge).toBeFocused();
+  await expect(gallery.getByText("Enlarge")).toHaveCount(0);
+  const picture = gallery.getByRole("button", { name: /The Jumps window in game/ });
+  const dialog = page.getByRole("dialog");
+  for (const open of [() => gallery.locator("img:visible").click(), () => page.keyboard.press("Enter")]) {
+    await open();
+    await expect(dialog.locator("img")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(picture).toBeFocused();
+  }
   await next.click();
   await expect(gallery.locator("img:visible")).toHaveAttribute("alt", /leaderboard/);
   await next.click();

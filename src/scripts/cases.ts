@@ -81,17 +81,19 @@ for (const gallery of document.querySelectorAll<HTMLElement>(".gallery")) {
   nav.hidden = false;
 }
 
+// The picture itself is the button, so it opens larger by click, tap or keyboard.
 for (const shot of document.querySelectorAll<HTMLElement>(".shot")) {
-  const button = shot.querySelector<HTMLButtonElement>(".enlarge");
-  if (!button || !window.HTMLDialogElement) continue;
-  button.hidden = false;
-  for (const image of shot.querySelectorAll("img")) {
-    image.addEventListener("click", () => {
-      button.focus({ preventScroll: true });
-      button.click();
-    });
-  }
+  if (!window.HTMLDialogElement) break;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "zoom";
+  button.title = "Enlarge picture";
+  button.setAttribute("aria-haspopup", "dialog");
+  button.append(...shot.querySelectorAll("picture"));
+  shot.prepend(button);
   button.addEventListener("click", () => {
+    // Safari doesn't focus a clicked button, and focus returns here on close.
+    button.focus({ preventScroll: true });
     const dialog = document.createElement("dialog");
     dialog.className = "shot-viewer";
     dialog.setAttribute("aria-label", "Enlarged screenshot");
