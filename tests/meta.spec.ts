@@ -36,7 +36,7 @@ test("every icon the page links to loads", async ({ page, request }) => {
   const icons = await page.$$eval('link[rel="icon"], link[rel="apple-touch-icon"]', (ls) =>
     ls.map((l) => ({ rel: l.getAttribute("rel")!, href: l.getAttribute("href")! })),
   );
-  expect(icons.map((i) => i.href).sort()).toEqual(["/apple-touch-icon.png", "/favicon.ico", "/favicon.svg"]);
+  expect(icons.map((i) => i.href.replace(/\?v=\d+$/, "")).sort()).toEqual(["/apple-touch-icon.png", "/favicon.ico", "/favicon.svg"]);
   for (const { href } of icons) {
     const res = await request.get(href);
     expect(res.status(), href).toBe(200);

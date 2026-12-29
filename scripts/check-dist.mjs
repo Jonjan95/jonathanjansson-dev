@@ -47,7 +47,7 @@ const rules = [
 // Files the <head> points at: icons, and the link preview image (absolute URL).
 function headFiles(html) {
   const out = [];
-  for (const m of html.matchAll(/<link[^>]+rel="(?:icon|apple-touch-icon)"[^>]*href="(\/[^"]+)"/gi)) out.push(m[1]);
+  for (const m of html.matchAll(/<link[^>]+rel="(?:icon|apple-touch-icon)"[^>]*href="(\/[^"?]+)(?:\?[^"]*)?"/gi)) out.push(m[1]);
   for (const m of html.matchAll(/<meta[^>]+property="og:image"[^>]*content="https:\/\/jonathanjansson\.dev(\/[^"]+)"/gi)) out.push(m[1]);
   return out;
 }

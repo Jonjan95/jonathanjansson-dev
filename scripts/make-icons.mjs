@@ -1,7 +1,8 @@
 // Renders the link preview image and the icons with Playwright's Chromium,
 // in the site's own fonts and colours. The output is committed under public/,
 // so builds don't need this script. Run it after changing the mark, the hero
-// text or the daylight chrome: `npm run icons`.
+// text or the daylight chrome: `npm run icons`. When the mark changes, also raise
+// iconVersion in src/layouts/Base.astro, or browsers keep showing the old icon.
 //   public/og.png               1200×630 link preview
 //   public/apple-touch-icon.png 180×180, square corners (the phone rounds them)
 //   public/favicon.ico          32×32 (a PNG inside an ICO)
