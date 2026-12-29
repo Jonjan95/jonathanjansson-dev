@@ -2,6 +2,7 @@
 // A screenshot inside a case study. Shown at most at its own size (never
 // upscaled, so UI text stays sharp), as AVIF and WebP at quality 90, with
 // JPG for old browsers. It only loads when the case is opened and scrolled to.
+// src/scripts/cases.ts turns the picture into a button that opens it larger.
 import { Picture } from "astro:assets";
 import { imageFor } from "../data/media";
 
@@ -33,8 +34,5 @@ if (darkName) images.push({ src: imageFor(darkName), themeClass: "shot-dark" });
       decoding="async"
     />
   ))}
-  <figcaption>
-    {caption}
-    <button type="button" class="enlarge btn" hidden>Enlarge <span aria-hidden="true">↗</span></button>
-  </figcaption>
+  {caption && <figcaption>{caption}</figcaption>}
 </figure>

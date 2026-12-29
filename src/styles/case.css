@@ -19,8 +19,7 @@
 .shot{position:relative;margin:auto;text-align:center;width:fit-content;max-width:100%}
 .shot img{border-radius:12px;border:1px solid var(--line)}
 .shot figcaption{font-size:14px;color:var(--dim);margin:10px auto 0;max-width:70ch}
-.shot .enlarge{display:flex;margin:10px auto 0;font-size:13px}
-.shot:has(.enlarge:not([hidden])) img{cursor:zoom-in}
+.shot .zoom{display:block;max-width:100%;margin:auto;padding:0;border:0;border-radius:12px;background:none;cursor:zoom-in}
 html[data-theme="dark"] .shot-light,html:not([data-theme="dark"]) .shot-dark{display:none}
 .shot-viewer{padding:0 12px 12px;max-width:96vw;max-height:94dvh;border:0;border-radius:14px;background:var(--surface);color:var(--ink)}
 .shot-viewer::backdrop{background:#020915df}
